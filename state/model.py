@@ -56,14 +56,32 @@
 #     except ValidationError as e:
 #         print("創建初始狀態時發生錯誤：")
 #         print(e)
-from pydantic import BaseModel
-from typing import List, Dict, Optional
-
+from pydantic import BaseModel, Field
+from typing import List, Dict, Optional, Any
+class TraceItem(BaseModel):
+    step: str
+    summary: str = ""
+    output: Dict[str, Any] = Field(default_factory=dict)
+    
 class PlanningState(BaseModel):
     user_query: str
-    constraints: Dict = {}
-    current_plan: List[str] = []
-    execution_history: List[Dict] = []
+    constraints: Dict[str, Any] = Field(default_factory=dict)
+    current_plan: List[str] = Field(default_factory=list)
+    execution_history: List[Dict[str, Any]] = Field(default_factory=list)
     global_score: Optional[float] = None
-    search_results: Dict = {}  # 儲存多日期搜尋結果
-    final_itinerary: Dict = {}  # 儲存最終選擇的行程
+    search_results: Dict[str, Any] = Field(default_factory=dict)  # 儲存多日期搜尋結果
+    final_itinerary: Dict[str, Any] = Field(default_factory=dict)  # 儲存最終選擇的行程
+    shared_memory: Dict[str, Any] = Field(default_factory=dict)  # 每日規劃共用記憶（避免重複、節奏、限制）
+    daily_plans: Dict[str, Any] = Field(default_factory=dict)  # 儲存每日子 Agent 產生的行程與檢查結果
+    trip_brief: Dict[str, Any] = Field(default_factory=dict) 
+    research_context: Dict[str, Any] = Field(default_factory=dict)
+    review: Dict[str, Any] = Field(default_factory=dict)
+    
+class DemoPlanningState(BaseModel):
+    user_query: str
+    trip_brief: Dict[str, Any] = Field(default_factory=dict)
+    research_context: Dict[str, Any] = Field(default_factory=dict)
+    draft_itinerary: Dict[str, Any] = Field(default_factory=dict)
+    review: Dict[str, Any] = Field(default_factory=dict)
+    final_itinerary: Dict[str, Any] = Field(default_factory=dict)
+    trace: List[TraceItem] = Field(default_factory=list)

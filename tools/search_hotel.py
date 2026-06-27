@@ -1,8 +1,10 @@
 import os
 import json
+import re
 import requests
 from datetime import datetime
-from serpapi import GoogleSearch
+from typing import Any, Optional
+from serpapi.google_search import GoogleSearch
 from langchain.tools import tool
 from pydantic import BaseModel, Field
 import logging
@@ -10,6 +12,40 @@ from dotenv import load_dotenv
 
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
+
+
+def _normalize_hotel_destination(name: str) -> str:
+    if not name:
+        return name
+    s = name.strip()
+    low = s.lower().replace(" ", "")
+    if "釜山" in s or "busan" in low:
+        return "釜山"
+    if "首爾" in s or "首尔" in s or "seoul" in low:
+        return "首爾"
+    return s
+
+
+def _extract_hotel_price(prop: dict) -> Optional[float]:
+    """從 SerpApi properties 取出數字價格（TWD 等），避免 '-' 字串導致後端比價全跳過。"""
+    tr = prop.get("total_rate") or {}
+    for k in ("extracted_lowest", "lowest", "extracted"):
+        v = tr.get(k)
+        if isinstance(v, (int, float)):
+            return float(v)
+    rn = prop.get("rate_per_night") or {}
+    for k in ("extracted_lowest", "lowest"):
+        v = rn.get(k)
+        if isinstance(v, (int, float)):
+            return float(v)
+    for raw in (tr.get("display_price"), prop.get("display_price"), prop.get("price")):
+        if isinstance(raw, (int, float)):
+            return float(raw)
+        if isinstance(raw, str):
+            m = re.search(r"(\d{1,3}(?:,\d{3})+|\d+(?:\.\d+)?)", raw.replace(" ", ""))
+            if m:
+                return float(m.group(1).replace(",", ""))
+    return None
 
 class HotelSearchInput(BaseModel):
     destination: str = Field(description="目的地城市，例如 '東京'")
@@ -27,6 +63,8 @@ def search_hotels(destination: str, checkin_date: str, checkout_date: str, sort_
     排序順序：'asc'（升序）或 'desc'（降序）。
     此工具會回傳一個包含前5個最相關飯店資訊的JSON字串。
     """
+    load_dotenv(override=True)
+    destination = _normalize_hotel_destination(destination)
     logger.info(f"查詢 {destination} 的飯店（{checkin_date} 至 {checkout_date}），排序：{sort_by} ({sort_order})")
 
     # 檢查環境變數
@@ -92,7 +130,9 @@ def search_hotels(destination: str, checkin_date: str, checkout_date: str, sort_
         # 動態排序
         def get_sort_key(prop):
             if sort_by == "price":
-                value = prop.get("total_rate", {}).get("extracted_lowest", float("inf"))
+                value = _extract_hotel_price(prop)
+                if value is None:
+                    value = float("inf")
             elif sort_by == "rating":
                 value = prop.get("overall_rating", -float("inf"))
             else:  # reviews
@@ -105,9 +145,10 @@ def search_hotels(destination: str, checkin_date: str, checkout_date: str, sort_
         # 格式化結果
         simplified_results = []
         for prop in sorted_properties:
+            pnum = _extract_hotel_price(prop)
             simplified_results.append({
                 "name": prop.get("name", "-"),
-                "price": prop.get("total_rate", {}).get("extracted_lowest", "-"),
+                "price": pnum if pnum is not None else "-",
                 "rating": prop.get("overall_rating", "-"),
                 "reviews": prop.get("reviews", "-"),
                 "description": prop.get("description", "-"),

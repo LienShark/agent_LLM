@@ -4,6 +4,14 @@ pydantic
 langchain
 langchain-openai
 langchain-core
+langchain-community
 python-dotenv
 google-search-results
+serpapi
 pandas
+fastapi
+uvicorn[standard]
+python-multipart
+requests
+scikit-learn
+joblib
