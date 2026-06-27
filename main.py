@@ -135,49 +135,6 @@ class PlannerAgent:
     def _json_literal(value: Any) -> str:
         return json.dumps(value, ensure_ascii=False)
 
-    # def _build_search_topic_steps(self, current_state: PlanningState) -> List[str]:
-        try:
-            topics_payload = build_search_topics(
-                llm=self.text_llm,
-                user_query=current_state.user_query,
-                constraints=current_state.constraints,
-            )
-        except Exception as exc:
-            current_state.constraints.setdefault("search_topic_warnings", []).append(str(exc))
-            return []
-
-        current_state.constraints["search_topics"] = topics_payload
-        topics = topics_payload.get("topics") if isinstance(topics_payload, dict) else []
-        if not isinstance(topics, list):
-            return []
-
-        try:
-            max_topics = max(1, int(os.getenv("PLAN_SEARCH_TOPIC_LIMIT", "8")))
-        except ValueError:
-            max_topics = 8
-        try:
-            enrich_top_n = max(0, int(os.getenv("PLAN_SEARCH_ENRICH_TOP_N", "2")))
-        except ValueError:
-            enrich_top_n = 2
-
-        steps: List[str] = []
-        for topic in topics[:max_topics]:
-            if not isinstance(topic, dict):
-                continue
-            queries = topic.get("queries") or []
-            if not isinstance(queries, list) or not queries:
-                continue
-            steps.append(
-                "search_attractions_v2("
-                f"queries={self._json_literal(queries[:3])}, "
-                f"category={self._json_literal(topic.get('category') or 'attraction')}, "
-                f"slot_hint={self._json_literal(topic.get('slot_hint') or 'any')}, "
-                f"user_intent={self._json_literal(topic.get('user_intent') or '')}, "
-                "page=1, "
-                f"enrich_top_n={enrich_top_n}"
-                ")"
-            )
-        return steps
     def _build_search_topic_steps(self, current_state: PlanningState) -> List[str]:
         try:
             max_topics = max(1, int(os.getenv("PLAN_SEARCH_TOPIC_LIMIT", "8")))

@@ -7,6 +7,15 @@ from langchain_core.output_parsers import StrOutputParser
 from langchain_core.prompts import ChatPromptTemplate
 
 from planner.route_legs import annotate_creative_plan_route_legs
+from planner.stateful_seed import (
+    infer_days_from_stateful_seed,
+    infer_seed_activity_category,
+    is_full_day_seed_activity,
+    is_placeholder_seed_activity,
+    seed_activity_slot_hint,
+    seed_activity_text,
+    stateful_seed_for_state,
+)
 from planner.timetable import build_empty_timetable
 from state.model import PlanningState
 
@@ -143,6 +152,71 @@ def _min_real_activities_for_day(day: int, total_days: int, pace: str = "normal"
 def _candidate_pool_limit(total_days: int) -> int:
     days = max(1, int(total_days or 1))
     return min(100, max(32, 4 + days * 12))
+
+
+def _seed_activity_payload(activity: Dict[str, Any], index: int) -> Dict[str, Any]:
+    category = infer_seed_activity_category(activity)
+    placeholder = is_placeholder_seed_activity(activity)
+    full_day = is_full_day_seed_activity(activity)
+    title = str(activity.get("title") or "").strip()
+    return {
+        "seed_activity_id": f"seed-a{index}",
+        "time": str(activity.get("time") or "").strip(),
+        "title": title,
+        "type": category,
+        "slot_hint": seed_activity_slot_hint(activity),
+        "location": _shorten(activity.get("location"), 100),
+        "why": _shorten(activity.get("why"), 180),
+        "needs_verification": activity.get("needs_verification") or [],
+        "placeholder": placeholder,
+        "full_day_anchor": full_day,
+        "lock_level": "placeholder" if placeholder else ("supporting" if category in {"transport", "backup"} else "anchor"),
+        "match_text": _shorten(seed_activity_text(activity), 220),
+    }
+
+
+def _seed_day_payload(day: Dict[str, Any]) -> Dict[str, Any]:
+    activities = day.get("activities") if isinstance(day.get("activities"), list) else []
+    return {
+        "day": day.get("day"),
+        "theme": _shorten(day.get("theme"), 120),
+        "activities": [
+            _seed_activity_payload(activity, index)
+            for index, activity in enumerate(activities, start=1)
+            if isinstance(activity, dict)
+        ],
+    }
+
+
+def _seed_days_by_number(seed: Dict[str, Any]) -> Dict[int, Dict[str, Any]]:
+    days = seed.get("days") if isinstance(seed, dict) else []
+    by_day: Dict[int, Dict[str, Any]] = {}
+    if not isinstance(days, list):
+        return by_day
+    for index, day in enumerate(days, start=1):
+        if not isinstance(day, dict):
+            continue
+        try:
+            day_num = int(day.get("day") or index)
+        except (TypeError, ValueError):
+            day_num = index
+        by_day[day_num] = _seed_day_payload({**day, "day": day_num})
+    return by_day
+
+
+def _has_stateful_seed(current_state: PlanningState) -> bool:
+    return bool(stateful_seed_for_state(current_state))
+
+
+def _append_seed_fallback_warning(current_state: PlanningState, reason: str) -> None:
+    if not _has_stateful_seed(current_state):
+        return
+    current_state.constraints.setdefault("slot_filling_warnings", []).append(
+        {
+            "reason": "stateful_seed_programmatic_fallback",
+            "message": reason,
+        }
+    )
 
 
 def _local_place_text(title: str, snippet: str = "") -> str:
@@ -384,15 +458,31 @@ def _build_candidate_pool(current_state: PlanningState, limit: int = 32) -> List
 
 
 def build_timetable_skeleton_for_state(agent: Any, current_state: PlanningState) -> PlanningState:
-    total_days = _infer_trip_days(current_state)
-    skeletons = [
-        build_empty_timetable(day=day, constraints=current_state.constraints)
-        for day in range(1, total_days + 1)
-    ]
+    seed = stateful_seed_for_state(current_state)
+    seed_days = _seed_days_by_number(seed)
+    total_days = infer_days_from_stateful_seed(current_state) or _infer_trip_days(current_state)
+    skeletons: List[Dict[str, Any]] = []
+    for day in range(1, total_days + 1):
+        skeleton = build_empty_timetable(day=day, constraints=current_state.constraints)
+        seed_day = seed_days.get(day)
+        if seed_day:
+            skeleton["seed_theme"] = seed_day.get("theme")
+            skeleton["seed_activities"] = seed_day.get("activities") or []
+            skeleton["seed_policy"] = {
+                "source": "stateful_seed",
+                "respect_day": True,
+                "anchor_rule": "non-placeholder attraction/meal/shopping activities should stay on this day unless impossible",
+                "placeholder_rule": "placeholder activities should be replaced with real candidate_pool items",
+            }
+        skeletons.append(skeleton)
+
+    if seed:
+        current_state.constraints["stateful_seed_normalized"] = seed
     current_state.constraints["timetable_skeleton"] = skeletons
     current_state.constraints["slot_filling_meta"] = {
         "total_days": total_days,
         "status": "skeleton_ready",
+        "stateful_seed_days": len(seed_days),
     }
     return current_state
 
@@ -807,6 +897,95 @@ def _sparse_day_issues(rendered_days: List[Dict[str, Any]], pace: str) -> List[D
     return issues
 
 
+def _compact_match_text(value: Any) -> str:
+    return re.sub(r"[\s　・･\-_—－~～:：,，.。()（）/／|｜]+", "", str(value or "").lower())
+
+
+def _seed_title_matches_day(title: str, day_text: str) -> bool:
+    compact_title = _compact_match_text(title)
+    compact_day = _compact_match_text(day_text)
+    if not compact_title or len(compact_title) < 2:
+        return True
+    if compact_title in compact_day:
+        return True
+    tokens = [
+        _compact_match_text(token)
+        for token in re.split(r"[\s,，、/／｜|:：()（）]+", title)
+        if len(_compact_match_text(token)) >= 3
+    ]
+    return bool(tokens and any(token in compact_day for token in tokens))
+
+
+def _rendered_day_text(day_item: Dict[str, Any]) -> str:
+    rows: List[str] = []
+    rows.append(str(day_item.get("theme") or ""))
+    for line in day_item.get("activities") or []:
+        rows.append(str(line))
+    for activity in day_item.get("timetable", {}).get("activities") or []:
+        if not isinstance(activity, dict):
+            continue
+        rows.extend(
+            str(activity.get(key) or "")
+            for key in ("title", "type", "reason", "source_query", "user_intent", "description")
+        )
+    return " ".join(rows)
+
+
+def _stateful_seed_alignment_review(
+    current_state: PlanningState,
+    rendered_days: List[Dict[str, Any]],
+) -> Dict[str, Any]:
+    seed = stateful_seed_for_state(current_state)
+    seed_days = _seed_days_by_number(seed)
+    if not seed_days:
+        return {"status": "not_applicable", "issues": []}
+
+    rendered_by_day = {
+        int(item.get("day") or index): item
+        for index, item in enumerate(rendered_days, start=1)
+        if isinstance(item, dict)
+    }
+    issues: List[Dict[str, Any]] = []
+    placeholder_terms = ("當地餐廳", "在地餐廳", "當地美食", "在地美食", "附近景點", "小眾景點")
+
+    for day_num, seed_day in seed_days.items():
+        rendered = rendered_by_day.get(day_num)
+        day_text = _rendered_day_text(rendered or {})
+        if not rendered:
+            issues.append({"type": "missing_seed_day", "day": day_num})
+            continue
+
+        for activity in seed_day.get("activities") or []:
+            if not isinstance(activity, dict):
+                continue
+            title = str(activity.get("title") or "").strip()
+            category = str(activity.get("type") or "")
+            if activity.get("lock_level") == "anchor" and category in {"attraction", "meal", "shopping"}:
+                if title and not _seed_title_matches_day(title, day_text):
+                    issues.append(
+                        {
+                            "type": "missing_anchor",
+                            "day": day_num,
+                            "title": title,
+                            "slot_hint": activity.get("slot_hint"),
+                        }
+                    )
+
+        if any(term in day_text for term in placeholder_terms):
+            issues.append(
+                {
+                    "type": "placeholder_unfilled",
+                    "day": day_num,
+                    "message": "輸出仍含 placeholder 字眼，應替換成真實候選。",
+                }
+            )
+
+    return {
+        "status": "ok" if not issues else "needs_review",
+        "issues": issues,
+    }
+
+
 def _legacy_activity_lines(activities: List[Dict[str, Any]]) -> List[str]:
     lines = []
     for item in activities:
@@ -1032,7 +1211,7 @@ def _build_programmatic_creative_plan(
         rendered_days.append(
             {
                 "day": day,
-                "theme": first_real.get("title") if first_real else f"Day {day}",
+                "theme": str(skeleton.get("seed_theme") or (first_real.get("title") if first_real else f"Day {day}")),
                 "activities": _legacy_activity_lines(activities),
                 "timetable": {
                     "day": day,
@@ -1046,6 +1225,8 @@ def _build_programmatic_creative_plan(
     if not rendered_days or any(not day.get("timetable", {}).get("activities") for day in rendered_days):
         return None
     _refresh_alternatives_for_rendered_days(rendered_days, candidates)
+    alignment = _stateful_seed_alignment_review(current_state, rendered_days)
+    current_state.constraints["stateful_seed_alignment"] = alignment
     best = current_state.final_itinerary or {}
     creative_plan = {
         "title": "依候選池與時間表產生的旅遊行程",
@@ -1059,6 +1240,7 @@ def _build_programmatic_creative_plan(
         "itinerary": rendered_days,
         "tips": note,
         "slot_filling_warnings": current_state.constraints.get("slot_filling_warnings", []),
+        "stateful_seed_alignment": alignment,
         "schema_version": "slot_filling_v1_programmatic",
     }
     return annotate_creative_plan_route_legs(
@@ -1105,7 +1287,7 @@ def _render_creative_plan_from_slots(
         rendered_days.append(
             {
                 "day": day,
-                "theme": str(raw_day.get("theme") or f"Day {day}"),
+                "theme": str(raw_day.get("theme") or skeleton.get("seed_theme") or f"Day {day}"),
                 "activities": _legacy_activity_lines(activities),
                 "timetable": {
                     "day": day,
@@ -1130,6 +1312,8 @@ def _render_creative_plan_from_slots(
         )
         return None
 
+    alignment = _stateful_seed_alignment_review(current_state, rendered_days)
+    current_state.constraints["stateful_seed_alignment"] = alignment
     best = current_state.final_itinerary or {}
     creative_plan = {
         "title": str(llm_plan.get("title") or "依時間表填入的旅遊行程"),
@@ -1143,6 +1327,7 @@ def _render_creative_plan_from_slots(
         "itinerary": rendered_days,
         "tips": str(llm_plan.get("tips") or "這份行程由 slot filling 產生，可再交由 validator 與 repair 模組檢查。"),
         "slot_filling_warnings": llm_plan.get("warnings") if isinstance(llm_plan.get("warnings"), list) else [],
+        "stateful_seed_alignment": alignment,
         "schema_version": "slot_filling_v1",
     }
     return annotate_creative_plan_route_legs(
@@ -1155,6 +1340,7 @@ def fill_timetable_slots_for_state(agent: Any, current_state: PlanningState) -> 
     if "error" in (current_state.final_itinerary or {}):
         return current_state
 
+    stateful_seed = stateful_seed_for_state(current_state)
     skeletons = current_state.constraints.get("timetable_skeleton")
     if not isinstance(skeletons, list) or not skeletons:
         current_state = build_timetable_skeleton_for_state(agent, current_state)
@@ -1167,11 +1353,16 @@ def fill_timetable_slots_for_state(agent: Any, current_state: PlanningState) -> 
         current_state.constraints.setdefault("slot_filling_warnings", []).append(
             "candidate_pool is empty; fallback to legacy optimizer"
         )
+        _append_seed_fallback_warning(
+            current_state,
+            "candidate_pool 為空，無法把 stateful seed grounding 到真實候選；將 fallback 到 legacy optimizer。",
+        )
         return current_state
 
     payload = {
         "user_query": current_state.user_query,
         "best_option": current_state.final_itinerary,
+        "stateful_seed": stateful_seed or None,
         "trip_options": {
             "transport_pref": current_state.constraints.get("transport_pref", "public"),
             "pace": current_state.constraints.get("pace", "normal"),
@@ -1186,9 +1377,18 @@ def fill_timetable_slots_for_state(agent: Any, current_state: PlanningState) -> 
             "real_activity_types": sorted(_NON_PLACEHOLDER_TYPES),
             "max_single_activity_minutes": 180,
         },
+        "stateful_seed_policy": {
+            "enabled": bool(stateful_seed),
+            "anchor": "stateful_seed 中 placeholder=false 且 type=attraction/meal/shopping 的活動是 anchor，應盡量保留在原 day 與相近 slot_hint。",
+            "placeholder": "placeholder=true 的活動不是最終地點，必須用 candidate_pool 的真實候選替換。",
+            "missing_anchor": "若 candidate_pool 找不到 anchor 對應候選，請在 warnings 說明，不可憑空創造真實地點。",
+        },
         "time_tables": [
             {
                 "day": item.get("day"),
+                "seed_theme": item.get("seed_theme"),
+                "seed_activities": item.get("seed_activities") or [],
+                "seed_policy": item.get("seed_policy") or {},
                 "time_blocks": [
                     {
                         "slot_id": block.get("slot_id"),
@@ -1211,6 +1411,13 @@ def fill_timetable_slots_for_state(agent: Any, current_state: PlanningState) -> 
                 "system",
                 """你是 travel timetable slot filling agent。你不是寫散文行程，而是把候選景點/餐廳填入時間表。
 
+若 input_json.stateful_seed_policy.enabled=true，你不是從零排行程。請把 input_json.stateful_seed 和每個 time_tables[i].seed_activities 當作「高階行程骨架」：
+- seed_activities 中 lock_level=anchor 的活動是 anchor，應保留在原本 day，並盡量安排在 slot_hint 對應的時段。
+- anchor 只能用 candidate_pool 中語意對應的 candidate_id 來落地；不可自己發明地點。若找不到對應候選，請在 warnings 寫明 missing_anchor，且不要偷偷改成無關景點。
+- seed_activities 中 lock_level=placeholder 的活動是待填格，例如「當地餐廳午餐」「小眾景點探索」；請用同 category / slot_hint 的真實 candidate_pool 候選替換。
+- 交通、休息、緩衝可以補，但不能取代 anchor，也不能讓 placeholder 留成空泛文字。
+- 每一天的 theme 和活動順序應跟 seed_day 大致一致，除非營業時間或抵達/返程時段明顯不允許。
+
 硬性規則：
 1. 只能把 attraction/meal/shopping 類活動安排在 usable=true 的連續 slot。
 2. attraction/meal/shopping 必須從 candidate_pool 選 candidate_id，不可憑空創造景點、餐廳或商圈。
@@ -1219,13 +1426,14 @@ def fill_timetable_slots_for_state(agent: Any, current_state: PlanningState) -> 
    - normal：完整日每日至少 4 個實質活動；抵達/返程日至少 2 個。
    - packed：完整日每日至少 5 個實質活動；抵達/返程日至少 3 個。
    實質活動是 attraction、meal、transport、lodging；transfer/rest 不算。
-4. 單一 attraction/meal/shopping 通常不可超過 180 分鐘。若是大型園區、博物館或購物區，也請拆成「園區重點區域/午餐/周邊景點」等多個 activities，不要用一條 10:00-16:00 帶過。
+4. 單一 attraction/meal/shopping 通常不可超過 180 分鐘。若 seed 標示 full_day_anchor=true，或候選明顯是大型園區/樂園/滑雪場/博物館/購物區，可安排較長，但請拆成「主活動/午餐/周邊或休息」等多個 activities，不要只用一條 10:00-16:00 帶過。
 5. 活動可以跨多個連續 slot，例如 10:00-12:00 佔用 day1-1000 和 day1-1100。
 6. 若需要交通或休息，可建立 type=transfer/rest，candidate_id 可為 null，但仍須使用 usable=true 的 slot。
 7. 餐廳請排在合理餐期；若 opening_hours 未知，在 reason 中說明需要再確認。
 8. 禁止以「自由活動」「休息」作為某一天唯一或主要內容；它們只能當輔助空檔。
 9. 每個 attraction/meal/shopping 的 reason 必須說明：對應使用者哪個需求、為什麼放在這個時段、若候選資料有 rating/address/opening_hours 則簡短引用。
 10. 若使用者只是說「最好能滑雪」或「想滑雪」，不可每天都排滑雪，也不可一天換多個雪場；5 天以上旅程通常安排 1-2 天滑雪，其餘穿插美食、自然、文化、市區或購物。只有使用者明確要求「每天滑雪」或「滑雪巡迴」才可連續多天滑雪。
+11. 若使用 stateful_seed，warnings 請列出 seed alignment 問題，例如 missing_anchor、moved_anchor、placeholder_unfilled；沒有則回傳空陣列。
 
 輸出必須是純 JSON，不含 Markdown。格式：
 {{
@@ -1267,6 +1475,10 @@ def fill_timetable_slots_for_state(agent: Any, current_state: PlanningState) -> 
             current_state.constraints.setdefault("slot_filling_warnings", []).append(
                 "LLM did not return valid slot filling JSON"
             )
+            _append_seed_fallback_warning(
+                current_state,
+                "LLM 未回傳有效 JSON，改用 programmatic fallback；stateful seed alignment 需再檢查。",
+            )
             fallback_plan = _build_programmatic_creative_plan(
                 current_state=current_state,
                 skeletons=skeletons,
@@ -1301,6 +1513,10 @@ def fill_timetable_slots_for_state(agent: Any, current_state: PlanningState) -> 
             current_state.constraints.setdefault("slot_filling_warnings", []).append(
                 "slot filling JSON contained no usable activities"
             )
+            _append_seed_fallback_warning(
+                current_state,
+                "LLM 回傳內容無可用活動，改用 programmatic fallback；stateful seed alignment 需再檢查。",
+            )
             fallback_plan = _build_programmatic_creative_plan(
                 current_state=current_state,
                 skeletons=skeletons,
@@ -1317,6 +1533,10 @@ def fill_timetable_slots_for_state(agent: Any, current_state: PlanningState) -> 
                 }
     except Exception as exc:
         current_state.constraints.setdefault("slot_filling_warnings", []).append(str(exc))
+        _append_seed_fallback_warning(
+            current_state,
+            "slot filling 發生例外，改用 programmatic fallback；stateful seed alignment 需再檢查。",
+        )
         fallback_plan = _build_programmatic_creative_plan(
             current_state=current_state,
             skeletons=skeletons,

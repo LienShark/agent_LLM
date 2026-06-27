@@ -101,19 +101,29 @@ def print_state_checkpoint(label: str, state: PlanningState) -> None:
     print("constraints:", json.dumps(state.constraints, ensure_ascii=False, indent=2, default=str))
     print("================================\n", flush=True)
 
-def run_planner_sync_v2(planner: PlannerAgent, state: PlanningState) -> PlanningState:
-    demo_state = run_stateful_demo_pipeline(
-        state.user_query,
-        auto_repair=False,
-    )
+def attach_stateful_seed(state: PlanningState) -> PlanningState:
+    if state.constraints.get("stateful_seed_itinerary"):
+        return state
+    try:
+        demo_state = run_stateful_demo_pipeline(
+            state.user_query,
+            auto_repair=False,
+        )
+    except Exception as exc:
+        state.constraints.setdefault("stateful_seed_warnings", []).append(str(exc))
+        return state
 
     state.constraints["stateful_seed_itinerary"] = demo_state.draft_itinerary
     state.constraints["stateful_trip_brief"] = demo_state.trip_brief
     state.constraints["stateful_research_context"] = demo_state.research_context
     state.constraints["stateful_review"] = demo_state.review
+    return state
 
 # 依序執行 PlannerAgent 的初版規劃、工具搜尋、選擇、排時段與推薦理由流程。
 def run_planner_sync(planner: PlannerAgent, state: PlanningState) -> PlanningState:
+    state = attach_stateful_seed(state)
+    print_state_checkpoint("after attach_stateful_seed", state)
+
     state = planner.generate_initial_plan(state)
     print_state_checkpoint("after generate_initial_plan", state)
 
