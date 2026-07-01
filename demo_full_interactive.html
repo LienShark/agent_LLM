@@ -1,0 +1,1064 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI 旅遊規劃助理 - 完整互動 Demo</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .phone-frame {
+            max-width: 420px;
+            width: 100%;
+            height: 85vh;
+            background: white;
+            border-radius: 32px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 16px 20px;
+            text-align: center;
+            flex-shrink: 0;
+        }
+
+        .header h1 {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .header p {
+            font-size: 11px;
+            opacity: 0.9;
+        }
+
+        .progress-bar {
+            background: rgba(255, 255, 255, 0.2);
+            height: 4px;
+            margin-top: 10px;
+            border-radius: 2px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            background: white;
+            height: 100%;
+            width: 0%;
+            transition: width 0.5s ease;
+        }
+
+        .tabs {
+            display: flex;
+            border-bottom: 2px solid #f0f0f0;
+            flex-shrink: 0;
+        }
+
+        .tab {
+            flex: 1;
+            padding: 12px;
+            text-align: center;
+            font-size: 13px;
+            font-weight: 600;
+            color: #999;
+            cursor: pointer;
+            transition: all 0.2s;
+            border-bottom: 2px solid transparent;
+            margin-bottom: -2px;
+        }
+
+        .tab.active {
+            color: #667eea;
+            border-bottom-color: #667eea;
+        }
+
+        .content {
+            flex: 1;
+            overflow-y: auto;
+            padding: 16px;
+        }
+
+        .screen {
+            display: none;
+        }
+
+        .screen.active {
+            display: block;
+        }
+
+        /* Chat Styles */
+        .chat-container {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .chat-message {
+            display: flex;
+            gap: 10px;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            flex-shrink: 0;
+        }
+
+        .avatar.user {
+            background: #e0e0e0;
+        }
+
+        .message-bubble {
+            background: #f8f9fa;
+            padding: 12px 14px;
+            border-radius: 12px;
+            font-size: 13px;
+            line-height: 1.6;
+            color: #333;
+            max-width: 85%;
+        }
+
+        .message-bubble.user {
+            background: #667eea;
+            color: white;
+            margin-left: auto;
+        }
+
+        .option-card {
+            background: white;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            padding: 12px;
+            margin: 8px 0;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .option-card:hover {
+            border-color: #667eea;
+        }
+
+        .option-card.selected {
+            border-color: #667eea;
+            background: #f0f4ff;
+        }
+
+        .option-card.selected .check-icon {
+            display: flex;
+        }
+
+        .check-icon {
+            display: none;
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            background: #667eea;
+            color: white;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+        }
+
+        .option-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 6px;
+        }
+
+        .option-title {
+            font-weight: 600;
+            font-size: 13px;
+            color: #333;
+        }
+
+        .price-badge {
+            background: #667eea;
+            color: white;
+            padding: 3px 8px;
+            border-radius: 10px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .price-badge.best {
+            background: #2e7d32;
+        }
+
+        .option-details {
+            font-size: 12px;
+            color: #666;
+            line-height: 1.4;
+        }
+
+        .badge {
+            display: inline-block;
+            background: #e8f5e9;
+            color: #2e7d32;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 10px;
+            font-weight: 600;
+            margin-left: 6px;
+        }
+
+        .badge.warning {
+            background: #fff3e0;
+            color: #f57c00;
+        }
+
+        .btn-primary {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 12px;
+            transition: transform 0.2s;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+        }
+
+        .btn-primary:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .btn-secondary {
+            width: 100%;
+            padding: 10px;
+            background: white;
+            color: #667eea;
+            border: 2px solid #667eea;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 8px;
+        }
+
+        .expand-btn {
+            background: none;
+            border: none;
+            color: #667eea;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            padding: 8px 0;
+            width: 100%;
+            text-align: center;
+        }
+
+        .collapsed-section {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s;
+        }
+
+        .collapsed-section.expanded {
+            max-height: 800px;
+        }
+
+        /* Day Card */
+        .day-card {
+            background: #f8f9fa;
+            border-radius: 12px;
+            margin: 10px 0;
+            overflow: hidden;
+        }
+
+        .day-header {
+            padding: 12px;
+            background: #667eea;
+            color: white;
+            font-weight: 600;
+            font-size: 13px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        .day-content {
+            padding: 12px;
+            font-size: 12px;
+            line-height: 1.6;
+            color: #555;
+        }
+
+        .day-discussion {
+            background: #fff9e6;
+            border-left: 3px solid #ffc107;
+            padding: 10px;
+            margin-top: 10px;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .discussion-input-group {
+            display: flex;
+            gap: 8px;
+            margin-top: 8px;
+        }
+
+        .discussion-input {
+            flex: 1;
+            padding: 10px;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 12px;
+        }
+
+        .send-btn {
+            padding: 10px 14px;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 12px;
+            cursor: pointer;
+        }
+
+        .ai-response {
+            background: white;
+            padding: 10px;
+            border-radius: 8px;
+            margin-top: 8px;
+            font-size: 12px;
+            color: #333;
+            border: 1px solid #e0e0e0;
+        }
+
+        .day-status {
+            font-size: 11px;
+            padding: 2px 8px;
+            border-radius: 10px;
+            background: rgba(255,255,255,0.2);
+        }
+
+        .day-status.confirmed {
+            background: #4caf50;
+        }
+
+        /* History */
+        .history-item {
+            background: #f8f9fa;
+            padding: 14px;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .history-item:hover {
+            background: #e9ecef;
+        }
+
+        .history-title {
+            font-weight: 600;
+            font-size: 14px;
+            color: #333;
+            margin-bottom: 4px;
+        }
+
+        .history-meta {
+            font-size: 11px;
+            color: #999;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .history-status {
+            color: #2e7d32;
+            font-weight: 600;
+        }
+
+        .history-status.draft {
+            color: #f57c00;
+        }
+
+        /* Summary */
+        .summary-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 16px;
+            border-radius: 12px;
+            margin: 10px 0;
+        }
+
+        .summary-title {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 6px 0;
+            font-size: 13px;
+            border-bottom: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .summary-row:last-child {
+            border-bottom: none;
+            font-weight: 700;
+            font-size: 15px;
+            padding-top: 10px;
+        }
+
+        /* Input Area */
+        .input-area {
+            padding: 12px 16px;
+            border-top: 1px solid #e0e0e0;
+            display: flex;
+            gap: 10px;
+            flex-shrink: 0;
+            background: white;
+        }
+
+        .main-input {
+            flex: 1;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 20px;
+            font-size: 13px;
+            outline: none;
+        }
+
+        .main-input:focus {
+            border-color: #667eea;
+        }
+
+        .main-send-btn {
+            width: 44px;
+            height: 44px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            font-size: 18px;
+            cursor: pointer;
+        }
+
+        /* Loading */
+        .typing-indicator {
+            display: flex;
+            gap: 4px;
+            padding: 8px 12px;
+        }
+
+        .typing-dot {
+            width: 8px;
+            height: 8px;
+            background: #667eea;
+            border-radius: 50%;
+            animation: typing 1s infinite;
+        }
+
+        .typing-dot:nth-child(2) { animation-delay: 0.2s; }
+        .typing-dot:nth-child(3) { animation-delay: 0.4s; }
+
+        @keyframes typing {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 1; }
+        }
+
+        .hidden {
+            display: none !important;
+        }
+    </style>
+</head>
+<body>
+    <div class="phone-frame">
+        <!-- Header -->
+        <div class="header">
+            <h1>🤖 AI 旅遊規劃助理</h1>
+            <p>逐步互動式規劃 · 與 AI 討論你的完美行程</p>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+        </div>
+
+        <!-- Tabs -->
+        <div class="tabs">
+            <div class="tab active" data-tab="planning" onclick="switchTab('planning')">📝 規劃中</div>
+            <div class="tab" data-tab="history" onclick="switchTab('history')">📂 歷史紀錄</div>
+        </div>
+
+        <!-- Content -->
+        <div class="content" id="mainContent">
+            <!-- Planning Screen -->
+            <div class="screen active" id="planningScreen">
+                <div class="chat-container" id="chatContainer">
+                    <!-- Messages will be inserted here -->
+                </div>
+            </div>
+
+            <!-- History Screen -->
+            <div class="screen" id="historyScreen">
+                <div class="history-item" onclick="loadHistory('tokyo-march')">
+                    <div class="history-title">🗼 東京五天四夜 2026-03</div>
+                    <div class="history-meta">
+                        <span>2026-02-01 14:30</span>
+                        <span class="history-status">已完成</span>
+                    </div>
+                </div>
+                <div class="history-item" onclick="loadHistory('osaka-april')">
+                    <div class="history-title">🏯 大阪三天兩夜 2026-04</div>
+                    <div class="history-meta">
+                        <span>2026-01-28 09:15</span>
+                        <span class="history-status draft">規劃中</span>
+                    </div>
+                </div>
+                <div class="history-item" onclick="loadHistory('kyoto-may')">
+                    <div class="history-title">⛩️ 京都賞櫻四天三夜 2025-04</div>
+                    <div class="history-meta">
+                        <span>2025-03-15 20:45</span>
+                        <span class="history-status">已完成</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Input Area -->
+        <div class="input-area" id="inputArea">
+            <input type="text" class="main-input" id="mainInput" placeholder="輸入你的旅遊需求...">
+            <button class="main-send-btn" onclick="startPlanning()">➤</button>
+        </div>
+    </div>
+
+    <script>
+        let currentStep = 0;
+        let selectedFlight = null;
+        let selectedHotel = null;
+        let confirmedDays = [];
+        
+        const chatContainer = document.getElementById('chatContainer');
+        const progressFill = document.getElementById('progressFill');
+        const mainInput = document.getElementById('mainInput');
+
+        // Initialize
+        window.onload = function() {
+            addAIMessage("哈囉！我是你的 AI 旅遊規劃助理 🤖\n\n請告訴我你的旅遊需求，例如：\n「2026年三月去東京五天四夜，想體驗動漫和美食」");
+        };
+
+        function switchTab(tab) {
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            document.querySelector(`.tab[data-tab="${tab}"]`).classList.add('active');
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            document.getElementById(tab + 'Screen').classList.add('active');
+        }
+
+        function startPlanning() {
+            const query = mainInput.value || "2026年三月去東京五天四夜，動漫和美食";
+            mainInput.value = "";
+            addUserMessage(query);
+            showTyping();
+            
+            setTimeout(() => {
+                hideTyping();
+                currentStep = 1;
+                updateProgress(20);
+                showFlightOptions();
+            }, 1500);
+        }
+
+        function showFlightOptions() {
+            addAIMessage("好的！我正在為你搜尋 2026 年 3 月東京的航班... 🔍");
+            showTyping();
+            
+            setTimeout(() => {
+                hideTyping();
+                addAIMessage("找到了！以下是最划算的航班選項。\n\n你可以選擇最便宜的方案，或展開查看其他選項。選好後按「確認」繼續。");
+                
+                const optionsHTML = `
+                    <div style="position: relative;">
+                        <div class="option-card" onclick="selectFlight(this, 1)" id="flight1">
+                            <div class="check-icon">✓</div>
+                            <div class="option-header">
+                                <div class="option-title">💰 最便宜方案</div>
+                                <div class="price-badge best">TWD 8,500</div>
+                            </div>
+                            <div class="option-details">
+                                <strong>華航 CI100</strong> · 3/15 08:30→12:45<br>
+                                <strong>回程 CI101</strong> · 3/19 14:00→17:15
+                            </div>
+                        </div>
+                    </div>
+                    <button class="expand-btn" onclick="toggleFlightOptions()">▼ 查看次低價與第三低價</button>
+                    <div class="collapsed-section" id="moreFlights">
+                        <div class="option-card" onclick="selectFlight(this, 2)" id="flight2">
+                            <div class="check-icon">✓</div>
+                            <div class="option-header">
+                                <div class="option-title">⏰ 次低價方案</div>
+                                <div class="price-badge">TWD 9,200</div>
+                            </div>
+                            <div class="option-details">
+                                <strong>長榮 BR198</strong> · 3/15 10:00→14:20<br>
+                                <strong>回程 BR197</strong> · 3/19 16:30→19:45
+                                <span class="badge">時段較佳</span>
+                            </div>
+                        </div>
+                        <div class="option-card" onclick="selectFlight(this, 3)" id="flight3">
+                            <div class="check-icon">✓</div>
+                            <div class="option-header">
+                                <div class="option-title">✈️ 第三低價</div>
+                                <div class="price-badge">TWD 10,100</div>
+                            </div>
+                            <div class="option-details">
+                                <strong>星宇 JX800</strong> · 3/15 07:00→11:10<br>
+                                <strong>回程 JX801</strong> · 3/19 18:00→21:20
+                                <span class="badge warning">早班機</span>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="btn-primary" id="confirmFlightBtn" onclick="confirmFlight()" disabled>請先選擇航班</button>
+                `;
+                addCustomHTML(optionsHTML);
+            }, 2000);
+        }
+
+        function toggleFlightOptions() {
+            const section = document.getElementById('moreFlights');
+            const btn = event.target;
+            if (section.classList.contains('expanded')) {
+                section.classList.remove('expanded');
+                btn.textContent = '▼ 查看次低價與第三低價';
+            } else {
+                section.classList.add('expanded');
+                btn.textContent = '▲ 收起其他選項';
+            }
+        }
+
+        function selectFlight(card, id) {
+            document.querySelectorAll('.option-card').forEach(c => c.classList.remove('selected'));
+            card.classList.add('selected');
+            selectedFlight = id;
+            const btn = document.getElementById('confirmFlightBtn');
+            btn.disabled = false;
+            btn.textContent = '✓ 確認航班，進入飯店選擇';
+        }
+
+        function confirmFlight() {
+            const flightNames = { 1: '華航 CI100 (TWD 8,500)', 2: '長榮 BR198 (TWD 9,200)', 3: '星宇 JX800 (TWD 10,100)' };
+            addUserMessage("我選擇 " + flightNames[selectedFlight]);
+            showTyping();
+            
+            setTimeout(() => {
+                hideTyping();
+                currentStep = 2;
+                updateProgress(40);
+                showHotelOptions();
+            }, 1000);
+        }
+
+        function showHotelOptions() {
+            addAIMessage("太棒了！航班已確認 ✅\n\n現在讓我為你搜尋飯店...");
+            showTyping();
+            
+            setTimeout(() => {
+                hideTyping();
+                addAIMessage("以下是符合你日期的飯店選項：");
+                
+                const optionsHTML = `
+                    <div class="option-card" onclick="selectHotel(this, 1)" id="hotel1">
+                        <div class="check-icon">✓</div>
+                        <div class="option-header">
+                            <div class="option-title">🏨 新宿格拉斯麗飯店</div>
+                            <div class="price-badge best">TWD 3,200/晚</div>
+                        </div>
+                        <div class="option-details">
+                            ⭐ 4.5/5 · 新宿站步行 3 分鐘<br>
+                            哥吉拉主題飯店！<span class="badge">動漫迷推薦</span>
+                        </div>
+                    </div>
+                    <div class="option-card" onclick="selectHotel(this, 2)" id="hotel2">
+                        <div class="check-icon">✓</div>
+                        <div class="option-header">
+                            <div class="option-title">🏨 淺草 THE GATE 飯店</div>
+                            <div class="price-badge">TWD 2,800/晚</div>
+                        </div>
+                        <div class="option-details">
+                            ⭐ 4.3/5 · 淺草寺步行 2 分鐘<br>
+                            傳統與現代結合<span class="badge">價格最低</span>
+                        </div>
+                    </div>
+                    <div class="option-card" onclick="selectHotel(this, 3)" id="hotel3">
+                        <div class="check-icon">✓</div>
+                        <div class="option-header">
+                            <div class="option-title">🏨 澀谷 STREAM HOTEL</div>
+                            <div class="price-badge">TWD 4,100/晚</div>
+                        </div>
+                        <div class="option-details">
+                            ⭐ 4.7/5 · 澀谷站直結<br>
+                            2024 新開幕<span class="badge warning">較貴</span>
+                        </div>
+                    </div>
+                    <button class="btn-primary" id="confirmHotelBtn" onclick="confirmHotel()" disabled>請先選擇飯店</button>
+                `;
+                addCustomHTML(optionsHTML);
+            }, 2000);
+        }
+
+        function selectHotel(card, id) {
+            document.querySelectorAll('.option-card').forEach(c => c.classList.remove('selected'));
+            card.classList.add('selected');
+            selectedHotel = id;
+            const btn = document.getElementById('confirmHotelBtn');
+            btn.disabled = false;
+            btn.textContent = '✓ 確認飯店，開始規劃行程';
+        }
+
+        function confirmHotel() {
+            const hotelNames = { 1: '新宿格拉斯麗飯店 (TWD 3,200/晚)', 2: '淺草 THE GATE (TWD 2,800/晚)', 3: '澀谷 STREAM (TWD 4,100/晚)' };
+            addUserMessage("我選擇 " + hotelNames[selectedHotel]);
+            showTyping();
+            
+            setTimeout(() => {
+                hideTyping();
+                currentStep = 3;
+                updateProgress(60);
+                showItinerary();
+            }, 1000);
+        }
+
+        function showItinerary() {
+            addAIMessage("完美！航班和飯店都確認了 ✅✅\n\n現在讓我為你規劃每日行程。你可以逐日確認，有任何想法都可以跟我討論！");
+            
+            const itineraryHTML = `
+                <div class="day-card" id="day1Card">
+                    <div class="day-header" onclick="toggleDay(1)">
+                        <span>Day 1 - 抵達與初探</span>
+                        <span class="day-status" id="day1Status">待確認</span>
+                    </div>
+                    <div class="day-content" id="day1Content">
+                        <strong>下午 13:00</strong> 抵達成田機場<br>
+                        <strong>下午 15:00</strong> 飯店 Check-in<br>
+                        <strong>傍晚 17:00</strong> 新宿御苑散步<br>
+                        <strong>晚上 19:00</strong> 歌舞伎町一蘭拉麵
+                        
+                        <div class="day-discussion">
+                            <strong>💬 與 AI 討論</strong>
+                            <div class="discussion-input-group">
+                                <input type="text" class="discussion-input" id="discuss1" placeholder="例如：第一天想輕鬆一點...">
+                                <button class="send-btn" onclick="discussDay(1)">送出</button>
+                            </div>
+                            <div class="ai-response hidden" id="response1"></div>
+                        </div>
+                        <button class="btn-secondary" onclick="confirmDay(1)">✓ 確認 Day 1</button>
+                    </div>
+                </div>
+                
+                <div class="day-card" id="day2Card">
+                    <div class="day-header" onclick="toggleDay(2)">
+                        <span>Day 2 - 動漫聖地巡禮</span>
+                        <span class="day-status" id="day2Status">待確認</span>
+                    </div>
+                    <div class="day-content" id="day2Content" style="display:none;">
+                        <strong>上午 09:00</strong> 秋葉原電器街<br>
+                        <strong>中午 12:00</strong> 女僕咖啡廳午餐<br>
+                        <strong>下午 14:00</strong> 中野百老匯<br>
+                        <strong>晚上 18:00</strong> 池袋 Animate 旗艦店
+                        
+                        <div class="day-discussion">
+                            <strong>💬 與 AI 討論</strong>
+                            <div class="discussion-input-group">
+                                <input type="text" class="discussion-input" id="discuss2" placeholder="想加入其他動漫景點？">
+                                <button class="send-btn" onclick="discussDay(2)">送出</button>
+                            </div>
+                            <div class="ai-response hidden" id="response2"></div>
+                        </div>
+                        <button class="btn-secondary" onclick="confirmDay(2)">✓ 確認 Day 2</button>
+                    </div>
+                </div>
+                
+                <div class="day-card" id="day3Card">
+                    <div class="day-header" onclick="toggleDay(3)">
+                        <span>Day 3 - 美食與文化</span>
+                        <span class="day-status" id="day3Status">待確認</span>
+                    </div>
+                    <div class="day-content" id="day3Content" style="display:none;">
+                        <strong>上午 07:00</strong> 築地市場早餐<br>
+                        <strong>上午 10:00</strong> 淺草寺參拜<br>
+                        <strong>下午 14:00</strong> 晴空塔觀景<br>
+                        <strong>晚上 18:00</strong> 銀座壽司大
+                        
+                        <div class="day-discussion">
+                            <strong>💬 與 AI 討論</strong>
+                            <div class="discussion-input-group">
+                                <input type="text" class="discussion-input" id="discuss3" placeholder="想換其他餐廳？">
+                                <button class="send-btn" onclick="discussDay(3)">送出</button>
+                            </div>
+                            <div class="ai-response hidden" id="response3"></div>
+                        </div>
+                        <button class="btn-secondary" onclick="confirmDay(3)">✓ 確認 Day 3</button>
+                    </div>
+                </div>
+                
+                <div class="day-card" id="day4Card">
+                    <div class="day-header" onclick="toggleDay(4)">
+                        <span>Day 4 - 深度探索</span>
+                        <span class="day-status" id="day4Status">待確認</span>
+                    </div>
+                    <div class="day-content" id="day4Content" style="display:none;">
+                        <strong>上午 09:00</strong> 明治神宮<br>
+                        <strong>中午 12:00</strong> 原宿竹下通<br>
+                        <strong>下午 15:00</strong> 澀谷購物<br>
+                        <strong>晚上 19:00</strong> 東京鐵塔夜景
+                        
+                        <div class="day-discussion">
+                            <strong>💬 與 AI 討論</strong>
+                            <div class="discussion-input-group">
+                                <input type="text" class="discussion-input" id="discuss4" placeholder="有其他想去的地方嗎？">
+                                <button class="send-btn" onclick="discussDay(4)">送出</button>
+                            </div>
+                            <div class="ai-response hidden" id="response4"></div>
+                        </div>
+                        <button class="btn-secondary" onclick="confirmDay(4)">✓ 確認 Day 4</button>
+                    </div>
+                </div>
+                
+                <div class="day-card" id="day5Card">
+                    <div class="day-header" onclick="toggleDay(5)">
+                        <span>Day 5 - 返程</span>
+                        <span class="day-status" id="day5Status">待確認</span>
+                    </div>
+                    <div class="day-content" id="day5Content" style="display:none;">
+                        <strong>上午 09:00</strong> 最後採買伴手禮<br>
+                        <strong>中午 11:00</strong> 前往成田機場<br>
+                        <strong>下午 14:00</strong> 搭機返台<br>
+                        <strong>下午 17:15</strong> 抵達桃園機場
+                        
+                        <div class="day-discussion">
+                            <strong>💬 與 AI 討論</strong>
+                            <div class="discussion-input-group">
+                                <input type="text" class="discussion-input" id="discuss5" placeholder="需要推薦伴手禮嗎？">
+                                <button class="send-btn" onclick="discussDay(5)">送出</button>
+                            </div>
+                            <div class="ai-response hidden" id="response5"></div>
+                        </div>
+                        <button class="btn-secondary" onclick="confirmDay(5)">✓ 確認 Day 5</button>
+                    </div>
+                </div>
+                
+                <button class="btn-primary hidden" id="finishBtn" onclick="finishPlanning()">🎉 完成規劃，儲存行程</button>
+            `;
+            addCustomHTML(itineraryHTML);
+        }
+
+        function toggleDay(day) {
+            const content = document.getElementById('day' + day + 'Content');
+            content.style.display = content.style.display === 'none' ? 'block' : 'none';
+        }
+
+        function discussDay(day) {
+            const input = document.getElementById('discuss' + day);
+            const response = document.getElementById('response' + day);
+            const query = input.value;
+            
+            if (!query) return;
+            
+            const responses = {
+                1: "沒問題！我把第一天改輕鬆一點，把新宿御苑改成在飯店附近散步就好，晚餐時間也延後到 20:00，讓你有充足時間休息 😊",
+                2: "好建議！我幫你加入東京動漫中心（Tokyo Anime Center），安排在下午 16:00，這樣動漫迷的一天更完整！",
+                3: "當然！如果預算考量，我推薦「壽司大」換成「すし鮮」，同樣是築地出身的師傅，但價格只要一半！",
+                4: "好的！我幫你把東京鐵塔改成六本木 Hills 展望台，可以同時看到東京鐵塔和晴空塔，夜景更壯觀！",
+                5: "推薦必買：東京芭娜娜、白色戀人、ROYCE 巧克力、Pocky 限定版。要我標記成田機場哪些店有賣嗎？"
+            };
+            
+            response.textContent = "🤖 " + responses[day];
+            response.classList.remove('hidden');
+            input.value = "";
+        }
+
+        function confirmDay(day) {
+            const status = document.getElementById('day' + day + 'Status');
+            status.textContent = '✓ 已確認';
+            status.classList.add('confirmed');
+            confirmedDays.push(day);
+            
+            // Open next day
+            if (day < 5) {
+                document.getElementById('day' + (day + 1) + 'Content').style.display = 'block';
+            }
+            
+            updateProgress(60 + confirmedDays.length * 8);
+            
+            if (confirmedDays.length === 5) {
+                document.getElementById('finishBtn').classList.remove('hidden');
+            }
+        }
+
+        function finishPlanning() {
+            currentStep = 4;
+            updateProgress(100);
+            
+            const summaryHTML = `
+                <div class="summary-card">
+                    <div class="summary-title">🎉 行程規劃完成！</div>
+                    <div class="summary-row">
+                        <span>航班</span>
+                        <span>華航 CI100/101</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>飯店</span>
+                        <span>新宿格拉斯麗 × 4 晚</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>航班費用</span>
+                        <span>TWD 8,500</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>住宿費用</span>
+                        <span>TWD 12,800</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>預估總費用</span>
+                        <span>TWD 21,300</span>
+                    </div>
+                </div>
+            `;
+            addCustomHTML(summaryHTML);
+            
+            addAIMessage("已儲存為「🗼 東京五天四夜 2026-03」！\n\n你可以隨時在「歷史紀錄」中找到這個行程，也可以繼續跟我討論調整。\n\n祝你旅途愉快！✈️🎌");
+        }
+
+        function loadHistory(id) {
+            switchTab('planning');
+            chatContainer.innerHTML = '';
+            
+            if (id === 'tokyo-march') {
+                addAIMessage("載入「🗼 東京五天四夜 2026-03」...");
+                setTimeout(() => {
+                    const summaryHTML = `
+                        <div class="summary-card">
+                            <div class="summary-title">🗼 東京五天四夜 2026-03</div>
+                            <div class="summary-row">
+                                <span>航班</span>
+                                <span>華航 CI100/101</span>
+                            </div>
+                            <div class="summary-row">
+                                <span>飯店</span>
+                                <span>新宿格拉斯麗 × 4 晚</span>
+                            </div>
+                            <div class="summary-row">
+                                <span>預估總費用</span>
+                                <span>TWD 21,300</span>
+                            </div>
+                        </div>
+                        <button class="btn-secondary" onclick="location.reload()">📝 重新規劃新行程</button>
+                        <button class="btn-primary" onclick="alert('開啟調整模式...')">✏️ 調整此行程</button>
+                    `;
+                    addCustomHTML(summaryHTML);
+                    addAIMessage("這是你之前完成的行程。要調整任何部分嗎？或者我們開始規劃新的旅程？");
+                }, 500);
+            } else if (id === 'osaka-april') {
+                addAIMessage("載入「🏯 大阪三天兩夜 2026-04」...\n\n這個行程還在規劃中，我們繼續吧！");
+            }
+        }
+
+        // Helper functions
+        function addAIMessage(text) {
+            const msg = document.createElement('div');
+            msg.className = 'chat-message';
+            msg.innerHTML = `
+                <div class="avatar">🤖</div>
+                <div class="message-bubble">${text.replace(/\n/g, '<br>')}</div>
+            `;
+            chatContainer.appendChild(msg);
+            scrollToBottom();
+        }
+
+        function addUserMessage(text) {
+            const msg = document.createElement('div');
+            msg.className = 'chat-message';
+            msg.style.justifyContent = 'flex-end';
+            msg.innerHTML = `<div class="message-bubble user">${text}</div>`;
+            chatContainer.appendChild(msg);
+            scrollToBottom();
+        }
+
+        function addCustomHTML(html) {
+            const div = document.createElement('div');
+            div.innerHTML = html;
+            div.style.animation = 'fadeIn 0.3s ease';
+            chatContainer.appendChild(div);
+            scrollToBottom();
+        }
+
+        function showTyping() {
+            const typing = document.createElement('div');
+            typing.id = 'typingIndicator';
+            typing.className = 'chat-message';
+            typing.innerHTML = `
+                <div class="avatar">🤖</div>
+                <div class="message-bubble">
+                    <div class="typing-indicator">
+                        <div class="typing-dot"></div>
+                        <div class="typing-dot"></div>
+                        <div class="typing-dot"></div>
+                    </div>
+                </div>
+            `;
+            chatContainer.appendChild(typing);
+            scrollToBottom();
+        }
+
+        function hideTyping() {
+            const typing = document.getElementById('typingIndicator');
+            if (typing) typing.remove();
+        }
+
+        function updateProgress(percent) {
+            progressFill.style.width = percent + '%';
+        }
+
+        function scrollToBottom() {
+            const content = document.getElementById('mainContent');
+            content.scrollTop = content.scrollHeight;
+        }
+    </script>
+</body>
+</html>

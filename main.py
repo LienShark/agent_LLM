@@ -32,6 +32,8 @@ from planner.slot_filling import (
     build_timetable_skeleton_for_state,
     fill_timetable_slots_for_state,
 )
+from planner.slot_filling_v2 import fill_timetable_slots_v2_for_state
+from planner.timetable_v2 import build_timetable_skeleton_v2_for_state
 from planner.utils import (
     content_lines_to_activities,
     extract_destination_from_query,
@@ -840,6 +842,12 @@ class PlannerAgent:
 
     def fill_timetable_slots(self, current_state: PlanningState) -> PlanningState:
         return fill_timetable_slots_for_state(self, current_state)
+
+    def build_timetable_skeleton_v2(self, current_state: PlanningState) -> PlanningState:
+        return build_timetable_skeleton_v2_for_state(self, current_state)
+
+    def fill_timetable_slots_v2(self, current_state: PlanningState) -> PlanningState:
+        return fill_timetable_slots_v2_for_state(self, current_state)
 
     # ... (這是你原來的 optimize_itinerary 函數) ...
 

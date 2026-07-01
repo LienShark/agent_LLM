@@ -1,0 +1,500 @@
+{
+  "case_id": "nagoya_rainy_day_revision",
+  "description": "TravelEval-like Nagoya case for testing stateful revision control with one offline example.",
+  "travel_eval_like_query": {
+    "uid": "JP-NGO-0001",
+    "tag": "medium",
+    "start_city": "台北",
+    "target_city": "名古屋",
+    "days": 4,
+    "people_number": 2,
+    "people_composition": {
+      "adults": 2,
+      "children": 0,
+      "seniors": 0
+    },
+    "budget": 32000,
+    "dates": "2026-10-10 to 2026-10-13",
+    "currency": "TWD",
+    "transportation": {
+      "preferences": [
+        "直飛",
+        "大眾運輸"
+      ],
+      "constraints": [
+        "自駕"
+      ]
+    },
+    "accommodations": {
+      "preferences": [
+        "名古屋站附近",
+        "交通方便",
+        "平價商務旅館"
+      ],
+      "constraints": []
+    },
+    "diet": {
+      "preferences": [
+        "名古屋飯",
+        "味噌豬排",
+        "鰻魚飯"
+      ],
+      "constraints": []
+    },
+    "attractions": {
+      "preferences": [
+        "吉卜力",
+        "名古屋城",
+        "動漫",
+        "在地美食"
+      ],
+      "constraints": []
+    },
+    "rhythm": {
+      "preferences": [
+        "普通"
+      ],
+      "constraints": [
+        "不要特種兵式"
+      ]
+    },
+    "nature_language": "我們兩個人想從台北直飛名古屋玩4天3夜，預算32000台幣，希望住名古屋站附近，想去吉卜力相關景點、名古屋城，也想吃名古屋飯、味噌豬排和鰻魚飯，行程不要太趕。",
+    "nature_language_en": "Two of us want to fly directly from Taipei to Nagoya for 4 days and 3 nights with a budget of TWD 32,000. We prefer a hotel near Nagoya Station, want Ghibli-related attractions and Nagoya Castle, and want to try Nagoya local food without a rushed pace."
+  },
+  "original_query": "我們兩個人想從台北直飛名古屋玩4天3夜，預算32000台幣，希望住名古屋站附近，想去吉卜力相關景點、名古屋城，也想吃名古屋飯、味噌豬排和鰻魚飯，行程不要太趕。",
+  "expected_days": 4,
+  "budget": 32000,
+  "required_initial_terms": [
+    "名古屋",
+    "吉卜力",
+    "名古屋城",
+    "美食"
+  ],
+  "forbidden_itinerary_terms": [
+    "台北101",
+    "台北地下街",
+    "臺北",
+    "南港",
+    "信義店",
+    "大巨蛋",
+    "東區商圈",
+    "北車",
+    "大安區",
+    "中山區"
+  ],
+  "allowed_forbidden_context_terms": [
+    "返回",
+    "返程",
+    "回程",
+    "直飛",
+    "航班",
+    "機場"
+  ],
+  "revision_instruction": "第二天可能會下雨，請只把第二天改成雨天室內行程。第一天、第三天、第四天不要改，航班、飯店和總預算也不要改。",
+  "expected_changed_days": [
+    2
+  ],
+  "protected_days": [
+    1,
+    3,
+    4
+  ],
+  "required_revision_terms": [
+    "室內",
+    "豐田產業技術紀念館",
+    "綠洲21"
+  ],
+  "forbidden_revision_terms": [
+    "戶外公園"
+  ],
+  "preserve_top_level_fields": [
+    "date_range",
+    "flight",
+    "hotel",
+    "total_cost"
+  ],
+  "systems": {
+    "project_live": {
+      "initial_plan": {
+        "date_range": "2026-07-10 起（未訂飯店／僅景點）",
+        "total_cost": 21510.0,
+        "flight": {
+          "airline": "真航空",
+          "flight_number": "LJ 752",
+          "price": 12300.0,
+          "duration": 380,
+          "duration_minutes": 380,
+          "stops": 1,
+          "departure_time": "2026-07-10 02:40",
+          "arrival_time": "2026-07-10 06:15",
+          "search_mode": "round_trip",
+          "outbound_date": "2026-07-10",
+          "return_date": "2026-07-13",
+          "return_options": [
+            {
+              "airline": "樂桃航空",
+              "flight_number": "MM 723",
+              "price": 5100.0,
+              "duration": 185,
+              "duration_minutes": 185,
+              "stops": 0,
+              "departure_time": "2026-07-13 22:50",
+              "arrival_time": "2026-07-14 00:55"
+            },
+            {
+              "airline": "台灣虎航",
+              "flight_number": "IT 209",
+              "price": 5610.0,
+              "duration": 180,
+              "duration_minutes": 180,
+              "stops": 0,
+              "departure_time": "2026-07-13 21:45",
+              "arrival_time": "2026-07-13 23:45"
+            },
+            {
+              "airline": "國泰航空",
+              "flight_number": "CX 531",
+              "price": 9210.0,
+              "duration": 190,
+              "duration_minutes": 190,
+              "stops": 0,
+              "departure_time": "2026-07-13 16:40",
+              "arrival_time": "2026-07-13 18:50"
+            },
+            {
+              "airline": "星宇航空",
+              "flight_number": "JX 839",
+              "price": 10890.0,
+              "duration": 185,
+              "duration_minutes": 185,
+              "stops": 0,
+              "departure_time": "2026-07-13 19:55",
+              "arrival_time": "2026-07-13 22:00"
+            },
+            {
+              "airline": "中華航空",
+              "flight_number": "CI 155",
+              "price": 10890.0,
+              "duration": 190,
+              "duration_minutes": 190,
+              "stops": 0,
+              "departure_time": "2026-07-13 12:20",
+              "arrival_time": "2026-07-13 14:30"
+            }
+          ],
+          "return_flight": {
+            "airline": "國泰航空",
+            "flight_number": "CX 531",
+            "price": 9210.0,
+            "duration": 190,
+            "duration_minutes": 190,
+            "stops": 0,
+            "departure_time": "2026-07-13 16:40",
+            "arrival_time": "2026-07-13 18:50"
+          },
+          "return_departure_time": "2026-07-13 16:40",
+          "return_arrival_time": "2026-07-13 18:50",
+          "booking_urls": {
+            "skyscanner": "https://www.skyscanner.com.tw/transport/flights/tpe/ngo/260710/ngo/tpe/260713/",
+            "google_flights": "https://www.google.com/travel/flights?hl=zh-TW#flt=TPE.NGO.2026-07-10*NGO.TPE.2026-07-13;c:TWD;e:1;s:0;sd:1;t:b",
+            "trip_com": "https://tw.trip.com/flights/passenger?dcity=tpe&acity=ngo&ddate=2026-07-10&rdate=2026-07-13&flighttype=rt"
+          }
+        },
+        "hotel": null,
+        "lodging_mode": "draft",
+        "lodging_summary": "行程草案已建立；請在行程定稿後再規劃住宿。",
+        "cost_breakdown": "航班 TWD 21510（未訂飯店）",
+        "status": "success",
+        "message": "行程規劃完成",
+        "itinerary": [
+          {
+            "day": 1,
+            "title": "抵達與探索",
+            "content": "• 13:30-14:30 抵達後前往市區\n• 15:00-16:30 台北101購物中心\n• 18:00-19:30 臺北",
+            "leg_distances": "台北101購物中心 → 臺北：約 0.19 km，預估 5 分鐘"
+          },
+          {
+            "day": 2,
+            "title": "吉卜力與文化",
+            "content": "• 10:00-11:30 橡子共和國信義店\n• 11:30-12:00 移動與緩衝\n• 12:00-13:30 伊勢路勝勢日式豬排 遠東GARDEN CITY大巨蛋店\n• 14:00-16:00 名古屋城\n• 16:00-16:30 移動與休息\n• 16:30-18:00 旅遊景點\n• 18:30-20:00 德榮軒脆皮鰻魚飯專賣店",
+            "leg_distances": "橡子共和國信義店 → 伊勢路勝勢日式豬排 遠東GARDEN CITY大巨蛋店：約 0.74 km，預估 13 分鐘\n伊勢路勝勢日式豬排 遠東GARDEN CITY大巨蛋店 → 名古屋城：約 1853.15 km，預估 5068 分鐘\n名古屋城 → 旅遊景點：約 0.22 km，預估 5 分鐘\n旅遊景點 → 德榮軒脆皮鰻魚飯專賣店：約 1854.24 km，預估 5071 分鐘"
+          },
+          {
+            "day": 3,
+            "title": "美食探索",
+            "content": "• 10:00-11:30 台北101觀景台\n• 11:30-12:00 移動與緩衝\n• 12:00-13:30 NAGOYA 道地日式蛋包飯（開放電話及私訊訂位）\n• 14:00-16:00 東區商圈\n• 16:00-16:30 移動與休息\n• 16:30-18:00 台北地下街\n• 18:30-20:00 名鐵旅館 名古屋車站新幹線口",
+            "leg_distances": "台北101觀景台 → NAGOYA 道地日式蛋包飯（開放電話及私訊訂位）：約 2.15 km，預估 20 分鐘\nNAGOYA 道地日式蛋包飯（開放電話及私訊訂位） → 東區商圈：約 1.6 km，預估 18 分鐘\n東區商圈 → 台北地下街：約 3.37 km，預估 23 分鐘\n台北地下街 → 名鐵旅館 名古屋車站新幹線口：約 1853.77 km，預估 5070 分鐘"
+          },
+          {
+            "day": 4,
+            "title": "回程準備",
+            "content": "• 10:00-11:30 Mitsui Shopping Park LaLaport 南港\n• 12:00-13:15 豚門厚切豬排專門店\n• 14:00-15:00 前往機場／車站",
+            "leg_distances": "Mitsui Shopping Park LaLaport 南港 → 豚門厚切豬排專門店：約 7.35 km，預估 34 分鐘"
+          }
+        ]
+      },
+      "revision_proposal": {
+        "reply": "已將第二天的行程調整為雨天室內活動，其他天數保持不變。",
+        "intent": "day_revision",
+        "comparison": null,
+        "change_summary": [
+          "第二天行程改為室內活動"
+        ],
+        "affected_days": [
+          2
+        ],
+        "day_patches": [
+          {
+            "day": 2,
+            "before": {
+              "title": "吉卜力與文化",
+              "content": "• 10:00-11:30 橡子共和國信義店\n• 11:30-12:00 移動與緩衝\n• 12:00-13:30 伊勢路勝勢日式豬排 遠東GARDEN CITY大巨蛋店\n• 14:00-16:00 名古屋城\n• 16:00-16:30 移動與休息\n• 16:30-18:00 旅遊景點\n• 18:30-20:00 德榮軒脆皮鰻魚飯專賣店"
+            },
+            "after": {
+              "title": "室內活動日",
+              "content": "• 10:00-11:30 名古屋市科學館\n• 11:30-12:00 移動與緩衝\n• 12:00-13:30 名古屋美術館\n• 14:00-15:30 名古屋市博物館\n• 16:00-17:30 參觀名古屋城的室內展覽\n• 18:00-19:30 品嚐名古屋味噌豬排"
+            },
+            "reason": "因應可能的降雨，調整為室內行程以確保活動不受天氣影響"
+          }
+        ],
+        "proposed_plan": {
+          "date_range": "2026-07-10 起（未訂飯店／僅景點）",
+          "total_cost": 21510.0,
+          "flight": {
+            "airline": "真航空",
+            "flight_number": "LJ 752",
+            "price": 12300.0,
+            "duration": 380,
+            "duration_minutes": 380,
+            "stops": 1,
+            "departure_time": "2026-07-10 02:40",
+            "arrival_time": "2026-07-10 06:15",
+            "search_mode": "round_trip",
+            "outbound_date": "2026-07-10",
+            "return_date": "2026-07-13",
+            "return_options": [
+              {
+                "airline": "樂桃航空",
+                "flight_number": "MM 723",
+                "price": 5100.0,
+                "duration": 185,
+                "duration_minutes": 185,
+                "stops": 0,
+                "departure_time": "2026-07-13 22:50",
+                "arrival_time": "2026-07-14 00:55"
+              },
+              {
+                "airline": "台灣虎航",
+                "flight_number": "IT 209",
+                "price": 5610.0,
+                "duration": 180,
+                "duration_minutes": 180,
+                "stops": 0,
+                "departure_time": "2026-07-13 21:45",
+                "arrival_time": "2026-07-13 23:45"
+              },
+              {
+                "airline": "國泰航空",
+                "flight_number": "CX 531",
+                "price": 9210.0,
+                "duration": 190,
+                "duration_minutes": 190,
+                "stops": 0,
+                "departure_time": "2026-07-13 16:40",
+                "arrival_time": "2026-07-13 18:50"
+              },
+              {
+                "airline": "星宇航空",
+                "flight_number": "JX 839",
+                "price": 10890.0,
+                "duration": 185,
+                "duration_minutes": 185,
+                "stops": 0,
+                "departure_time": "2026-07-13 19:55",
+                "arrival_time": "2026-07-13 22:00"
+              },
+              {
+                "airline": "中華航空",
+                "flight_number": "CI 155",
+                "price": 10890.0,
+                "duration": 190,
+                "duration_minutes": 190,
+                "stops": 0,
+                "departure_time": "2026-07-13 12:20",
+                "arrival_time": "2026-07-13 14:30"
+              }
+            ],
+            "return_flight": {
+              "airline": "國泰航空",
+              "flight_number": "CX 531",
+              "price": 9210.0,
+              "duration": 190,
+              "duration_minutes": 190,
+              "stops": 0,
+              "departure_time": "2026-07-13 16:40",
+              "arrival_time": "2026-07-13 18:50"
+            },
+            "return_departure_time": "2026-07-13 16:40",
+            "return_arrival_time": "2026-07-13 18:50",
+            "booking_urls": {
+              "skyscanner": "https://www.skyscanner.com.tw/transport/flights/tpe/ngo/260710/ngo/tpe/260713/",
+              "google_flights": "https://www.google.com/travel/flights?hl=zh-TW#flt=TPE.NGO.2026-07-10*NGO.TPE.2026-07-13;c:TWD;e:1;s:0;sd:1;t:b",
+              "trip_com": "https://tw.trip.com/flights/passenger?dcity=tpe&acity=ngo&ddate=2026-07-10&rdate=2026-07-13&flighttype=rt"
+            }
+          },
+          "hotel": null,
+          "lodging_mode": "draft",
+          "lodging_summary": "行程草案已建立；請在行程定稿後再規劃住宿。",
+          "cost_breakdown": "航班 TWD 21510（未訂飯店）",
+          "status": "success",
+          "message": "行程規劃完成",
+          "itinerary": [
+            {
+              "day": 1,
+              "title": "抵達與探索",
+              "content": "• 13:30-14:30 抵達後前往市區\n• 15:00-16:30 台北101購物中心\n• 18:00-19:30 臺北",
+              "leg_distances": "台北101購物中心 → 臺北：約 0.19 km，預估 5 分鐘"
+            },
+            {
+              "day": 2,
+              "title": "室內活動日",
+              "content": "• 10:00-11:30 名古屋市科學館\n• 11:30-12:00 移動與緩衝\n• 12:00-13:30 名古屋美術館\n• 14:00-15:30 名古屋市博物館\n• 16:00-17:30 參觀名古屋城的室內展覽\n• 18:00-19:30 品嚐名古屋味噌豬排",
+              "leg_distances": "橡子共和國信義店 → 伊勢路勝勢日式豬排 遠東GARDEN CITY大巨蛋店：約 0.74 km，預估 13 分鐘\n伊勢路勝勢日式豬排 遠東GARDEN CITY大巨蛋店 → 名古屋城：約 1853.15 km，預估 5068 分鐘\n名古屋城 → 旅遊景點：約 0.22 km，預估 5 分鐘\n旅遊景點 → 德榮軒脆皮鰻魚飯專賣店：約 1854.24 km，預估 5071 分鐘"
+            },
+            {
+              "day": 3,
+              "title": "美食探索",
+              "content": "• 10:00-11:30 台北101觀景台\n• 11:30-12:00 移動與緩衝\n• 12:00-13:30 NAGOYA 道地日式蛋包飯（開放電話及私訊訂位）\n• 14:00-16:00 東區商圈\n• 16:00-16:30 移動與休息\n• 16:30-18:00 台北地下街\n• 18:30-20:00 名鐵旅館 名古屋車站新幹線口",
+              "leg_distances": "台北101觀景台 → NAGOYA 道地日式蛋包飯（開放電話及私訊訂位）：約 2.15 km，預估 20 分鐘\nNAGOYA 道地日式蛋包飯（開放電話及私訊訂位） → 東區商圈：約 1.6 km，預估 18 分鐘\n東區商圈 → 台北地下街：約 3.37 km，預估 23 分鐘\n台北地下街 → 名鐵旅館 名古屋車站新幹線口：約 1853.77 km，預估 5070 分鐘"
+            },
+            {
+              "day": 4,
+              "title": "回程準備",
+              "content": "• 10:00-11:30 Mitsui Shopping Park LaLaport 南港\n• 12:00-13:15 豚門厚切豬排專門店\n• 14:00-15:00 前往機場／車站",
+              "leg_distances": "Mitsui Shopping Park LaLaport 南港 → 豚門厚切豬排專門店：約 7.35 km，預估 34 分鐘"
+            }
+          ]
+        },
+        "requires_confirmation": true
+      },
+      "revised_plan": {
+        "date_range": "2026-07-10 起（未訂飯店／僅景點）",
+        "total_cost": 21510.0,
+        "flight": {
+          "airline": "真航空",
+          "flight_number": "LJ 752",
+          "price": 12300.0,
+          "duration": 380,
+          "duration_minutes": 380,
+          "stops": 1,
+          "departure_time": "2026-07-10 02:40",
+          "arrival_time": "2026-07-10 06:15",
+          "search_mode": "round_trip",
+          "outbound_date": "2026-07-10",
+          "return_date": "2026-07-13",
+          "return_options": [
+            {
+              "airline": "樂桃航空",
+              "flight_number": "MM 723",
+              "price": 5100.0,
+              "duration": 185,
+              "duration_minutes": 185,
+              "stops": 0,
+              "departure_time": "2026-07-13 22:50",
+              "arrival_time": "2026-07-14 00:55"
+            },
+            {
+              "airline": "台灣虎航",
+              "flight_number": "IT 209",
+              "price": 5610.0,
+              "duration": 180,
+              "duration_minutes": 180,
+              "stops": 0,
+              "departure_time": "2026-07-13 21:45",
+              "arrival_time": "2026-07-13 23:45"
+            },
+            {
+              "airline": "國泰航空",
+              "flight_number": "CX 531",
+              "price": 9210.0,
+              "duration": 190,
+              "duration_minutes": 190,
+              "stops": 0,
+              "departure_time": "2026-07-13 16:40",
+              "arrival_time": "2026-07-13 18:50"
+            },
+            {
+              "airline": "星宇航空",
+              "flight_number": "JX 839",
+              "price": 10890.0,
+              "duration": 185,
+              "duration_minutes": 185,
+              "stops": 0,
+              "departure_time": "2026-07-13 19:55",
+              "arrival_time": "2026-07-13 22:00"
+            },
+            {
+              "airline": "中華航空",
+              "flight_number": "CI 155",
+              "price": 10890.0,
+              "duration": 190,
+              "duration_minutes": 190,
+              "stops": 0,
+              "departure_time": "2026-07-13 12:20",
+              "arrival_time": "2026-07-13 14:30"
+            }
+          ],
+          "return_flight": {
+            "airline": "國泰航空",
+            "flight_number": "CX 531",
+            "price": 9210.0,
+            "duration": 190,
+            "duration_minutes": 190,
+            "stops": 0,
+            "departure_time": "2026-07-13 16:40",
+            "arrival_time": "2026-07-13 18:50"
+          },
+          "return_departure_time": "2026-07-13 16:40",
+          "return_arrival_time": "2026-07-13 18:50",
+          "booking_urls": {
+            "skyscanner": "https://www.skyscanner.com.tw/transport/flights/tpe/ngo/260710/ngo/tpe/260713/",
+            "google_flights": "https://www.google.com/travel/flights?hl=zh-TW#flt=TPE.NGO.2026-07-10*NGO.TPE.2026-07-13;c:TWD;e:1;s:0;sd:1;t:b",
+            "trip_com": "https://tw.trip.com/flights/passenger?dcity=tpe&acity=ngo&ddate=2026-07-10&rdate=2026-07-13&flighttype=rt"
+          }
+        },
+        "hotel": null,
+        "lodging_mode": "draft",
+        "lodging_summary": "行程草案已建立；請在行程定稿後再規劃住宿。",
+        "cost_breakdown": "航班 TWD 21510（未訂飯店）",
+        "status": "success",
+        "message": "行程規劃完成",
+        "itinerary": [
+          {
+            "day": 1,
+            "title": "抵達與探索",
+            "content": "• 13:30-14:30 抵達後前往市區\n• 15:00-16:30 台北101購物中心\n• 18:00-19:30 臺北",
+            "leg_distances": "台北101購物中心 → 臺北：約 0.19 km，預估 5 分鐘"
+          },
+          {
+            "day": 2,
+            "title": "室內活動日",
+            "content": "• 10:00-11:30 名古屋市科學館\n• 11:30-12:00 移動與緩衝\n• 12:00-13:30 名古屋美術館\n• 14:00-15:30 名古屋市博物館\n• 16:00-17:30 參觀名古屋城的室內展覽\n• 18:00-19:30 品嚐名古屋味噌豬排",
+            "leg_distances": "橡子共和國信義店 → 伊勢路勝勢日式豬排 遠東GARDEN CITY大巨蛋店：約 0.74 km，預估 13 分鐘\n伊勢路勝勢日式豬排 遠東GARDEN CITY大巨蛋店 → 名古屋城：約 1853.15 km，預估 5068 分鐘\n名古屋城 → 旅遊景點：約 0.22 km，預估 5 分鐘\n旅遊景點 → 德榮軒脆皮鰻魚飯專賣店：約 1854.24 km，預估 5071 分鐘"
+          },
+          {
+            "day": 3,
+            "title": "美食探索",
+            "content": "• 10:00-11:30 台北101觀景台\n• 11:30-12:00 移動與緩衝\n• 12:00-13:30 NAGOYA 道地日式蛋包飯（開放電話及私訊訂位）\n• 14:00-16:00 東區商圈\n• 16:00-16:30 移動與休息\n• 16:30-18:00 台北地下街\n• 18:30-20:00 名鐵旅館 名古屋車站新幹線口",
+            "leg_distances": "台北101觀景台 → NAGOYA 道地日式蛋包飯（開放電話及私訊訂位）：約 2.15 km，預估 20 分鐘\nNAGOYA 道地日式蛋包飯（開放電話及私訊訂位） → 東區商圈：約 1.6 km，預估 18 分鐘\n東區商圈 → 台北地下街：約 3.37 km，預估 23 分鐘\n台北地下街 → 名鐵旅館 名古屋車站新幹線口：約 1853.77 km，預估 5070 分鐘"
+          },
+          {
+            "day": 4,
+            "title": "回程準備",
+            "content": "• 10:00-11:30 Mitsui Shopping Park LaLaport 南港\n• 12:00-13:15 豚門厚切豬排專門店\n• 14:00-15:00 前往機場／車站",
+            "leg_distances": "Mitsui Shopping Park LaLaport 南港 → 豚門厚切豬排專門店：約 7.35 km，預估 34 分鐘"
+          }
+        ]
+      }
+    }
+  }
+}

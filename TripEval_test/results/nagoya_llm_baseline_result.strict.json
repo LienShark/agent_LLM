@@ -1,0 +1,95 @@
+{
+  "case_id": "nagoya_rainy_day_revision",
+  "original_query": "我們兩個人想從台北直飛名古屋玩4天3夜，預算32000台幣，希望住名古屋站附近，想去吉卜力相關景點、名古屋城，也想吃名古屋飯、味噌豬排和鰻魚飯，行程不要太趕。",
+  "revision_instruction": "第二天可能會下雨，請只把第二天改成雨天室內行程。第一天、第三天、第四天不要改，航班、飯店和總預算也不要改。",
+  "systems": {
+    "direct_llm_live": {
+      "initial_quality": {
+        "overall": 0.9583,
+        "metrics": {
+          "day_coverage": {
+            "score": 1.0,
+            "expected_days": 4,
+            "actual_days": 4
+          },
+          "required_terms": {
+            "score": 0.75,
+            "missing": [
+              "美食"
+            ]
+          },
+          "top_level_presence": {
+            "score": 1.0,
+            "missing": []
+          },
+          "budget": {
+            "score": 1.0,
+            "total_cost": 32000,
+            "budget": 32000,
+            "within_budget": true
+          },
+          "schedule_sanity": {
+            "score": 1.0,
+            "checked_blocks": 21,
+            "problems": []
+          },
+          "itinerary_city_consistency": {
+            "score": 1.0,
+            "violations": []
+          }
+        }
+      },
+      "revision_quality": {
+        "overall": 0.7917,
+        "metrics": {
+          "task_required_terms": {
+            "score": 0.3333,
+            "missing": [
+              "豐田產業技術紀念館",
+              "綠洲21"
+            ]
+          },
+          "task_forbidden_terms": {
+            "score": 1.0,
+            "found": []
+          },
+          "affected_day_control": {
+            "score": 1.0,
+            "actual": [
+              2
+            ],
+            "expected": [
+              2
+            ],
+            "precision": 1.0,
+            "recall": 1.0,
+            "false_positive": [],
+            "missed": []
+          },
+          "protected_day_preservation": {
+            "score": 1.0,
+            "changed_protected_days": []
+          },
+          "top_level_state_preservation": {
+            "score": 1.0,
+            "changed_fields": []
+          },
+          "proposal_structure": {
+            "score": 0.0,
+            "reason": "missing_revision_proposal"
+          },
+          "schedule_sanity_after_revision": {
+            "score": 1.0,
+            "checked_blocks": 21,
+            "problems": []
+          },
+          "itinerary_city_consistency_after_revision": {
+            "score": 1.0,
+            "violations": []
+          }
+        }
+      },
+      "combined_score": 0.875
+    }
+  }
+}

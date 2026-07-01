@@ -16,6 +16,11 @@ from planner.stateful_seed import (
     seed_activity_text,
     stateful_seed_for_state,
 )
+from planner.slot_validation import (
+    find_transfer_buffer_issues,
+    find_blocking_slot_quality_issues,
+    slot_quality_warning,
+)
 from planner.timetable import build_empty_timetable
 from state.model import PlanningState
 
@@ -47,6 +52,31 @@ _SHOPPING_KEYWORDS = ("購物", "商圈", "百貨", "商店街", "地下街", "O
 _NON_PLACEHOLDER_TYPES = {"attraction", "meal", "shopping", "transport", "lodging"}
 _PLACEHOLDER_KEYWORDS = ("自由活動", "休息", "市區探索", "市區自由", "自行安排")
 _ARTICLE_TITLE_HINTS = ("攻略", "推薦", "完整", "指南", "一篇", "懶人包", "彙整", "Top", "TOP", "必去", "必逛", "前十大", "選")
+_CRITICAL_ANCHOR_KEYWORDS = ("吉卜力", "ghibli", "賞雪", "滑雪", "雪場", "雪景", "snow", "ski")
+_ANCHOR_SUFFIXES = ("遊覽", "參觀", "探索", "行程", "之旅", "活動", "體驗")
+_ANCHOR_PREFIXES = (
+    "繼續探索",
+    "繼續參觀",
+    "繼續遊覽",
+    "繼續",
+    "續逛",
+    "再次",
+    "深入",
+    "完整",
+    "全天",
+    "整天",
+    "前往",
+    "探索",
+    "參觀",
+    "遊覽",
+    "逛逛",
+    "逛",
+)
+_ANCHOR_ALIAS_GROUPS = (
+    ("吉卜力公園", "吉卜力", "ghibli park", "ghibli", "ジブリパーク", "ジブリ"),
+    ("賞雪", "雪景", "雪場", "滑雪", "snow", "ski", "ski resort"),
+)
+MIN_FULL_DAY_ANCHOR_MINUTES = 240
 
 
 def _parse_number_token(token: str) -> int:
@@ -870,11 +900,31 @@ def _has_overlong_sparse_activity(day_item: Dict[str, Any]) -> bool:
     return False
 
 
-def _sparse_day_issues(rendered_days: List[Dict[str, Any]], pace: str) -> List[Dict[str, Any]]:
+def _sparse_day_issues(
+    rendered_days: List[Dict[str, Any]],
+    pace: str,
+    current_state: Optional[PlanningState] = None,
+) -> List[Dict[str, Any]]:
     total_days = len(rendered_days)
     issues: List[Dict[str, Any]] = []
     for item in rendered_days:
         day = int(item.get("day") or 0)
+        full_day_status = _full_day_anchor_status(current_state, item)
+        if full_day_status and full_day_status.get("matched"):
+            total_duration = int(full_day_status.get("total_duration") or 0)
+            if total_duration >= MIN_FULL_DAY_ANCHOR_MINUTES:
+                continue
+            issues.append(
+                {
+                    "day": day,
+                    "reason": "full_day_anchor_too_short",
+                    "titles": full_day_status.get("titles") or [],
+                    "duration_minutes": total_duration,
+                    "required_minutes": MIN_FULL_DAY_ANCHOR_MINUTES,
+                    "message": "整天型 anchor 已出現在行程中，但安排時間太短。",
+                }
+            )
+            continue
         real_count = _real_activity_count(item)
         required = _min_real_activities_for_day(day, total_days, pace)
         if real_count < required:
@@ -901,12 +951,48 @@ def _compact_match_text(value: Any) -> str:
     return re.sub(r"[\s　・･\-_—－~～:：,，.。()（）/／|｜]+", "", str(value or "").lower())
 
 
+def _anchor_core_terms(value: Any) -> List[str]:
+    compact = _compact_match_text(value)
+    if not compact:
+        return []
+
+    terms: List[str] = []
+    queue: List[str] = []
+    prefixes = sorted((_compact_match_text(item) for item in _ANCHOR_PREFIXES), key=len, reverse=True)
+    suffixes = sorted((_compact_match_text(item) for item in _ANCHOR_SUFFIXES), key=len, reverse=True)
+
+    def add(term: str) -> None:
+        if len(term) >= 2 and term not in terms:
+            terms.append(term)
+            queue.append(term)
+
+    add(compact)
+    index = 0
+    while index < len(queue):
+        term = queue[index]
+        index += 1
+        for prefix in prefixes:
+            if prefix and term.startswith(prefix):
+                add(term[len(prefix):])
+        for suffix in suffixes:
+            if suffix and term.endswith(suffix):
+                add(term[: -len(suffix)])
+
+    for group in _ANCHOR_ALIAS_GROUPS:
+        aliases = [_compact_match_text(alias) for alias in group]
+        if any(alias and alias in compact for alias in aliases):
+            for alias in aliases:
+                add(alias)
+
+    return terms
+
+
 def _seed_title_matches_day(title: str, day_text: str) -> bool:
-    compact_title = _compact_match_text(title)
     compact_day = _compact_match_text(day_text)
-    if not compact_title or len(compact_title) < 2:
+    core_terms = _anchor_core_terms(title)
+    if not core_terms:
         return True
-    if compact_title in compact_day:
+    if any(term in compact_day for term in core_terms):
         return True
     tokens = [
         _compact_match_text(token)
@@ -916,9 +1002,153 @@ def _seed_title_matches_day(title: str, day_text: str) -> bool:
     return bool(tokens and any(token in compact_day for token in tokens))
 
 
+def _full_day_anchor_titles_by_day(current_state: PlanningState) -> Dict[int, List[str]]:
+    seed = stateful_seed_for_state(current_state)
+    seed_days = _seed_days_by_number(seed)
+    by_day: Dict[int, List[str]] = {}
+    for day_num, seed_day in seed_days.items():
+        titles = []
+        for activity in seed_day.get("activities") or []:
+            if not isinstance(activity, dict):
+                continue
+            if activity.get("lock_level") != "anchor" or not activity.get("full_day_anchor"):
+                continue
+            title = str(activity.get("title") or "").strip()
+            if title:
+                titles.append(title)
+        if titles:
+            by_day[day_num] = titles
+    return by_day
+
+
+def _full_day_anchor_status(
+    current_state: Optional[PlanningState],
+    day_item: Dict[str, Any],
+) -> Optional[Dict[str, Any]]:
+    if current_state is None:
+        return None
+    try:
+        day_num = int(day_item.get("day") or 0)
+    except (TypeError, ValueError):
+        return None
+    titles = _full_day_anchor_titles_by_day(current_state).get(day_num, [])
+    if not titles:
+        return None
+
+    day_text = _rendered_activity_text(day_item)
+    matched_titles = [title for title in titles if _seed_title_matches_day(title, day_text)]
+    if not matched_titles:
+        return {"has_anchor": True, "matched": False, "total_duration": 0, "titles": titles}
+
+    total_duration = 0
+    for activity in day_item.get("timetable", {}).get("activities") or []:
+        if not isinstance(activity, dict):
+            continue
+        text = _rendered_day_text({"activities": [], "timetable": {"activities": [activity]}})
+        if any(_seed_title_matches_day(title, text) for title in matched_titles):
+            duration = activity.get("duration_minutes") or 0
+            if isinstance(duration, (int, float)):
+                total_duration += int(duration)
+    return {
+        "has_anchor": True,
+        "matched": True,
+        "total_duration": total_duration,
+        "titles": matched_titles,
+    }
+
+
+def _critical_missing_anchor_issues(issues: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
+    rows: List[Dict[str, Any]] = []
+    for issue in issues or []:
+        if not isinstance(issue, dict) or issue.get("type") != "missing_anchor":
+            continue
+        text = " ".join(str(issue.get(key) or "") for key in ("title", "message")).lower()
+        if any(keyword in text for keyword in _CRITICAL_ANCHOR_KEYWORDS):
+            rows.append(issue)
+    return rows
+
+
+def _safe_time_to_minutes(value: Any) -> int:
+    try:
+        return _time_to_minutes(str(value or ""))
+    except Exception:
+        return -1
+
+
+def _template_activity_types(template: Dict[str, Any]) -> set[str]:
+    types = template.get("types")
+    if isinstance(types, list):
+        return {str(item) for item in types if str(item).strip()}
+    one_type = str(template.get("type") or "").strip()
+    return {one_type} if one_type else set()
+
+
+def _slot_hint_matches_start(slot_hint: str, start: str) -> bool:
+    hint = str(slot_hint or "any").lower()
+    if hint == "any":
+        return True
+    minutes = _safe_time_to_minutes(start)
+    if minutes < 0:
+        return True
+    hour = minutes // 60
+    return (
+        (hint == "breakfast" and hour < 10)
+        or (hint == "morning" and 9 <= hour < 12)
+        or (hint == "lunch" and 11 <= hour < 14)
+        or (hint == "afternoon" and 13 <= hour < 17)
+        or (hint == "dinner" and 17 <= hour < 20)
+        or (hint in {"evening", "night"} and hour >= 17)
+    )
+
+
+def _seed_anchor_keywords(activity: Dict[str, Any]) -> List[str]:
+    title = str(activity.get("title") or "").strip()
+    if not title:
+        return []
+    keywords = list(_anchor_core_terms(title))
+    for token in re.split(r"[\s,，、/／｜|:：()（）]+", title):
+        cleaned = _compact_match_text(token)
+        if len(cleaned) >= 2 and cleaned not in keywords:
+            keywords.append(cleaned)
+    return keywords[:8]
+
+
+def _seed_anchor_keywords_for_template(
+    skeleton: Dict[str, Any],
+    template: Dict[str, Any],
+) -> List[str]:
+    template_types = _template_activity_types(template)
+    if not template_types:
+        return []
+    keywords: List[str] = []
+    for activity in skeleton.get("seed_activities") or []:
+        if not isinstance(activity, dict):
+            continue
+        if activity.get("lock_level") != "anchor":
+            continue
+        category = str(activity.get("type") or "")
+        if category not in template_types:
+            continue
+        if not activity.get("full_day_anchor") and not _slot_hint_matches_start(
+            str(activity.get("slot_hint") or "any"),
+            str(template.get("start") or ""),
+        ):
+            continue
+        for keyword in _seed_anchor_keywords(activity):
+            if keyword not in keywords:
+                keywords.append(keyword)
+    return keywords[:8]
+
+
 def _rendered_day_text(day_item: Dict[str, Any]) -> str:
     rows: List[str] = []
     rows.append(str(day_item.get("theme") or ""))
+    rows.append(_rendered_activity_text(day_item))
+    return " ".join(rows)
+
+
+def _rendered_activity_text(day_item: Dict[str, Any]) -> str:
+    rows: List[str] = []
     for line in day_item.get("activities") or []:
         rows.append(str(line))
     for activity in day_item.get("timetable", {}).get("activities") or []:
@@ -950,7 +1180,7 @@ def _stateful_seed_alignment_review(
 
     for day_num, seed_day in seed_days.items():
         rendered = rendered_by_day.get(day_num)
-        day_text = _rendered_day_text(rendered or {})
+        day_text = _rendered_activity_text(rendered or {})
         if not rendered:
             issues.append({"type": "missing_seed_day", "day": day_num})
             continue
@@ -997,6 +1227,52 @@ def _legacy_activity_lines(activities: List[Dict[str, Any]]) -> List[str]:
     return lines
 
 
+def _append_slot_quality_warning(
+    current_state: PlanningState,
+    reason: str,
+    issues: List[Dict[str, Any]],
+) -> None:
+    if not issues:
+        return
+    current_state.constraints.setdefault("slot_filling_warnings", []).append(
+        slot_quality_warning(reason, issues)
+    )
+
+
+def _slot_filling_warnings(
+    current_state: PlanningState,
+    extra: Optional[List[Any]] = None,
+) -> List[Any]:
+    rows: List[Any] = []
+    if isinstance(extra, list):
+        rows.extend(extra)
+    existing = current_state.constraints.get("slot_filling_warnings")
+    if isinstance(existing, list):
+        rows.extend(existing)
+    elif existing:
+        rows.append(existing)
+    return rows
+
+
+def _annotate_plan_and_collect_transfer_issues(
+    creative_plan: Dict[str, Any],
+    current_state: PlanningState,
+) -> tuple[Dict[str, Any], List[Dict[str, Any]]]:
+    annotated = annotate_creative_plan_route_legs(
+        creative_plan,
+        transport_pref=str((current_state.constraints or {}).get("transport_pref") or "public"),
+    )
+    transfer_issues = find_transfer_buffer_issues(annotated.get("itinerary") or [])
+    if transfer_issues:
+        warning = slot_quality_warning("transfer_buffer_short", transfer_issues)
+        current_state.constraints.setdefault("slot_filling_warnings", []).append(warning)
+        warnings = annotated.get("slot_filling_warnings")
+        if not isinstance(warnings, list):
+            warnings = []
+        annotated["slot_filling_warnings"] = warnings + [warning]
+    return annotated, transfer_issues
+
+
 def _candidate_groups(candidates: List[Dict[str, Any]]) -> Dict[str, List[Dict[str, Any]]]:
     groups: Dict[str, List[Dict[str, Any]]] = {"attraction": [], "meal": [], "shopping": []}
     for item in candidates:
@@ -1016,6 +1292,7 @@ def _pick_candidate(
     preferred_families = preferred_families or []
     avoid_families = {str(item) for item in (avoid_families or set())}
     preferred_keywords = [str(item).lower() for item in (preferred_keywords or []) if str(item).strip()]
+    preferred_compact_keywords = [_compact_match_text(item) for item in preferred_keywords]
 
     def allowed(item: Dict[str, Any]) -> bool:
         cid = item.get("candidate_id")
@@ -1035,7 +1312,11 @@ def _pick_candidate(
         for ctype in preferred_types:
             for item in groups.get(ctype, []):
                 text = _candidate_text(item)
-                if allowed(item) and any(keyword in text for keyword in preferred_keywords):
+                compact_text = _compact_match_text(text)
+                if allowed(item) and any(
+                    keyword in text or (compact_keyword and compact_keyword in compact_text)
+                    for keyword, compact_keyword in zip(preferred_keywords, preferred_compact_keywords)
+                ):
                     used_ids.add(item.get("candidate_id"))
                     return item
 
@@ -1052,6 +1333,66 @@ def _pick_candidate(
                 used_ids.add(cid)
                 return item
     return None
+
+
+def _full_day_anchor_activity_for_skeleton(skeleton: Dict[str, Any]) -> Optional[Dict[str, Any]]:
+    for activity in skeleton.get("seed_activities") or []:
+        if not isinstance(activity, dict):
+            continue
+        if activity.get("lock_level") == "anchor" and activity.get("full_day_anchor"):
+            return activity
+    return None
+
+
+def _candidate_matches_anchor(candidate: Dict[str, Any], seed_activity: Dict[str, Any]) -> bool:
+    text = _candidate_text(candidate)
+    compact_text = _compact_match_text(text)
+    for keyword in _seed_anchor_keywords(seed_activity):
+        compact_keyword = _compact_match_text(keyword)
+        if keyword.lower() in text or (compact_keyword and compact_keyword in compact_text):
+            return True
+    return False
+
+
+def _pick_full_day_anchor_candidate(
+    groups: Dict[str, List[Dict[str, Any]]],
+    seed_activity: Dict[str, Any],
+    used_ids: set,
+) -> Optional[Dict[str, Any]]:
+    preferred_type = str(seed_activity.get("type") or "attraction")
+    preferred_types = [preferred_type] if preferred_type in groups else ["attraction", "shopping"]
+    for ctype in preferred_types + [key for key in groups.keys() if key not in preferred_types]:
+        for candidate in groups.get(ctype, []):
+            cid = candidate.get("candidate_id")
+            if cid in used_ids:
+                continue
+            if _candidate_matches_anchor(candidate, seed_activity):
+                used_ids.add(cid)
+                return candidate
+    return None
+
+
+def _make_full_day_anchor_activity(
+    *,
+    day: int,
+    time_blocks: List[Dict[str, Any]],
+    candidates: List[Dict[str, Any]],
+    candidate: Dict[str, Any],
+    seed_activity: Dict[str, Any],
+) -> Dict[str, Any]:
+    title = str(candidate.get("title") or seed_activity.get("title") or "整天活動")
+    return _make_structured_activity(
+        day=day,
+        index=1,
+        start="10:00",
+        end="16:30",
+        activity_type=str(candidate.get("type") or seed_activity.get("type") or "attraction"),
+        time_blocks=time_blocks,
+        candidates=candidates,
+        candidate=candidate,
+        title=title,
+        reason="這是 stateful seed 標示的整天型 anchor，先鎖定主要時段，避免被一般 90 分鐘模板壓縮。",
+    )
 
 
 def _make_structured_activity(
@@ -1123,7 +1464,7 @@ def _programmatic_day_template(day: int, total_days: int) -> List[Dict[str, Any]
         {"start": "10:00", "end": "11:30", "types": ["attraction", "shopping"], "keywords": ["寶可夢", "pokemon", "pokémon", "ポケモン", "電玩", "遊戲"]},
         {"start": "11:30", "end": "12:00", "type": "transfer", "label": "移動與緩衝"},
         {"start": "12:00", "end": "13:30", "types": ["meal"], "keywords": ["壽喜燒", "牛舌"]},
-        {"start": "14:00", "end": "16:00", "types": ["meal", "shopping", "attraction"], "keywords": ["甜點", "咖啡", "餅", "和菓子"]},
+        {"start": "14:00", "end": "16:00", "types": ["shopping", "attraction"], "keywords": ["商店街", "文化", "公園", "博物館"]},
         {"start": "16:00", "end": "16:30", "type": "transfer", "label": "移動與休息"},
         {"start": "16:30", "end": "18:00", "types": ["shopping", "attraction"], "keywords": ["電玩", "遊戲", "動漫"]},
         {"start": "18:30", "end": "20:00", "types": ["meal"], "keywords": ["燒肉", "日式燒肉"]},
@@ -1154,6 +1495,38 @@ def _build_programmatic_creative_plan(
         time_blocks = skeleton.get("time_blocks") or []
         activities: List[Dict[str, Any]] = []
         day_has_snow = False
+        full_day_seed_activity = _full_day_anchor_activity_for_skeleton(skeleton)
+        if full_day_seed_activity:
+            full_day_candidate = _pick_full_day_anchor_candidate(
+                groups,
+                full_day_seed_activity,
+                used_ids,
+            )
+            if full_day_candidate:
+                activities.append(
+                    _make_full_day_anchor_activity(
+                        day=day,
+                        time_blocks=time_blocks,
+                        candidates=candidates,
+                        candidate=full_day_candidate,
+                        seed_activity=full_day_seed_activity,
+                    )
+                )
+                blocks = _attach_activities_to_blocks(time_blocks, activities)
+                rendered_days.append(
+                    {
+                        "day": day,
+                        "theme": str(skeleton.get("seed_theme") or full_day_candidate.get("title") or f"Day {day}"),
+                        "activities": _legacy_activity_lines(activities),
+                        "timetable": {
+                            "day": day,
+                            "date": skeleton.get("date"),
+                            "time_blocks": blocks,
+                            "activities": activities,
+                        },
+                    }
+                )
+                continue
         for template in _programmatic_day_template(day, total_days):
             idx = len(activities) + 1
             if template.get("type") in ("transfer", "transport", "rest"):
@@ -1185,7 +1558,10 @@ def _build_programmatic_creative_plan(
                 used_ids,
                 preferred_families=preferred_families,
                 avoid_families=avoid_families,
-                preferred_keywords=template.get("keywords") or [],
+                preferred_keywords=(
+                    _seed_anchor_keywords_for_template(skeleton, template)
+                    + list(template.get("keywords") or [])
+                ),
             )
             if not candidate:
                 continue
@@ -1227,6 +1603,21 @@ def _build_programmatic_creative_plan(
     _refresh_alternatives_for_rendered_days(rendered_days, candidates)
     alignment = _stateful_seed_alignment_review(current_state, rendered_days)
     current_state.constraints["stateful_seed_alignment"] = alignment
+    quality_issues = find_blocking_slot_quality_issues(rendered_days, alignment)
+    _append_slot_quality_warning(
+        current_state,
+        "programmatic_slot_plan_needs_review",
+        quality_issues,
+    )
+    critical_missing = _critical_missing_anchor_issues(quality_issues)
+    if critical_missing:
+        current_state.final_itinerary["error"] = (
+            "關鍵行程需求未能落地到候選池："
+            + "、".join(str(issue.get("title") or "未命名 anchor") for issue in critical_missing)
+        )
+        return None
+    if any(issue.get("type") == "meal_spacing" for issue in quality_issues):
+        return None
     best = current_state.final_itinerary or {}
     creative_plan = {
         "title": "依候選池與時間表產生的旅遊行程",
@@ -1239,14 +1630,15 @@ def _build_programmatic_creative_plan(
         },
         "itinerary": rendered_days,
         "tips": note,
-        "slot_filling_warnings": current_state.constraints.get("slot_filling_warnings", []),
+        "slot_filling_warnings": _slot_filling_warnings(current_state),
         "stateful_seed_alignment": alignment,
         "schema_version": "slot_filling_v1_programmatic",
     }
-    return annotate_creative_plan_route_legs(
+    annotated, _transfer_issues = _annotate_plan_and_collect_transfer_issues(
         creative_plan,
-        transport_pref=str((current_state.constraints or {}).get("transport_pref") or "public"),
+        current_state,
     )
+    return annotated
 
 
 def _render_creative_plan_from_slots(
@@ -1305,6 +1697,7 @@ def _render_creative_plan_from_slots(
     sparse_issues = _sparse_day_issues(
         rendered_days,
         pace=str((current_state.constraints or {}).get("pace") or "normal"),
+        current_state=current_state,
     )
     if sparse_issues:
         current_state.constraints.setdefault("slot_filling_warnings", []).append(
@@ -1314,6 +1707,15 @@ def _render_creative_plan_from_slots(
 
     alignment = _stateful_seed_alignment_review(current_state, rendered_days)
     current_state.constraints["stateful_seed_alignment"] = alignment
+    quality_issues = find_blocking_slot_quality_issues(rendered_days, alignment)
+    if quality_issues:
+        _append_slot_quality_warning(
+            current_state,
+            "llm_slot_plan_rejected_by_quality_gate",
+            quality_issues,
+        )
+        return None
+
     best = current_state.final_itinerary or {}
     creative_plan = {
         "title": str(llm_plan.get("title") or "依時間表填入的旅遊行程"),
@@ -1326,14 +1728,20 @@ def _render_creative_plan_from_slots(
         },
         "itinerary": rendered_days,
         "tips": str(llm_plan.get("tips") or "這份行程由 slot filling 產生，可再交由 validator 與 repair 模組檢查。"),
-        "slot_filling_warnings": llm_plan.get("warnings") if isinstance(llm_plan.get("warnings"), list) else [],
+        "slot_filling_warnings": _slot_filling_warnings(
+            current_state,
+            llm_plan.get("warnings") if isinstance(llm_plan.get("warnings"), list) else [],
+        ),
         "stateful_seed_alignment": alignment,
         "schema_version": "slot_filling_v1",
     }
-    return annotate_creative_plan_route_legs(
+    annotated, transfer_issues = _annotate_plan_and_collect_transfer_issues(
         creative_plan,
-        transport_pref=str((current_state.constraints or {}).get("transport_pref") or "public"),
+        current_state,
     )
+    if transfer_issues:
+        return None
+    return annotated
 
 
 def fill_timetable_slots_for_state(agent: Any, current_state: PlanningState) -> PlanningState:
@@ -1421,11 +1829,7 @@ def fill_timetable_slots_for_state(agent: Any, current_state: PlanningState) -> 
 硬性規則：
 1. 只能把 attraction/meal/shopping 類活動安排在 usable=true 的連續 slot。
 2. attraction/meal/shopping 必須從 candidate_pool 選 candidate_id，不可憑空創造景點、餐廳或商圈。
-3. 可以保留空白 slot，但不可讓行程過空。請遵守 input_json.density_policy：
-   - relaxed：完整日每日至少 3 個實質活動；抵達/返程日至少 2 個。
-   - normal：完整日每日至少 4 個實質活動；抵達/返程日至少 2 個。
-   - packed：完整日每日至少 5 個實質活動；抵達/返程日至少 3 個。
-   實質活動是 attraction、meal、transport、lodging；transfer/rest 不算。
+3. 可以保留空白 slot，但除非使用者有要求否則不可讓行程過空。請盡可能安排合理的行程密度
 4. 單一 attraction/meal/shopping 通常不可超過 180 分鐘。若 seed 標示 full_day_anchor=true，或候選明顯是大型園區/樂園/滑雪場/博物館/購物區，可安排較長，但請拆成「主活動/午餐/周邊或休息」等多個 activities，不要只用一條 10:00-16:00 帶過。
 5. 活動可以跨多個連續 slot，例如 10:00-12:00 佔用 day1-1000 和 day1-1100。
 6. 若需要交通或休息，可建立 type=transfer/rest，candidate_id 可為 null，但仍須使用 usable=true 的 slot。
@@ -1434,7 +1838,8 @@ def fill_timetable_slots_for_state(agent: Any, current_state: PlanningState) -> 
 9. 每個 attraction/meal/shopping 的 reason 必須說明：對應使用者哪個需求、為什麼放在這個時段、若候選資料有 rating/address/opening_hours 則簡短引用。
 10. 若使用者只是說「最好能滑雪」或「想滑雪」，不可每天都排滑雪，也不可一天換多個雪場；5 天以上旅程通常安排 1-2 天滑雪，其餘穿插美食、自然、文化、市區或購物。只有使用者明確要求「每天滑雪」或「滑雪巡迴」才可連續多天滑雪。
 11. 若使用 stateful_seed，warnings 請列出 seed alignment 問題，例如 missing_anchor、moved_anchor、placeholder_unfilled；沒有則回傳空陣列。
-
+12. 若 seed 已明確安排具體景點或餐廳，必須優先保留並對應候選池；只有「當地美食」「周邊景點」這類 placeholder 才能替換成其他候選。
+13. 對於安排的行程你要合理的判斷他應該需要多少時間，例如用餐約1小時到1.5小時，景點依據類型不同可能約1到2小時（例如：神廟觀賞）到3~4小時(例如：海生館/球賽）再到5~8小時（例如：遊樂園/展覽村），購物約1到2小時，交通時間依距離而定。若候選資料有提供 opening_hours，請盡量安排在營業時間內。
 輸出必須是純 JSON，不含 Markdown。格式：
 {{
   "title": "...",

@@ -94,7 +94,7 @@ def looks_like_domestic_taiwan_trip(query: str) -> bool:
     foreign_markers = (
         "日本", "東京", "大阪", "京都", "奈良", "神戶", "仙台", "沖繩", "福岡", "札幌", "名古屋",
         "韓國", "首爾", "首尔", "釜山", "香港", "新加坡", "曼谷", "泰國",
-        "越南", "峴港", "胡志明", "河內", "美國", "歐洲",
+        "越南", "峴港", "胡志明", "河內", "美國", "歐洲", "紐約",
     )
     has_taiwan_city = any(c in q for c in taiwan_cities)
     has_foreign = any(c in q for c in foreign_markers)

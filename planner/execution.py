@@ -44,11 +44,11 @@ def _parse_tool_call(step: str) -> tuple[str, Dict[str, Any]]:
 
 def execute_plan_for_state(agent: Any, current_state: PlanningState) -> PlanningState:
     """Execute the validated tool-call plan for a PlanningState."""
-    print("\n--- 執行計劃 ---")
+    # print("\n--- 執行計劃 ---")
     execution_results = []
 
     for step in current_state.current_plan:
-        print(f"執行步驟: {step}")
+        # print(f"執行步驟: {step}")
         tool_name = ""
         params: Dict[str, Any] = {}
         try:
@@ -70,7 +70,7 @@ def execute_plan_for_state(agent: Any, current_state: PlanningState) -> Planning
                     "result": json.loads(result) if isinstance(result, str) else result,
                 }
             )
-            print(f"--- 工具 {tool_name} 執行結果: {result} ---")
+            # print(f"--- 工具 {tool_name} 執行結果: {result} ---")
         except Exception as e:
             print(f"--- 執行 {step} 失敗: {str(e)} ---")
             execution_results.append({"tool": tool_name, "params": params, "error": str(e)})

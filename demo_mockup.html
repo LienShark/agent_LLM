@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI 旅遊規劃助理 - Demo</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            max-width: 420px;
+            width: 100%;
+            background: white;
+            border-radius: 24px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px 24px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .header p {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        .content {
+            padding: 24px;
+        }
+
+        .input-section {
+            margin-bottom: 24px;
+        }
+
+        .input-section label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 8px;
+        }
+
+        .input-box {
+            width: 100%;
+            padding: 16px;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            font-size: 15px;
+            transition: all 0.3s;
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .input-box:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .btn-primary {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .result-section {
+            margin-top: 24px;
+            padding-top: 24px;
+            border-top: 2px solid #f0f0f0;
+        }
+
+        .result-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+        }
+
+        .result-title::before {
+            content: "✨";
+            margin-right: 8px;
+            font-size: 20px;
+        }
+
+        .card {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 12px;
+            border-left: 4px solid #667eea;
+        }
+
+        .card-header {
+            font-size: 14px;
+            font-weight: 600;
+            color: #667eea;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+        }
+
+        .card-content {
+            font-size: 14px;
+            color: #555;
+            line-height: 1.6;
+        }
+
+        .card-content strong {
+            color: #333;
+        }
+
+        .price-tag {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+            margin-top: 8px;
+        }
+
+        .itinerary {
+            background: white;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            padding: 16px;
+            margin-top: 12px;
+        }
+
+        .day-item {
+            margin-bottom: 12px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .day-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .day-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: #667eea;
+            margin-bottom: 6px;
+        }
+
+        .day-content {
+            font-size: 13px;
+            color: #666;
+            line-height: 1.5;
+        }
+
+        .icon {
+            margin-right: 6px;
+        }
+
+        .badge {
+            display: inline-block;
+            background: #e8f5e9;
+            color: #2e7d32;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: 600;
+            margin-left: 8px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>🤖 AI 旅遊規劃助理</h1>
+            <p>多 Agent 動態工具生成系統</p>
+        </div>
+
+        <!-- Content -->
+        <div class="content">
+            <!-- Input Section -->
+            <div class="input-section">
+                <label for="query">✍️ 告訴我你的旅遊需求</label>
+                <textarea 
+                    id="query" 
+                    class="input-box" 
+                    placeholder="例如：2026年三月我想去東京，幫我找最便宜的五天四夜行程，我對動漫和美食有興趣。"
+                >2026年三月我想去東京，幫我找最便宜的五天四夜行程，我對動漫和美食有興趣。</textarea>
+            </div>
+
+            <button class="btn-primary">🚀 開始規劃行程</button>
+
+            <!-- Result Section -->
+            <div class="result-section">
+                <div class="result-title">為你量身打造的行程</div>
+
+                <!-- Flight Card -->
+                <div class="card">
+                    <div class="card-header">
+                        <span class="icon">✈️</span> 航班資訊
+                    </div>
+                    <div class="card-content">
+                        <strong>去程：</strong>華航 CI100<br>
+                        台北 TPE → 東京 NRT<br>
+                        2026-03-15 08:30 - 12:45
+                        <div class="price-tag">TWD 8,500</div>
+                    </div>
+                </div>
+
+                <!-- Hotel Card -->
+                <div class="card">
+                    <div class="card-header">
+                        <span class="icon">🏨</span> 飯店資訊
+                    </div>
+                    <div class="card-content">
+                        <strong>新宿格拉斯麗飯店</strong><br>
+                        評分：4.5/5 ⭐<br>
+                        入住：2026-03-15 | 退房：2026-03-19
+                        <div class="price-tag">TWD 3,200 / 晚 × 4 晚</div>
+                    </div>
+                </div>
+
+                <!-- Total Cost -->
+                <div class="card" style="border-left-color: #2e7d32; background: #e8f5e9;">
+                    <div class="card-header" style="color: #2e7d32;">
+                        <span class="icon">💰</span> 總花費
+                    </div>
+                    <div class="card-content" style="color: #2e7d32;">
+                        <strong style="font-size: 20px;">TWD 21,300</strong>
+                        <span class="badge">CP 值最高</span>
+                    </div>
+                </div>
+
+                <!-- Itinerary -->
+                <div class="itinerary">
+                    <div class="card-header" style="margin-bottom: 12px;">
+                        <span class="icon">📅</span> 每日行程
+                    </div>
+                    
+                    <div class="day-item">
+                        <div class="day-title">Day 1 - 抵達與初探</div>
+                        <div class="day-content">
+                            下午：抵達東京成田機場<br>
+                            傍晚：飯店 Check-in<br>
+                            晚上：新宿歌舞伎町美食探索
+                        </div>
+                    </div>
+
+                    <div class="day-item">
+                        <div class="day-title">Day 2 - 動漫聖地巡禮</div>
+                        <div class="day-content">
+                            上午：秋葉原電器街<br>
+                            下午：中野百老匯動漫商店街<br>
+                            晚上：池袋 Animate 旗艦店
+                        </div>
+                    </div>
+
+                    <div class="day-item">
+                        <div class="day-title">Day 3 - 美食與文化</div>
+                        <div class="day-content">
+                            上午：築地市場海鮮早餐<br>
+                            下午：淺草寺與仲見世通<br>
+                            晚上：銀座高級壽司體驗
+                        </div>
+                    </div>
+
+                    <div class="day-item">
+                        <div class="day-title">Day 4 - 深度探索</div>
+                        <div class="day-content">
+                            上午：明治神宮與原宿<br>
+                            下午：澀谷購物與忠犬八公<br>
+                            晚上：東京鐵塔夜景
+                        </div>
+                    </div>
+
+                    <div class="day-item">
+                        <div class="day-title">Day 5 - 伴手禮與返程</div>
+                        <div class="day-content">
+                            上午：成田機場免稅店<br>
+                            中午：搭乘 CI101 返台<br>
+                            下午：抵達台北
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

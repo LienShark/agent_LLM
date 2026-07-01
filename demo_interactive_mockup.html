@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI 旅遊規劃助理 - 互動式規劃</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            max-width: 420px;
+            width: 100%;
+            background: white;
+            border-radius: 24px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+            max-height: 90vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px 24px;
+            text-align: center;
+            flex-shrink: 0;
+        }
+
+        .header h1 {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .header p {
+            font-size: 12px;
+            opacity: 0.9;
+        }
+
+        .progress-bar {
+            background: rgba(255, 255, 255, 0.2);
+            height: 4px;
+            margin-top: 12px;
+            border-radius: 2px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            background: white;
+            height: 100%;
+            width: 33%;
+            transition: width 0.3s;
+        }
+
+        .content {
+            padding: 20px;
+            overflow-y: auto;
+            flex: 1;
+        }
+
+        .step-indicator {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 16px;
+            padding: 12px;
+            background: #f0f4ff;
+            border-radius: 8px;
+        }
+
+        .step-number {
+            background: #667eea;
+            color: white;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 14px;
+            flex-shrink: 0;
+        }
+
+        .step-text {
+            font-size: 14px;
+            font-weight: 600;
+            color: #667eea;
+        }
+
+        .chat-message {
+            margin-bottom: 16px;
+            display: flex;
+            gap: 12px;
+        }
+
+        .avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            flex-shrink: 0;
+        }
+
+        .message-content {
+            flex: 1;
+        }
+
+        .message-bubble {
+            background: #f8f9fa;
+            padding: 12px 16px;
+            border-radius: 12px;
+            font-size: 14px;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        .option-card {
+            background: white;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            padding: 14px;
+            margin-bottom: 10px;
+            cursor: pointer;
+            transition: all 0.2s;
+            position: relative;
+        }
+
+        .option-card:hover {
+            border-color: #667eea;
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.15);
+        }
+
+        .option-card.selected {
+            border-color: #667eea;
+            background: #f0f4ff;
+        }
+
+        .option-card.selected::after {
+            content: "✓";
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: #667eea;
+            color: white;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+        }
+
+        .option-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+
+        .option-title {
+            font-weight: 600;
+            font-size: 14px;
+            color: #333;
+        }
+
+        .price-badge {
+            background: #667eea;
+            color: white;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .price-badge.best {
+            background: #2e7d32;
+        }
+
+        .option-details {
+            font-size: 13px;
+            color: #666;
+            line-height: 1.5;
+        }
+
+        .expand-btn {
+            background: none;
+            border: none;
+            color: #667eea;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 6px;
+            padding: 0;
+            text-decoration: underline;
+        }
+
+        .collapsed-options {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s;
+        }
+
+        .collapsed-options.expanded {
+            max-height: 500px;
+        }
+
+        .btn-primary {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            margin-top: 16px;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-secondary {
+            width: 100%;
+            padding: 12px;
+            background: white;
+            color: #667eea;
+            border: 2px solid #667eea;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        .day-discussion {
+            background: #fff9e6;
+            border-left: 4px solid #ffc107;
+            padding: 12px;
+            border-radius: 8px;
+            margin-top: 12px;
+        }
+
+        .discussion-header {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            color: #f57c00;
+            margin-bottom: 8px;
+        }
+
+        .discussion-input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 13px;
+            margin-top: 8px;
+        }
+
+        .history-item {
+            background: #f8f9fa;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .history-item:hover {
+            background: #e9ecef;
+        }
+
+        .history-title {
+            font-weight: 600;
+            font-size: 14px;
+            color: #333;
+            margin-bottom: 4px;
+        }
+
+        .history-date {
+            font-size: 12px;
+            color: #999;
+        }
+
+        .badge {
+            display: inline-block;
+            background: #e8f5e9;
+            color: #2e7d32;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: 600;
+            margin-left: 8px;
+        }
+
+        .badge.warning {
+            background: #fff3e0;
+            color: #f57c00;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>🤖 AI 旅遊規劃助理</h1>
+            <p>逐步互動式規劃</p>
+            <div class="progress-bar">
+                <div class="progress-fill"></div>
+            </div>
+        </div>
+
+        <!-- Content -->
+        <div class="content">
+            <!-- Step 1: Flight Selection -->
+            <div class="step-indicator">
+                <div class="step-number">1</div>
+                <div class="step-text">選擇航班方案</div>
+            </div>
+
+            <div class="chat-message">
+                <div class="avatar">🤖</div>
+                <div class="message-content">
+                    <div class="message-bubble">
+                        我為你找到了 2026 年 3 月東京的航班選項。以下是最便宜的方案，你也可以展開查看其他選項。選好後按「確認航班」進入下一步。
+                    </div>
+                </div>
+            </div>
+
+            <!-- Best Option -->
+            <div class="option-card selected">
+                <div class="option-header">
+                    <div class="option-title">💰 最便宜方案</div>
+                    <div class="price-badge best">TWD 8,500</div>
+                </div>
+                <div class="option-details">
+                    <strong>去程：</strong>華航 CI100<br>
+                    台北 08:30 → 東京 12:45<br>
+                    <strong>回程：</strong>華航 CI101<br>
+                    東京 14:00 → 台北 17:15
+                </div>
+            </div>
+
+            <!-- Collapsed Options -->
+            <button class="expand-btn" onclick="toggleOptions()">▼ 查看次低價與第三低價選項</button>
+            <div class="collapsed-options" id="moreOptions">
+                <div class="option-card">
+                    <div class="option-header">
+                        <div class="option-title">⏰ 次低價方案</div>
+                        <div class="price-badge">TWD 9,200</div>
+                    </div>
+                    <div class="option-details">
+                        <strong>去程：</strong>長榮 BR198<br>
+                        台北 10:00 → 東京 14:20<br>
+                        <strong>回程：</strong>長榮 BR197<br>
+                        東京 16:30 → 台北 19:45
+                        <span class="badge">時段較佳</span>
+                    </div>
+                </div>
+
+                <div class="option-card">
+                    <div class="option-header">
+                        <div class="option-title">✈️ 第三低價方案</div>
+                        <div class="price-badge">TWD 10,100</div>
+                    </div>
+                    <div class="option-details">
+                        <strong>去程：</strong>星宇 JX800<br>
+                        台北 07:00 → 東京 11:10<br>
+                        <strong>回程：</strong>星宇 JX801<br>
+                        東京 18:00 → 台北 21:20
+                        <span class="badge warning">早班機</span>
+                    </div>
+                </div>
+            </div>
+
+            <button class="btn-primary">✓ 確認航班，進入飯店選擇</button>
+
+            <!-- Divider -->
+            <div style="height: 24px;"></div>
+
+            <!-- Step 2: Hotel Selection (Preview) -->
+            <div class="step-indicator" style="opacity: 0.5;">
+                <div class="step-number">2</div>
+                <div class="step-text">選擇飯店方案</div>
+            </div>
+
+            <div class="chat-message">
+                <div class="avatar" style="opacity: 0.5;">🤖</div>
+                <div class="message-content">
+                    <div class="message-bubble" style="opacity: 0.5;">
+                        確認航班後，我會為你搜尋飯店選項...
+                    </div>
+                </div>
+            </div>
+
+            <!-- Divider -->
+            <div style="height: 24px;"></div>
+
+            <!-- Step 3: Daily Itinerary (Preview) -->
+            <div class="step-indicator" style="opacity: 0.5;">
+                <div class="step-number">3</div>
+                <div class="step-text">逐日行程規劃與討論</div>
+            </div>
+
+            <div class="chat-message">
+                <div class="avatar" style="opacity: 0.5;">🤖</div>
+                <div class="message-content">
+                    <div class="message-bubble" style="opacity: 0.5;">
+                        <strong>Day 1 - 抵達與初探</strong><br>
+                        下午：抵達東京成田機場<br>
+                        傍晚：飯店 Check-in<br>
+                        晚上：新宿歌舞伎町美食探索
+                    </div>
+                    <div class="day-discussion" style="opacity: 0.5;">
+                        <div class="discussion-header">
+                            💬 與 AI 討論此日行程
+                        </div>
+                        <input type="text" class="discussion-input" placeholder="例如：第一天太累了，可以改輕鬆一點嗎？" disabled>
+                        <button class="btn-secondary" style="margin-top: 8px; opacity: 0.5;" disabled>送出討論</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Divider -->
+            <div style="height: 24px;"></div>
+
+            <!-- Step 4: Save History (Preview) -->
+            <div class="step-indicator" style="opacity: 0.5;">
+                <div class="step-number">4</div>
+                <div class="step-text">儲存對話紀錄</div>
+            </div>
+
+            <div class="chat-message">
+                <div class="avatar" style="opacity: 0.5;">🤖</div>
+                <div class="message-content">
+                    <div class="message-bubble" style="opacity: 0.5;">
+                        行程規劃完成！已自動儲存為「東京五天四夜 2026-03」。你可以隨時回來查看或調整。
+                    </div>
+                </div>
+            </div>
+
+            <div class="history-item" style="opacity: 0.5;">
+                <div class="history-title">📝 東京五天四夜 2026-03</div>
+                <div class="history-date">最後編輯：2026-02-01 14:30</div>
+            </div>
+
+            <button class="btn-secondary" style="opacity: 0.5;" disabled>📂 查看所有歷史紀錄</button>
+        </div>
+    </div>
+
+    <script>
+        function toggleOptions() {
+            const options = document.getElementById('moreOptions');
+            const btn = event.target;
+            if (options.classList.contains('expanded')) {
+                options.classList.remove('expanded');
+                btn.textContent = '▼ 查看次低價與第三低價選項';
+            } else {
+                options.classList.add('expanded');
+                btn.textContent = '▲ 收起其他選項';
+            }
+        }
+
+        // Add click handlers for option cards
+        document.querySelectorAll('.option-card').forEach(card => {
+            card.addEventListener('click', function() {
+                document.querySelectorAll('.option-card').forEach(c => c.classList.remove('selected'));
+                this.classList.add('selected');
+            });
+        });
+    </script>
+</body>
+</html>

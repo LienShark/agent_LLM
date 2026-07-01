@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-TW">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>my-travel-app</title>
+    <style>
+      /* 強制 AI 回覆區塊為深色字，避免白字 */
+      #app span.discuss-ai-text,
+      #app .discuss-ai-text,
+      #app .message-bubble.ai {
+        color: #1a1a1a !important;
+        background-color: #e8eaf0 !important;
+      }
+      #app .day-discuss .discuss-msg.ai,
+      #app .day-discuss .discuss-msg.ai span {
+        color: #1a1a1a !important;
+        background-color: #e8eaf0 !important;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

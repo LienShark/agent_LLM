@@ -36,6 +36,8 @@ class PlanResponse(BaseModel):
     progress: int
     itinerary: List[DayItinerary]
     timetables: Optional[List[Dict[str, Any]]] = None
+    slot_filling_warnings: Optional[List[Any]] = None
+    stateful_seed_alignment: Optional[Dict[str, Any]] = None
     flight: Optional[Dict[str, Any]] = None
     outbound_flight: Optional[Dict[str, Any]] = None
     return_flight: Optional[Dict[str, Any]] = None

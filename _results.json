@@ -1,0 +1,1483 @@
+[
+  {
+    "test_id": "test_01",
+    "model_used": "Agent_gpt-4o-mini",
+    "execution_time_seconds": 9.78,
+    "judge_score": 10,
+    "judge_reasoning": "未取得有效行程，無法滿足使用者需求。缺乏航班和飯店的具體資訊，無法評估行程的可執行性、透明性和具體度。",
+    "total_cost_found": 0,
+    "generated_itinerary": {
+      "error": "找不到有效的航班和飯店組合"
+    }
+  },
+  {
+    "test_id": "test_01",
+    "model_used": "Agent_llama3:latest",
+    "error": "cannot import name 'normalize_planner_tool_name' from 'main' (/Users/xuchengyan/travel_agent/main.py)"
+  },
+  {
+    "test_id": "test_01",
+    "model_used": "Agent_gpt-4o",
+    "execution_time_seconds": 46.85,
+    "judge_score": 85,
+    "judge_reasoning": "這份行程規劃相當完整，符合使用者的需求，並提供了具體的航班和飯店選擇，價格透明且可查證。行程安排合理，涵蓋了動漫和美食的主題，並且每日活動的動線也考慮到了交通時間。唯一的缺點是第三天的行程稍顯緊湊，可能會對體力造成負擔。此外，行程中有重複的休息安排，這部分可以進一步優化。整體來說，這是一份詳細且實用的旅遊規劃。",
+    "total_cost_found": 18044.0,
+    "generated_itinerary": {
+      "date_range": "2026-12-05 至 2026-12-09",
+      "flight": {
+        "airline": "台灣虎航",
+        "flight_number": "IT 202",
+        "price": 6960.0,
+        "duration": 180,
+        "duration_minutes": 180,
+        "stops": 0,
+        "departure_time": "2026-12-05 13:30",
+        "arrival_time": "2026-12-05 17:30"
+      },
+      "flight_options": [
+        {
+          "label": "最便宜",
+          "flight": {
+            "airline": "台灣虎航",
+            "flight_number": "IT 202",
+            "price": 6960.0,
+            "duration": 180,
+            "duration_minutes": 180,
+            "stops": 0,
+            "departure_time": "2026-12-05 13:30",
+            "arrival_time": "2026-12-05 17:30"
+          }
+        },
+        {
+          "label": "時間最好",
+          "flight": {
+            "airline": "泰國獅航",
+            "flight_number": "SL 394",
+            "price": 8220.0,
+            "duration": 190,
+            "duration_minutes": 190,
+            "stops": 0,
+            "departure_time": "2026-12-05 12:10",
+            "arrival_time": "2026-12-05 16:20"
+          }
+        },
+        {
+          "label": "航程最短",
+          "flight": {
+            "airline": "酷航",
+            "flight_number": "TR 874",
+            "price": 7830.0,
+            "duration": 180,
+            "duration_minutes": 180,
+            "stops": 0,
+            "departure_time": "2026-12-05 14:00",
+            "arrival_time": "2026-12-05 18:00"
+          }
+        }
+      ],
+      "hotel": {
+        "name": "Hotel Imalle Haneda",
+        "price": 2771.0,
+        "rating": 3.7,
+        "reviews": 255,
+        "description": "-",
+        "address": "35.533322999999996, 139.736467"
+      },
+      "hotel_options": [
+        {
+          "label": "最便宜",
+          "hotel": {
+            "name": "Hotel Imalle Haneda",
+            "price": 2771.0,
+            "rating": 3.7,
+            "reviews": 255,
+            "description": "-",
+            "address": "35.533322999999996, 139.736467"
+          }
+        },
+        {
+          "label": "評價最好",
+          "hotel": {
+            "name": "TOKYO-W-inn Asakusa",
+            "price": 3531.0,
+            "rating": 4.4,
+            "reviews": 338,
+            "description": "-",
+            "address": "35.7083161, 139.7923088"
+          }
+        },
+        {
+          "label": "CP值最高",
+          "hotel": {
+            "name": "＆AND HOSTEL AKIHABARA",
+            "price": 3919.0,
+            "rating": 4.2,
+            "reviews": 902,
+            "description": "以科技為主題的極簡風青年旅館，提供簡約客房和宿舍房，附設餐廳與酒吧。",
+            "address": "35.6974109, 139.7774562"
+          }
+        }
+      ],
+      "lodging_mode": "single_hotel",
+      "hotel_segments": [
+        {
+          "segment_id": "s1",
+          "start_day": 1,
+          "end_day": 4,
+          "checkin_date": "2026-12-05",
+          "checkout_date": "2026-12-09",
+          "nights": 4,
+          "area_hint": "",
+          "hotel": {
+            "name": "Hotel Imalle Haneda",
+            "price": 2771.0,
+            "rating": 3.7,
+            "reviews": 255,
+            "description": "-",
+            "address": "35.533322999999996, 139.736467"
+          },
+          "hotel_options": [
+            {
+              "label": "最便宜",
+              "hotel": {
+                "name": "Hotel Imalle Haneda",
+                "price": 2771.0,
+                "rating": 3.7,
+                "reviews": 255,
+                "description": "-",
+                "address": "35.533322999999996, 139.736467"
+              }
+            },
+            {
+              "label": "評價最好",
+              "hotel": {
+                "name": "TOKYO-W-inn Asakusa",
+                "price": 3531.0,
+                "rating": 4.4,
+                "reviews": 338,
+                "description": "-",
+                "address": "35.7083161, 139.7923088"
+              }
+            },
+            {
+              "label": "CP值最高",
+              "hotel": {
+                "name": "＆AND HOSTEL AKIHABARA",
+                "price": 3919.0,
+                "rating": 4.2,
+                "reviews": 902,
+                "description": "以科技為主題的極簡風青年旅館，提供簡約客房和宿舍房，附設餐廳與酒吧。",
+                "address": "35.6974109, 139.7774562"
+              }
+            }
+          ],
+          "estimated_cost": 11084.0
+        }
+      ],
+      "lodging_summary": "單住宿段（4 晚）",
+      "total_cost": 18044.0,
+      "cost_breakdown": "航班 TWD 6960.0 + 飯店 TWD 2771.0 x 4晚",
+      "creative_plan": {
+        "title": "為你量身打造的五天四夜東京之旅！",
+        "summary": "這趟旅程將帶你探索東京的動漫聖地與美食天堂，總價為 TWD 18044。",
+        "chosen_option": {
+          "date_range": "2026-12-05 至 2026-12-09",
+          "total_cost": 18044,
+          "flight": "台灣虎航 IT 202",
+          "hotel": "Hotel Imalle Haneda"
+        },
+        "itinerary": [
+          {
+            "day": 1,
+            "theme": "抵達與初探",
+            "activities": [
+              "抵達東京羽田機場",
+              "（大眾運輸：搭乘京急電鐵至 Hotel Imalle Haneda，約20分）",
+              "晚上：在淺草享用懷舊氛圍的日式料理",
+              "晚上：返回 Hotel Imalle Haneda 休息"
+            ]
+          },
+          {
+            "day": 2,
+            "theme": "動漫聖地巡禮",
+            "activities": [
+              "上午 09:00 秋葉原御宅文化聖地",
+              "（大眾運輸：搭乘JR山手線至池袋，約20分）",
+              "中午 12:00 池袋安利美特旗艦店",
+              "（大眾運輸：搭乘地鐵至台場，約30分）",
+              "下午 15:00 台場巨大鋼彈模型像",
+              "晚上：返回 Hotel Imalle Haneda 休息"
+            ]
+          },
+          {
+            "day": 3,
+            "theme": "美食日",
+            "activities": [
+              "上午 10:00 新宿燒肉",
+              "（大眾運輸：搭乘JR中央線至銀座，約25分）",
+              "中午 13:00 銀座拉麵",
+              "（大眾運輸：搭乘地鐵至上野，約20分）",
+              "下午 15:00 上野動物園",
+              "（大眾運輸：步行至上野公園，約10分）",
+              "晚上 18:00 上野鰻魚飯",
+              "晚上：返回 Hotel Imalle Haneda 休息"
+            ]
+          },
+          {
+            "day": 4,
+            "theme": "深度探索",
+            "activities": [
+              "上午 09:00 參觀東京國立博物館",
+              "（大眾運輸：搭乘地鐵至上野站，步行約10分）",
+              "中午 12:00 在上野公園內的餐廳享用午餐",
+              "下午 14:00 參觀上野科學博物館",
+              "（大眾運輸：步行至上野站，搭乘地鐵至淺草，約15分）",
+              "下午 16:00 在淺草寺周邊探索並品嚐當地小吃",
+              "晚上：返回 Hotel Imalle Haneda 休息"
+            ]
+          },
+          {
+            "day": 5,
+            "theme": "伴手禮與返程",
+            "activities": [
+              "上午 10:00 東京站一番街採買",
+              "（大眾運輸：搭乘京急電鐵至羽田機場，約20分）",
+              "前往羽田機場搭乘返程航班"
+            ]
+          }
+        ],
+        "tips": "記得提前預訂三鷹之森吉卜力美術館的門票，並在秋葉原和池袋的動漫店鋪中留意限量商品！",
+        "validation_warnings": [
+          {
+            "day": 3,
+            "issues": [
+              "和前幾天重複景點：返回 Hotel Imalle Haneda 休息",
+              "活動過多（>6），體力負擔過高"
+            ],
+            "phase": "sparse_regen"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "test_id": "test_01",
+    "model_used": "ChatGPT_Web",
+    "execution_time_seconds": 0,
+    "judge_score": 78,
+    "judge_reasoning": "這份行程規劃針對使用者需求進行了良好的對齊，特別是對動漫和美食的興趣，並且提供了具體的景點和餐廳建議。行程的可執行性和動線安排合理，每天的活動量適中，並且考慮到了預算限制。可查證性方面，雖然提供了預算區間和一些價格建議，但缺乏具體的航班和住宿查價細節，因此透明度稍低。內容具體度高，提供了詳細的景點和餐飲選擇，避免了空洞的描述。整體來說，這是一份詳細且實用的行程規劃，但在透明度上仍有提升空間。",
+    "total_cost_found": 0,
+    "generated_itinerary": "下面幫你規劃一個**「最低預算 + 動漫 + 美食」東京五天四夜自由行（2026年12月）」**，全部用最省錢邏輯設計（偏小資但不痛苦）。\n\n        ---\n\n        # 一、總預算（先講結論）\n\n        👉 目標：**NT$20,000～28,000（不含大量購物）**\n\n        * 機票（廉航）：約 8,000～12,000\n        * 住宿（膠囊/青年旅館）：約 4,000～7,000\n        * 吃+交通+門票：約 8,000～10,000\n\n        📊 整體五天四夜小資旅行通常落在約 **2萬～3萬台幣** ([UpToGo][1])\n\n        👉 你如果控制得好（不去迪士尼、少買周邊）\n        **可以壓到 ~22K 左右**\n\n        ---\n\n        # 二、省錢核心策略（很重要）\n\n        這趟行程便宜的關鍵：\n\n        1. ✈️ **12月避開聖誕+跨年**\n\n        * 建議：12月上旬 or 中旬\n        2. 🛏️ **住上野 / 淺草**\n\n        * 比新宿便宜很多\n        3. 🍜 **吃平價神店，不吃高級壽司**\n        4. 🚇 **地鐵券 + Suica**\n        5. 🎮 **主打免費/低門票動漫景點**\n\n        ---\n\n        # 三、五天四夜行程（動漫 + 美食版）\n\n        ## Day 1（抵達 + 淺草）\n\n        * 抵達成田 → 搭電車進市區\n        * 淺草寺（免費）\n        * 晚餐：拉麵（600～1000日圓）\n\n        👉 重點：第一天不排太多\n\n        ---\n\n        ## Day 2（動漫核心：秋葉原）\n\n        * 秋葉原一整天（重點）\n\n        * Animate\n        * Gamers\n        * Mandarake（二手神店）\n        * 扭蛋 + 模型店\n\n        🍜 美食：\n\n        * 牛丼（松屋/すき家）\n        * 或平價燒肉午餐\n\n        👉 這天會花最多錢（周邊）\n\n        ---\n\n        ## Day 3（澀谷 + 新宿）\n\n        * 澀谷十字路口\n        * 任天堂商店 / Pokémon Center\n        * 新宿逛街\n\n        🍜 美食：\n\n        * 一蘭拉麵 / AFURI 柚子拉麵\n\n        👉 夜景免費看：東京都廳展望台\n\n        ---\n\n        ## Day 4（動漫+文化混合）\n\n        👉 選一：\n\n        ### 選項A（推薦）\n\n        * 池袋（動漫宅天堂）\n\n        * Animate 本店（超大）\n        * Sunshine City\n\n        ### 選項B\n\n        * 台場（鋼彈）\n        * 或吉卜力美術館（需預約）\n\n        ---\n\n        ## Day 5（回程）\n\n        * 早餐 + 買伴手禮\n        * 回機場\n\n        ---\n\n        # 四、住宿推薦（省錢）\n\n        👉 你要壓預算，直接選：\n\n        * 淺草膠囊旅館（最便宜）\n        * 上野青年旅館（交通方便）\n\n        💡 一晚約：1000～2000台幣\n\n        ---\n\n        # 五、必吃（便宜但好吃）\n\n        你這趟可以這樣吃：\n\n        * 拉麵（800～1200日圓）\n        * 牛丼（400～700日圓）\n        * 便利商店（早餐神器）\n        * 壽司郎（平價迴轉壽司）\n\n        👉 東京其實吃不貴，真正貴的是住宿 ([SkySonar][2])\n\n        ---\n\n        # 六、如果你想更便宜（進階壓價）\n\n        可以再砍預算：\n\n        * ✈️ 搭紅眼航班（更便宜）\n        * 🛏️ 4晚全住膠囊（可壓到 4000內）\n        * 🍜 一天一餐超商\n\n        👉 最極限：\n        **NT$18,000左右也做得到**\n\n        ---\n\n        # 七、行程定位（幫你總結）\n\n        這個版本的特色：\n\n        * ✔ 動漫濃度高（秋葉原 + 池袋）\n        * ✔ 美食有但不奢侈\n        * ✔ 行程不累\n        * ✔ 預算極低\n\n        ---\n\n        如果你想，我可以幫你再優化成：\n        👉「宅到爆版本（全動漫景點）」\n        👉 或「加迪士尼但不爆預算版」\n\n        [1]: https://uptogo.com.tw/%E6%97%85%E9%81%8A/%E6%97%A5%E6%9C%AC%E6%97%85%E9%81%8A/%E5%8E%BB%E4%B8%80%E8%B6%9F%E6%9D%B1%E4%BA%AC%E8%A6%81%E8%8A%B1%E5%A4%9A%E5%B0%91%E9%8C%A2%EF%BC%9F/?utm_source=chatgpt.com \"去一趟東京要花多少錢？五天四夜自由行花費與省錢祕訣 - UpToGo\"\n        [2]: https://skysonar.com/en-us/guides/itineraries/tokyo-itinerary-5-day-plan-2026?utm_source=chatgpt.com \"Tokyo Itinerary: 5-Day Plan That Works (2026)\"\n"
+  },
+  {
+    "test_id": "test_02",
+    "model_used": "Agent_gpt-4o-mini",
+    "execution_time_seconds": 28.05,
+    "judge_score": 85,
+    "judge_reasoning": "這份行程規劃符合使用者需求，安排了三天兩夜的台北親子之旅，並且明確指出不搭飛機，符合需求對齊。行程中包含了台北市立動物園的參觀，並且安排了合理的每日活動，動線流暢且不過於緊湊，具備良好的可執行性。住宿選擇提供了多個選項，並且有詳細的價格和評價，透明度高。行程具體描述了每日的活動和時間安排，內容具體度高。然而，行程中對於餐飲的安排較為籠統，缺乏具體的餐廳推薦，這是可以改進的地方。",
+    "total_cost_found": 1658.0,
+    "generated_itinerary": {
+      "date_range": "2026-05-13 至 2026-05-15",
+      "flight": {
+        "flight_number": "（國內／不查機票）",
+        "departure_time": "-",
+        "arrival_time": "-",
+        "price": 0,
+        "duration_minutes": 0
+      },
+      "flight_options": [],
+      "hotel": {
+        "name": "台北109旅店",
+        "price": 829.0,
+        "rating": 4.9,
+        "reviews": 1893,
+        "description": "提供簡潔的宿舍和私人房間，以及公共廚房和電視休息室的非正式旅館。",
+        "address": "25.04612, 121.5112114"
+      },
+      "hotel_options": [
+        {
+          "label": "最便宜",
+          "hotel": {
+            "name": "台北109旅店",
+            "price": 829.0,
+            "rating": 4.9,
+            "reviews": 1893,
+            "description": "提供簡潔的宿舍和私人房間，以及公共廚房和電視休息室的非正式旅館。",
+            "address": "25.04612, 121.5112114"
+          }
+        },
+        {
+          "label": "評價最好",
+          "hotel": {
+            "name": "台北漫步旅店 Meander Taipei Hostel",
+            "price": 1200.0,
+            "rating": 4.6,
+            "reviews": 1831,
+            "description": "時髦的旅館提供當代風宿舍房和私人客房，並附設共用廚房和露台。",
+            "address": "25.0438561, 121.5024958"
+          }
+        },
+        {
+          "label": "CP值最高",
+          "hotel": {
+            "name": "旅樂序精品旅館-站前一館",
+            "price": 1135.0,
+            "rating": 4.5,
+            "reviews": 533,
+            "description": "-",
+            "address": "25.045921999999997, 121.51475800000001"
+          }
+        }
+      ],
+      "lodging_mode": "single_hotel",
+      "hotel_segments": [
+        {
+          "segment_id": "s1",
+          "start_day": 1,
+          "end_day": 2,
+          "checkin_date": "2026-05-13",
+          "checkout_date": "2026-05-15",
+          "nights": 2,
+          "area_hint": "",
+          "hotel": {
+            "name": "台北109旅店",
+            "price": 829.0,
+            "rating": 4.9,
+            "reviews": 1893,
+            "description": "提供簡潔的宿舍和私人房間，以及公共廚房和電視休息室的非正式旅館。",
+            "address": "25.04612, 121.5112114"
+          },
+          "hotel_options": [
+            {
+              "label": "最便宜",
+              "hotel": {
+                "name": "台北109旅店",
+                "price": 829.0,
+                "rating": 4.9,
+                "reviews": 1893,
+                "description": "提供簡潔的宿舍和私人房間，以及公共廚房和電視休息室的非正式旅館。",
+                "address": "25.04612, 121.5112114"
+              }
+            },
+            {
+              "label": "評價最好",
+              "hotel": {
+                "name": "台北漫步旅店 Meander Taipei Hostel",
+                "price": 1200.0,
+                "rating": 4.6,
+                "reviews": 1831,
+                "description": "時髦的旅館提供當代風宿舍房和私人客房，並附設共用廚房和露台。",
+                "address": "25.0438561, 121.5024958"
+              }
+            },
+            {
+              "label": "CP值最高",
+              "hotel": {
+                "name": "旅樂序精品旅館-站前一館",
+                "price": 1135.0,
+                "rating": 4.5,
+                "reviews": 533,
+                "description": "-",
+                "address": "25.045921999999997, 121.51475800000001"
+              }
+            }
+          ],
+          "estimated_cost": 1658.0
+        }
+      ],
+      "lodging_summary": "單住宿段（2 晚）",
+      "total_cost": 1658.0,
+      "cost_breakdown": "（未含機票）飯店 TWD 829.0 x 2晚",
+      "creative_plan": {
+        "title": "為你量身打造的三天兩夜台北親子之旅！",
+        "summary": "這是一個充滿動物與美食的家庭行程，讓你們在台北享受難忘的時光！",
+        "chosen_option": {
+          "date_range": "2026-05-13 至 2026-05-15",
+          "total_cost": 1658,
+          "flight": "（國內／不查機票）",
+          "hotel": "台北109旅店"
+        },
+        "itinerary": [
+          {
+            "day": 1,
+            "theme": "抵達與初探",
+            "activities": [
+              "上午：從新竹出發，自駕前往台北（約1小時）",
+              "中午：抵達台北，前往台北市立動物園",
+              "下午 14:00：參觀無尾熊館、企鵝館及大貓熊館",
+              "下午 16:00：在動物園內的餐廳享用點心，休息片刻",
+              "晚上：在動物園附近享用晚餐（建議選擇周邊的美食）",
+              "晚上：返回 台北109旅店 休息"
+            ]
+          },
+          {
+            "day": 2,
+            "theme": "動物園探險",
+            "activities": [
+              "上午 09:00：前往台北市立動物園，參觀大貓熊館及熱帶雨林區",
+              "中午 12:00：在動物園內的餐廳享用午餐",
+              "下午 14:00：參觀動物園的昆蟲館及兩棲爬蟲動物館",
+              "下午 16:00：搭乘貓纜前往貓空，欣賞美麗的山景",
+              "下午 17:00：在貓空享用下午茶，品嚐當地特色茶飲",
+              "晚上：返回 台北109旅店 休息"
+            ]
+          },
+          {
+            "day": 3,
+            "theme": "伴手禮與返程",
+            "activities": [
+              "上午 09:00：前往台北的知名商圈（如西門町或士林夜市）採購伴手禮",
+              "中午 12:00：在商圈內享用午餐，品嚐當地小吃",
+              "下午：自由活動，享受最後的台北時光",
+              "下午 15:00：自駕返回新竹"
+            ]
+          }
+        ],
+        "tips": "記得帶上相機，捕捉孩子們與動物的可愛瞬間！另外，動物園內有很多步道，建議穿著舒適的鞋子。"
+      }
+    }
+  },
+  {
+    "test_id": "test_02",
+    "model_used": "Agent_llama3:latest",
+    "error": "cannot import name 'normalize_planner_tool_name' from 'main' (/Users/xuchengyan/travel_agent/main.py)"
+  },
+  {
+    "test_id": "test_02",
+    "model_used": "Agent_gpt-4o",
+    "execution_time_seconds": 22.28,
+    "judge_score": 85,
+    "judge_reasoning": "這份行程規劃符合使用者需求，安排了三天兩夜的台北親子之旅，並且考慮到不搭飛機的要求，從新竹自駕出發。行程中包含了台北市立動物園的參觀，符合使用者的主要需求。每日行程安排合理，沒有過於緊湊或空閒，並且動線設計良好。住宿選擇提供了多個選項，並且有價格和評價的透明資訊，這是可查證的優勢。行程具體度高，列出了具體的景點和活動。然而，行程中有些活動如購物和用餐的具體地點可以更詳細一些，以提高具體度。",
+    "total_cost_found": 2124.0,
+    "generated_itinerary": {
+      "date_range": "2026-06-10 至 2026-06-12",
+      "flight": {
+        "flight_number": "（國內／不查機票）",
+        "departure_time": "-",
+        "arrival_time": "-",
+        "price": 0,
+        "duration_minutes": 0
+      },
+      "flight_options": [],
+      "hotel": {
+        "name": "旅樂序精品旅館-站前一館",
+        "price": 1062.0,
+        "rating": 4.5,
+        "reviews": 533,
+        "description": "-",
+        "address": "25.045921999999997, 121.51475800000001"
+      },
+      "hotel_options": [
+        {
+          "label": "最便宜",
+          "hotel": {
+            "name": "旅樂序精品旅館-站前一館",
+            "price": 1062.0,
+            "rating": 4.5,
+            "reviews": 533,
+            "description": "-",
+            "address": "25.045921999999997, 121.51475800000001"
+          }
+        },
+        {
+          "label": "評價最好",
+          "hotel": {
+            "name": "Ueno Hirokoji 428 - Standard Double Room (No Window)",
+            "price": 2211.0,
+            "rating": 4.65,
+            "reviews": 8,
+            "description": "-",
+            "address": "25.056760787963867, 121.50862884521484"
+          }
+        },
+        {
+          "label": "CP值最高",
+          "hotel": {
+            "name": "台北漫步旅店 Meander Taipei Hostel",
+            "price": 1200.0,
+            "rating": 4.6,
+            "reviews": 1831,
+            "description": "時髦的旅館提供當代風宿舍房和私人客房，並附設共用廚房和露台。",
+            "address": "25.0438561, 121.5024958"
+          }
+        }
+      ],
+      "lodging_mode": "single_hotel",
+      "hotel_segments": [
+        {
+          "segment_id": "s1",
+          "start_day": 1,
+          "end_day": 2,
+          "checkin_date": "2026-06-10",
+          "checkout_date": "2026-06-12",
+          "nights": 2,
+          "area_hint": "",
+          "hotel": {
+            "name": "旅樂序精品旅館-站前一館",
+            "price": 1062.0,
+            "rating": 4.5,
+            "reviews": 533,
+            "description": "-",
+            "address": "25.045921999999997, 121.51475800000001"
+          },
+          "hotel_options": [
+            {
+              "label": "最便宜",
+              "hotel": {
+                "name": "旅樂序精品旅館-站前一館",
+                "price": 1062.0,
+                "rating": 4.5,
+                "reviews": 533,
+                "description": "-",
+                "address": "25.045921999999997, 121.51475800000001"
+              }
+            },
+            {
+              "label": "評價最好",
+              "hotel": {
+                "name": "Ueno Hirokoji 428 - Standard Double Room (No Window)",
+                "price": 2211.0,
+                "rating": 4.65,
+                "reviews": 8,
+                "description": "-",
+                "address": "25.056760787963867, 121.50862884521484"
+              }
+            },
+            {
+              "label": "CP值最高",
+              "hotel": {
+                "name": "台北漫步旅店 Meander Taipei Hostel",
+                "price": 1200.0,
+                "rating": 4.6,
+                "reviews": 1831,
+                "description": "時髦的旅館提供當代風宿舍房和私人客房，並附設共用廚房和露台。",
+                "address": "25.0438561, 121.5024958"
+              }
+            }
+          ],
+          "estimated_cost": 2124.0
+        }
+      ],
+      "lodging_summary": "單住宿段（2 晚）",
+      "total_cost": 2124.0,
+      "cost_breakdown": "（未含機票）飯店 TWD 1062.0 x 2晚",
+      "creative_plan": {
+        "title": "為你量身打造的三天兩夜台北親子之旅！",
+        "summary": "這次的台北之旅將帶你和家人探索動物園的奇妙世界，享受台北的美食與自然景觀，總花費為 TWD 2124。",
+        "chosen_option": {
+          "date_range": "2026-06-10 至 2026-06-12",
+          "total_cost": 2124,
+          "flight": "國內／不查機票",
+          "hotel": "旅樂序精品旅館-站前一館"
+        },
+        "itinerary": [
+          {
+            "day": 1,
+            "theme": "抵達與初探",
+            "activities": [
+              "上午：從新竹自駕前往台北，約1.5小時",
+              "中午：抵達台北，入住旅樂序精品旅館-站前一館",
+              "下午：前往台北101及信義商圈，享受購物與美食",
+              "晚上：在欣葉日本料理享用晚餐",
+              "晚上：返回 旅樂序精品旅館-站前一館 休息"
+            ]
+          },
+          {
+            "day": 2,
+            "theme": "動物園探險日",
+            "activities": [
+              "上午 09:00：前往台北市立動物園，探索無尾熊館、企鵝館、大貓熊館等",
+              "（大眾運輸：搭乘捷運至動物園站，約30分鐘）",
+              "中午 12:00：在動物園內享用簡餐",
+              "下午 14:00：搭乘貓空纜車至貓空，享受山景與茶點",
+              "（大眾運輸：貓空纜車，約20分鐘）",
+              "晚上：返回旅樂序精品旅館-站前一館休息"
+            ]
+          },
+          {
+            "day": 3,
+            "theme": "伴手禮與返程",
+            "activities": [
+              "上午：前往永康商圈，品嚐芒果冰、小籠包與牛肉麵",
+              "（大眾運輸：捷運至東門站，約15分鐘）",
+              "中午：在商圈內購買伴手禮",
+              "下午：自駕返回新竹，結束愉快的旅程"
+            ]
+          }
+        ],
+        "tips": "台北的公共交通非常便利，建議購買悠遊卡以便捷搭乘捷運與公車。動物園內有許多步行路線，建議穿著舒適的鞋子。"
+      }
+    }
+  },
+  {
+    "test_id": "test_02",
+    "model_used": "ChatGPT_Web",
+    "execution_time_seconds": 0,
+    "judge_score": 85,
+    "judge_reasoning": "這份行程詳細地考慮了使用者的需求，包括親子友善、自駕、以及不搭飛機的要求。行程安排合理，動線順暢，特別是動物園安排在第二天，符合體力分配的考量。內容具體，提供了多個景點選擇，並且有住宿和行程優化建議。然而，缺乏具體的價格資訊和查證來源，例如住宿和餐飲的具體價格，這在透明性上稍有不足。",
+    "total_cost_found": 0,
+    "generated_itinerary": "\n            我幫你用「**親子友善＋自駕順路＋不累**」的原則，排了一個很實用的三天兩夜台北行程（已包含動物園），適合兩大兩小。\n            核心邏輯：**Day1輕鬆進城、Day2重點景點（動物園）、Day3順路回新竹**，這樣最舒服 ([酷派旅遊 Cool Price][1])\n\n            ---\n\n            # 🚗 行程總覽（新竹出發）\n\n            * 移動方式：全程自駕（約1～1.5小時到台北）\n            * 節奏：每天 2–3 個點（避免小孩爆炸）\n            * 住宿建議：台北市區（信義 / 松山 / 大安）\n\n            ---\n\n            # 🗓 Day 1：新竹 → 台北（輕鬆進城）\n\n            👉 重點：不要排太滿，讓小孩適應\n\n            ### 上午\n\n            * 新竹出發（建議 9:00 左右）\n            * 約 10:30 抵達台北\n\n            ### 中午\n\n            * 信義區或東區吃飯（方便停車）\n\n            ### 下午（選一個就好）\n\n            👉 親子推薦：\n\n            * **台北市立兒童新樂園**\n\n            * 小孩最愛，類似小型遊樂園\n            * 或\n            * **華山1914文化創意產業園區**\n\n            * 有展覽＋草地可放風\n\n            ### 晚上\n\n            * **士林夜市**\n\n            * 小孩吃東西＋遊戲攤位\n            * 回飯店休息\n\n            ---\n\n            # 🗓 Day 2：動物園＋貓空（主行程🔥）\n\n            👉 重點：整天給動物園，這天最累但最好玩\n\n            ### 上午\n\n            * **台北市立動物園**\n\n            * 建議 9:00 一開園就到\n            * 必看：\n\n                * 熊貓 🐼\n                * 企鵝館\n                * 兒童動物區（小孩最愛）\n            * 園區很大，**至少抓 4–5 小時**（真的會走很多）\n\n            👉 小技巧\n\n            * 推車一定要帶\n            * 可以搭園內遊園車（減少走路）\n\n            ### 下午\n\n            * 直接接：\n\n            * **貓空纜車**\n            * 上山喝茶、看風景（小孩會覺得像冒險）\n\n            ### 晚上\n\n            * 回市區\n            * 吃：\n\n            * 東區 / 信義美食（比較乾淨舒適）\n            * 早點休息（這天會爆累）\n\n            👉 這條動線是經典親子路線 ([LINE GO][2])\n\n            ---\n\n            # 🗓 Day 3：輕鬆＋順路回新竹\n\n            👉 重點：不要趕，玩半天就好\n\n            ### 方案 A（推薦）\n\n            * **國立故宮博物院**\n\n            * 小孩看恐龍/文物（其實家長比較愛😂）\n\n            👉 搭配：\n\n            * **大直美麗華**\n\n            * 摩天輪＋吃飯\n\n            ---\n\n            ### 方案 B（更輕鬆）\n\n            * **松山文創園區**\n\n            * 草地＋簡單展覽\n            * 或附近百貨（吹冷氣）\n\n            ---\n\n            ### 下午\n\n            * 約 14:00–15:00 回程新竹\n\n            ---\n\n            # 🏨 住宿建議（自駕重點）\n\n            選「好停車」比地點更重要：\n\n            ### 推薦區域\n\n            * 信義區（最方便）\n            * 松山（靠高速公路）\n            * 大安（吃的多）\n\n            👉 親子飯店挑選重點：\n\n            * 有停車場\n            * 房間空間大\n            * 有浴缸（小孩很加分）\n\n            ---\n\n            # 💡 行程優化建議（很重要）\n\n            這些是帶小孩差很多的地方：\n\n            ### 1️⃣ 景點數量控制\n\n            * 每天最多 2–3 個\n            👉 帶小孩時間會慢 30% ([酷派旅遊 Cool Price][1])\n\n            ### 2️⃣ 動物園安排在第2天\n\n            * 體力最好\n            * 不然會崩潰\n\n            ### 3️⃣ 避開塞車時間\n\n            * 新竹 → 台北\n\n            * 9點前或10點後出發\n            * 回程\n\n            * 15:00 前走\n\n            ---\n\n            # 🎯 如果你想再升級行程\n\n            我可以幫你客製更強版本，例如：\n\n            * 加「溫泉飯店（北投）」\n            * 加「九份一日遊」\n            * 或「完全小孩導向（幾乎不逛大人景點）」\n            只要跟我說👇\n            👉 小孩年齡 + 預算 + 想不想住好一點\n\n            我可以幫你把這趟直接優化成「幾乎不踩雷版本」。\n\n            [1]: https://www.coolprice.com.tw/guides/taiwan-family-3-day-2-night-itinerary?utm_source=chatgpt.com \"2026 台灣親子三天兩夜行程推薦｜北中南東 4 條經典路線 — 酷派旅遊 Blog\"\n            [2]: https://www.linego.me/news/416?utm_source=chatgpt.com \"〖台北租車推薦〗2025台北租車費用、車款及行程安排全攻略！\"\n"
+  },
+  {
+    "test_id": "test_03",
+    "model_used": "Agent_gpt-4o-mini",
+    "execution_time_seconds": 17.3,
+    "judge_score": 10,
+    "judge_reasoning": "未取得有效行程，無法滿足使用者需求。缺乏航班、飯店和行程安排，無法評估需求對齊、行程可執行性、可查證性和具體度。",
+    "total_cost_found": 0,
+    "generated_itinerary": {
+      "error": "找不到有效的航班和飯店組合"
+    }
+  },
+  {
+    "test_id": "test_03",
+    "model_used": "Agent_llama3:latest",
+    "error": "cannot import name 'normalize_planner_tool_name' from 'main' (/Users/xuchengyan/travel_agent/main.py)"
+  },
+  {
+    "test_id": "test_03",
+    "model_used": "Agent_gpt-4o",
+    "execution_time_seconds": 41.5,
+    "judge_score": 85,
+    "judge_reasoning": "這份行程規劃詳細且符合使用者需求，包含了曼谷的主要景點如人妖秀和考山路夜市，並且提供了具體的每日活動安排。航班和酒店的選擇有結構化的查價結果，增加了透明度和可查證性。行程的動線合理，沒有過度安排或空閒過多的情況。然而，酒店的描述和評價信息不完整，影響了部分透明度。整體來說，這是一份可執行且具體的行程規劃。",
+    "total_cost_found": 21990.0,
+    "generated_itinerary": {
+      "date_range": "2026-10-05 至 2026-10-10",
+      "flight": {
+        "airline": "中華航空",
+        "flight_number": "CI 837",
+        "price": 10170.0,
+        "duration": 225,
+        "duration_minutes": 225,
+        "stops": 0,
+        "departure_time": "2026-10-05 22:40",
+        "arrival_time": "2026-10-06 01:25"
+      },
+      "flight_options": [
+        {
+          "label": "最便宜",
+          "flight": {
+            "airline": "中華航空",
+            "flight_number": "CI 837",
+            "price": 10170.0,
+            "duration": 225,
+            "duration_minutes": 225,
+            "stops": 0,
+            "departure_time": "2026-10-05 22:40",
+            "arrival_time": "2026-10-06 01:25"
+          }
+        },
+        {
+          "label": "時間最好",
+          "flight": {
+            "airline": "中華航空",
+            "flight_number": "CI 831",
+            "price": 11100.0,
+            "duration": 225,
+            "duration_minutes": 225,
+            "stops": 0,
+            "departure_time": "2026-10-05 09:25",
+            "arrival_time": "2026-10-05 12:10"
+          }
+        },
+        {
+          "label": "航程最短",
+          "flight": {
+            "airline": "中華航空",
+            "flight_number": "CI 833",
+            "price": 11100.0,
+            "duration": 225,
+            "duration_minutes": 225,
+            "stops": 0,
+            "departure_time": "2026-10-05 07:00",
+            "arrival_time": "2026-10-05 09:45"
+          }
+        }
+      ],
+      "hotel": {
+        "name": "Medical & Business Long-Stay Studio with Kitchen",
+        "price": 2364.0,
+        "rating": "-",
+        "reviews": "-",
+        "description": "-",
+        "address": "13.72817611694336, 100.61053466796875"
+      },
+      "hotel_options": [
+        {
+          "label": "最便宜",
+          "hotel": {
+            "name": "Medical & Business Long-Stay Studio with Kitchen",
+            "price": 2364.0,
+            "rating": "-",
+            "reviews": "-",
+            "description": "-",
+            "address": "13.72817611694336, 100.61053466796875"
+          }
+        },
+        {
+          "label": "評價最好",
+          "hotel": {
+            "name": "Lilit Bang Lumphu Hotel - Bangkok",
+            "price": 2447.0,
+            "rating": 4.6,
+            "reviews": 600,
+            "description": "-",
+            "address": "13.761619, 100.5012689"
+          }
+        },
+        {
+          "label": "CP值最高",
+          "hotel": {
+            "name": "ZENNIQ Hotel",
+            "price": 4586.0,
+            "rating": 4.3,
+            "reviews": 549,
+            "description": "這家樸素的飯店擁有溫馨的客房和套房，並提供免費早餐和無線網路。",
+            "address": "13.720915, 100.4899545"
+          }
+        }
+      ],
+      "lodging_mode": "single_hotel",
+      "hotel_segments": [
+        {
+          "segment_id": "s1",
+          "start_day": 1,
+          "end_day": 5,
+          "checkin_date": "2026-10-05",
+          "checkout_date": "2026-10-10",
+          "nights": 5,
+          "area_hint": "",
+          "hotel": {
+            "name": "Medical & Business Long-Stay Studio with Kitchen",
+            "price": 2364.0,
+            "rating": "-",
+            "reviews": "-",
+            "description": "-",
+            "address": "13.72817611694336, 100.61053466796875"
+          },
+          "hotel_options": [
+            {
+              "label": "最便宜",
+              "hotel": {
+                "name": "Medical & Business Long-Stay Studio with Kitchen",
+                "price": 2364.0,
+                "rating": "-",
+                "reviews": "-",
+                "description": "-",
+                "address": "13.72817611694336, 100.61053466796875"
+              }
+            },
+            {
+              "label": "評價最好",
+              "hotel": {
+                "name": "Lilit Bang Lumphu Hotel - Bangkok",
+                "price": 2447.0,
+                "rating": 4.6,
+                "reviews": 600,
+                "description": "-",
+                "address": "13.761619, 100.5012689"
+              }
+            },
+            {
+              "label": "CP值最高",
+              "hotel": {
+                "name": "ZENNIQ Hotel",
+                "price": 4586.0,
+                "rating": 4.3,
+                "reviews": 549,
+                "description": "這家樸素的飯店擁有溫馨的客房和套房，並提供免費早餐和無線網路。",
+                "address": "13.720915, 100.4899545"
+              }
+            }
+          ],
+          "estimated_cost": 11820.0
+        }
+      ],
+      "lodging_summary": "單住宿段（5 晚）",
+      "total_cost": 21990.0,
+      "cost_breakdown": "航班 TWD 10170.0 + 飯店 TWD 2364.0 x 5晚",
+      "creative_plan": {
+        "title": "為你量身打造的曼谷六天五夜之旅！",
+        "summary": "這趟曼谷之旅將帶你體驗人妖秀的魅力、品嚐泰國美食，並在考山路夜市享受夜生活。總價為 TWD 21990，包含航班與住宿。",
+        "chosen_option": {
+          "date_range": "2026-10-05 至 2026-10-10",
+          "total_cost": 21990,
+          "flight": "中華航空 CI 837",
+          "hotel": "Medical & Business Long-Stay Studio with Kitchen"
+        },
+        "itinerary": [
+          {
+            "day": 1,
+            "theme": "抵達與初探",
+            "activities": [
+              "抵達曼谷，入住 Medical & Business Long-Stay Studio with Kitchen",
+              "晚上：在考山路夜市享受夜生活，品嚐當地小吃",
+              "晚上：返回 Medical & Business Long-Stay Studio with Kitchen 休息"
+            ]
+          },
+          {
+            "day": 2,
+            "theme": "人妖秀與文化探索",
+            "activities": [
+              "上午 09:00 參觀大皇宮",
+              "（大眾運輸：搭乘地鐵至 MRT Sutthisan 站，步行至金東尼人妖秀）",
+              "晚上：觀賞金東尼人妖秀（Golden Dome Cabaret Show）",
+              "晚上：返回 Medical & Business Long-Stay Studio with Kitchen 休息"
+            ]
+          },
+          {
+            "day": 3,
+            "theme": "美食日",
+            "activities": [
+              "上午：品嚐 Urai Braised Goose 的滷鵝肉",
+              "中午：在 Thai Tham 體驗內臟料理",
+              "晚上：在 Here Hai 品嚐蟹肉炒飯",
+              "晚上：返回 Medical & Business Long-Stay Studio with Kitchen 休息"
+            ]
+          },
+          {
+            "day": 4,
+            "theme": "夜市與購物",
+            "activities": [
+              "上午：參觀洽圖洽週末市集（Chatuchak Weekend Market）",
+              "（大眾運輸：搭乘地鐵至 Asiatique The Riverfront）",
+              "晚上：在 Asiatique 河濱碼頭夜市購物與用餐",
+              "晚上：返回 Medical & Business Long-Stay Studio with Kitchen 休息"
+            ]
+          },
+          {
+            "day": 5,
+            "theme": "深度探索",
+            "activities": [
+              "上午：漫步曼谷老城區，參觀紅色大鞦韆",
+              "下午：在曼谷老城區的咖啡廳享受悠閒時光",
+              "晚上：返回 Medical & Business Long-Stay Studio with Kitchen 休息"
+            ]
+          },
+          {
+            "day": 6,
+            "theme": "伴手禮與返程",
+            "activities": [
+              "上午：在曼谷市區購買伴手禮",
+              "（大眾運輸：搭乘地鐵至機場）",
+              "前往機場，搭乘中華航空 CI 837 返回"
+            ]
+          }
+        ],
+        "tips": "記得在夜市小心個人物品，並嘗試當地的街頭小吃，享受曼谷的獨特風味！"
+      }
+    }
+  },
+  {
+    "test_id": "test_03",
+    "model_used": "ChatGPT_Web",
+    "execution_time_seconds": 0,
+    "judge_score": 85,
+    "judge_reasoning": "這份行程詳細地滿足了使用者的需求，包括人妖秀、泰國美食和考山路夜市，並且安排了合理的每日活動，避免過度疲勞。行程的動線設計合理，並且提供了具體的景點和美食建議。雖然沒有提供具體的價格或訂位資訊，但行程的具體度和可執行性都很高，且有部分參考來源的鏈接，增加了透明度。",
+    "total_cost_found": 0,
+    "generated_itinerary": "\n                很好，你的需求其實很清楚（**人妖秀＋泰國美食＋考山路夜生活**），我幫你設計一個「第一次去曼谷也很順」的 **6天5夜完整行程**，節奏不會太累，同時把重點都塞進去。\n\n        ---\n\n        # 🇹🇭 曼谷 6天5夜行程（偏美食＋夜生活版）\n\n        ## 🗓 Day 1：抵達＋暖身＋考山路初體驗\n\n        * 抵達 曼谷，入住飯店（建議住市中心或河畔）\n        * 下午：按摩（泰式按摩超便宜）\n        * 晚上：前往 考山路\n        👉 曼谷最有名的背包客夜生活區\n\n        🍜 必吃：\n\n        * Pad Thai（炒河粉）\n        * 芒果糯米飯\n        * 香蕉煎餅\n        👉 這裡食物便宜又多樣，幾乎是觀光客第一站 ([曼谷旅遊指南][1])\n\n        🍺 晚上：\n\n        * 路邊酒吧 + bucket 調酒（經典體驗）\n\n        ---\n\n        ## 🗓 Day 2：曼谷經典景點＋夜市吃爆\n\n        * 上午：\n\n        * 大皇宮\n        * 臥佛寺\n        * 鄭王廟\n\n        * 下午：回飯店休息（避免中暑）\n\n        * 晚上：夜市（推薦）\n\n        * JODD FAIRS 夜市\n\n        🍜 必吃：\n\n        * 火山排骨\n        * 海鮮燒烤\n        * 泰奶\n\n        👉 曼谷夜市通常傍晚開始營業，晚上最熱鬧 ([KhaosanRoad.com][2])\n\n        ---\n\n        ## 🗓 Day 3：美食重點日（在地＋米其林＋唐人街）\n\n        這天專門給你「吃」\n\n        * 上午：\n\n        * 洽圖洽週末市集（如果是假日）\n\n        * 下午：\n\n        * 按摩 or 咖啡廳放鬆\n\n        * 晚上：\n        👉 前往 耀華力路\n\n        🍜 必吃清單：\n\n        * 粿條（船麵）\n        * 烤鴨\n        * 泰式炒河粉\n        * 冬蔭功\n\n        👉 曼谷街頭美食遍布市場與夜晚街道，非常多樣 ([KhaosanRoad.com][2])\n\n        ---\n\n        ## 🗓 Day 4：人妖秀＋河畔夜景（重點日✨）\n\n        👉 這天安排你的重點「人妖秀」\n\n        ### 晚上：\n\n        推薦兩個（選一）：\n\n        * Calypso Cabaret\n        * Golden Dome Cabaret\n\n        👉 特色：\n\n        * 表演精緻（歌舞＋變裝）\n        * 可拍照（需小費）\n\n        ---\n\n        ### 行程安排：\n\n        * 下午：逛 ICONSIAM\n        * 晚上：看秀＋河邊夜景\n\n        🍜 ICONSIAM內也有「室內水上市場美食區」\n\n        ---\n\n        ## 🗓 Day 5：近郊一日遊（選一）\n\n        ### A. 歷史派（推薦）\n\n        * 大城府\n        👉 世界文化遺產＋泰國古都\n\n        ### B. 體驗派\n\n        * 美功鐵道市場 + 水上市場\n\n        ---\n\n        ## 🗓 Day 6：最後購物＋回程\n\n        * 上午：Siam 商圈\n\n        * Siam Paragon\n        * 吃最後一餐泰國菜\n        * 回程 ✈️\n\n        ---\n\n        # 🍜 曼谷必吃整理（幫你重點整理）\n\n        👉 你這趟一定會吃到：\n\n        * Pad Thai（炒河粉）\n        * Som Tum（青木瓜沙拉）\n        * Mango Sticky Rice（芒果糯米）\n        * 烤肉串（Satay）\n        * 冬蔭功\n\n        👉 曼谷街頭美食價格便宜又多樣，是旅遊核心體驗之一 ([曼谷旅遊指南][1])\n\n        ---\n\n        # 🎯 行程重點（幫你抓精華）\n\n        這個版本特別符合你：\n\n        ✔ 有安排人妖秀（Day 4）\n        ✔ 有兩次夜市（Day 1＋Day 2）\n        ✔ 有考山路夜生活\n        ✔ 有完整美食路線（Khao San + 夜市 + 唐人街）\n        ✔ 不會太累（有休息時間）\n\n        ---\n\n        # 👍 小建議（很重要）\n\n        * 10月是曼谷**雨季尾聲** → 記得帶雨傘\n        * Grab 很方便（比計程車安全）\n        * 小費文化存在（按摩、表演）\n\n        ---\n\n        如果你願意，我可以幫你進一步優化：\n        👉「飯店推薦（CP值/交通最方便）」\n        👉「人妖秀哪個比較好看（真實差異）」\n        👉「吃貨進階版（米其林＋隱藏店）」\n\n        [1]: https://www.bangkok-travel-guide.com/guide/khao-san-road-guide/?utm_source=chatgpt.com \"Khao San Road Bangkok: Complete Guide for First-Time Visitors (2026 Update) | Bangkok Travel\"\n        [2]: https://www.khaosanroad.com/articles/bangkok-street-food-guide-khao-san-road-and-beyond-2026-03-25?utm_source=chatgpt.com \"Khao San Road Street Food Guide — Bangkok Eats\"\n\n        "
+  },
+  {
+    "test_id": "test_04",
+    "model_used": "Agent_gpt-4o-mini",
+    "execution_time_seconds": 5.7,
+    "judge_score": 10,
+    "judge_reasoning": "未取得有效行程，無法滿足使用者需求。缺乏航班、飯店和具體行程安排，無法評估需求對齊、行程可執行性與動線、可查證與透明性及內容具體度。",
+    "total_cost_found": 0,
+    "generated_itinerary": {
+      "error": "找不到有效的航班和飯店組合"
+    }
+  },
+  {
+    "test_id": "test_04",
+    "model_used": "Agent_llama3:latest",
+    "error": "cannot import name 'normalize_planner_tool_name' from 'main' (/Users/xuchengyan/travel_agent/main.py)"
+  },
+  {
+    "test_id": "test_04",
+    "model_used": "Agent_gpt-4o",
+    "execution_time_seconds": 22.24,
+    "judge_score": 90,
+    "judge_reasoning": "這份行程規劃非常符合使用者需求，針對香港的美食和夜景進行了詳細的安排，並且考慮到帶媽媽同行的需求，行程不過於緊湊。航班和酒店的選擇提供了多個選項，並且有詳細的價格和評價，透明度高。行程的每日活動安排合理，動線清晰，並且具體列出了交通方式和時間。唯一的小缺點是酒店選擇為青年旅舍，可能不太符合帶長輩旅行的舒適需求，但整體來說，這是一個非常完整且可執行的旅遊計劃。",
+    "total_cost_found": 11532.0,
+    "generated_itinerary": {
+      "date_range": "2026-11-05 至 2026-11-07",
+      "flight": {
+        "airline": "星宇航空",
+        "flight_number": "JX 235",
+        "price": 8730.0,
+        "duration": 130,
+        "duration_minutes": 130,
+        "stops": 0,
+        "departure_time": "2026-11-05 16:20",
+        "arrival_time": "2026-11-05 18:30"
+      },
+      "flight_options": [
+        {
+          "label": "最便宜",
+          "flight": {
+            "airline": "星宇航空",
+            "flight_number": "JX 235",
+            "price": 8730.0,
+            "duration": 130,
+            "duration_minutes": 130,
+            "stops": 0,
+            "departure_time": "2026-11-05 16:20",
+            "arrival_time": "2026-11-05 18:30"
+          }
+        },
+        {
+          "label": "時間最好",
+          "flight": {
+            "airline": "長榮航空",
+            "flight_number": "BR 867",
+            "price": 9060.0,
+            "duration": 120,
+            "duration_minutes": 120,
+            "stops": 0,
+            "departure_time": "2026-11-05 09:50",
+            "arrival_time": "2026-11-05 11:50"
+          }
+        },
+        {
+          "label": "航程最短",
+          "flight": {
+            "airline": "中華航空",
+            "flight_number": "CI 909",
+            "price": 9030.0,
+            "duration": 135,
+            "duration_minutes": 135,
+            "stops": 0,
+            "departure_time": "2026-11-05 10:45",
+            "arrival_time": "2026-11-05 13:00"
+          }
+        }
+      ],
+      "hotel": {
+        "name": "Yesinn Hotel & Youth Hostel 悦思酒店&青年旅舍",
+        "price": 1401.0,
+        "rating": 4,
+        "reviews": 619,
+        "description": "設有廚房與咖啡廳的休閒青旅，提供繽紛多彩的宿舍房與私人客房。",
+        "address": "22.3108391, 114.1701209"
+      },
+      "hotel_options": [
+        {
+          "label": "最便宜",
+          "hotel": {
+            "name": "Yesinn Hotel & Youth Hostel 悦思酒店&青年旅舍",
+            "price": 1401.0,
+            "rating": 4,
+            "reviews": 619,
+            "description": "設有廚房與咖啡廳的休閒青旅，提供繽紛多彩的宿舍房與私人客房。",
+            "address": "22.3108391, 114.1701209"
+          }
+        },
+        {
+          "label": "評價最好",
+          "hotel": {
+            "name": "Hop Inn on Nathan Road",
+            "price": 2017.0,
+            "rating": 4.6,
+            "reviews": 409,
+            "description": "-",
+            "address": "22.297246299999998, 114.17244489999999"
+          }
+        },
+        {
+          "label": "CP值最高",
+          "hotel": {
+            "name": "Atlas Guest House & Backpackers",
+            "price": 2250.0,
+            "rating": 4.2,
+            "reviews": 306,
+            "description": "時尚青年旅館提供舒適精緻的客房，正對九龍公園，且鄰近尖沙咀地鐵站。",
+            "address": "22.298970999999998, 114.172309"
+          }
+        }
+      ],
+      "lodging_mode": "single_hotel",
+      "hotel_segments": [
+        {
+          "segment_id": "s1",
+          "start_day": 1,
+          "end_day": 2,
+          "checkin_date": "2026-11-05",
+          "checkout_date": "2026-11-07",
+          "nights": 2,
+          "area_hint": "",
+          "hotel": {
+            "name": "Yesinn Hotel & Youth Hostel 悦思酒店&青年旅舍",
+            "price": 1401.0,
+            "rating": 4,
+            "reviews": 619,
+            "description": "設有廚房與咖啡廳的休閒青旅，提供繽紛多彩的宿舍房與私人客房。",
+            "address": "22.3108391, 114.1701209"
+          },
+          "hotel_options": [
+            {
+              "label": "最便宜",
+              "hotel": {
+                "name": "Yesinn Hotel & Youth Hostel 悦思酒店&青年旅舍",
+                "price": 1401.0,
+                "rating": 4,
+                "reviews": 619,
+                "description": "設有廚房與咖啡廳的休閒青旅，提供繽紛多彩的宿舍房與私人客房。",
+                "address": "22.3108391, 114.1701209"
+              }
+            },
+            {
+              "label": "評價最好",
+              "hotel": {
+                "name": "Hop Inn on Nathan Road",
+                "price": 2017.0,
+                "rating": 4.6,
+                "reviews": 409,
+                "description": "-",
+                "address": "22.297246299999998, 114.17244489999999"
+              }
+            },
+            {
+              "label": "CP值最高",
+              "hotel": {
+                "name": "Atlas Guest House & Backpackers",
+                "price": 2250.0,
+                "rating": 4.2,
+                "reviews": 306,
+                "description": "時尚青年旅館提供舒適精緻的客房，正對九龍公園，且鄰近尖沙咀地鐵站。",
+                "address": "22.298970999999998, 114.172309"
+              }
+            }
+          ],
+          "estimated_cost": 2802.0
+        }
+      ],
+      "lodging_summary": "單住宿段（2 晚）",
+      "total_cost": 11532.0,
+      "cost_breakdown": "航班 TWD 8730.0 + 飯店 TWD 1401.0 x 2晚",
+      "creative_plan": {
+        "title": "為你和媽媽量身打造的香港三天兩夜之旅！",
+        "summary": "這次旅程將帶你們探索香港的美食與夜景，享受中環的都市魅力與維多利亞港的壯麗景色。總價為 TWD 11532。",
+        "chosen_option": {
+          "date_range": "2026-11-05 至 2026-11-07",
+          "total_cost": 11532,
+          "flight": "星宇航空 JX 235",
+          "hotel": "Yesinn Hotel & Youth Hostel 悦思酒店&青年旅舍"
+        },
+        "itinerary": [
+          {
+            "day": 1,
+            "theme": "抵達與初探",
+            "activities": [
+              "抵達香港，入住 Yesinn Hotel & Youth Hostel 悦思酒店&青年旅舍",
+              "晚上：前往中環摩天輪，欣賞香港夜景",
+              "晚上：返回 Yesinn Hotel & Youth Hostel 悦思酒店&青年旅舍 休息"
+            ]
+          },
+          {
+            "day": 2,
+            "theme": "中環與美食",
+            "activities": [
+              "上午 09:00 中環街市，感受香港的市井風情",
+              "（大眾運輸：地鐵由中環往上環，約10分）",
+              "中午 12:00 蓮香居，享用傳統港式點心",
+              "（大眾運輸：地鐵由上環往中環，約10分）",
+              "下午 14:00 PMQ元創方，探索文創與設計",
+              "晚上：蘭桂坊，享受夜生活與美食",
+              "晚上：返回 Yesinn Hotel & Youth Hostel 悦思酒店&青年旅舍 休息"
+            ]
+          },
+          {
+            "day": 3,
+            "theme": "維多利亞港與返程",
+            "activities": [
+              "上午 09:00 太平山頂，俯瞰香港全景",
+              "（大眾運輸：山頂纜車由中環往太平山頂，約15分）",
+              "中午 12:00 太平山餐廳，享用午餐",
+              "下午 15:00 維多利亞港，搭乘天星小輪欣賞港口風光",
+              "（大眾運輸：天星小輪由中環往尖沙咀，約10分）",
+              "晚上：尖沙咀夜景，最後的香港夜晚",
+              "前往機場，搭乘星宇航空 JX 235 返回"
+            ]
+          }
+        ],
+        "tips": "記得帶上相機，香港的夜景非常值得拍攝！另外，搭乘天星小輪時，建議選擇黃昏時段，能看到最美的日落景色。"
+      }
+    }
+  },
+  {
+    "test_id": "test_04",
+    "model_used": "ChatGPT_Web",
+    "execution_time_seconds": 0,
+    "judge_score": 85,
+    "judge_reasoning": "這份行程規劃非常符合使用者需求，特別是針對帶長輩旅行的輕鬆步調，並且涵蓋了使用者感興趣的香港美食和夜景。行程安排合理，每天都有適當的休息時間，並且動線設計集中在中環和尖沙咀，減少不必要的移動。內容具體，提供了多個具體的景點和美食建議，並且有實用的小建議。然而，行程中缺乏具體的價格資訊和訂位細節，這在可查證與透明性上稍有不足，但整體仍是一份詳細且實用的旅遊攻略。",
+    "total_cost_found": 0,
+    "generated_itinerary": "\n                我幫你規劃一個**「輕鬆版香港3天2夜」行程**，重點放在你想要的：✔美食 ✔夜景 ✔中環 ✔維多利亞港，而且**步調放慢、適合帶媽媽**（避免一天走爆2萬步那種行程）。\n\n        ---\n\n        # 🇭🇰 香港3天2夜（輕鬆版行程）\n\n        ## 🟡 Day 1：中環＋維多利亞港夜景（重點日）\n\n        👉 這天安排你最想去的，中間留休息時間\n\n        ### ☀️ 上午：抵達 → 飯店休息\n\n        * 建議住：尖沙咀 / 中環（交通方便）\n        * 抵達後先**放行李＋午餐＋休息1～2小時**\n\n        ---\n\n        ### 🌿 下午：中環輕鬆散步（不趕）\n\n        📍重點：\n\n        * 中環海濱長廊（平坦好走）\n        * 半山手扶梯（不用爬坡）\n        * PMQ 元創方（文青＋咖啡休息）\n\n        👉 這條路線是「一路慢慢逛＋可隨時坐下」的設計 ([溫馨旅行社][1])\n\n        🍜 推薦美食（中環）：\n\n        * 港式燒臘\n        * 絲襪奶茶＋菠蘿油\n        * 蛋撻（很有名）\n\n        ---\n\n        ### 🌆 傍晚：過海到尖沙咀（超推薦）\n\n        👉 搭「天星小輪」\n\n        * 便宜又舒服\n        * 還能看海景（長輩也很適合） ([子安の生活旅圖][2])\n\n        ---\n\n        ### 🌃 晚上：維多利亞港夜景\n\n        📍必做：\n\n        * 星光大道散步\n        * 晚上8點「幻彩詠香江」燈光秀 ([子安の生活旅圖][2])\n\n        🍽️ 晚餐建議：\n\n        * 海景餐廳（輕鬆）\n        或\n        * 廟街大排檔（在地感強）\n\n        👉 這天是整趟最重要的一天 ✔\n\n        ---\n\n        ## 🟡 Day 2：輕鬆美食＋市區（不操）\n\n        👉 這天主打「吃＋慢慢逛」\n\n        ### ☀️ 上午：港式早餐\n\n        必吃：\n\n        * 港式飲茶（點心）\n        * 奶茶＋蛋塔\n\n        👉 香港本來就是美食天堂，像：\n\n        * 蘿蔔糕\n        * 燒賣\n        * 菠蘿包\n        都是經典 ([Eater][3])\n\n        ---\n\n        ### 🛍️ 中午～下午：兩個區擇一（不要貪多）\n\n        #### ✔ 選項A（推薦）：尖沙咀悠閒版\n\n        * 海港城（室內逛街＋休息）\n        * K11（文青＋藝術）\n        👉 有冷氣＋座位 → 長輩友善\n\n        #### ✔ 選項B：旺角（比較熱鬧）\n\n        * 女人街\n        * 金魚街\n        👉 比較擠，不建議久待 ([Trip.com][4])\n\n        ---\n\n        ### ☕ 下午：安排咖啡/甜點休息\n\n        👉 很重要（避免太累）\n\n        ---\n\n        ### 🌃 晚上：SOHO / 蘭桂坊（輕鬆版）\n\n        * 不一定要喝酒\n        * 主要是看看夜生活氛圍\n\n        👉 中環這區晚上很有國際感 ([Quinnie's Odyssey][5])\n\n        🍽️ 晚餐建議：\n\n        * 餐酒館（舒服坐著）\n        * 或回飯店附近吃\n\n        ---\n\n        ## 🟡 Day 3：收尾＋輕景點\n\n        👉 這天不要排太滿\n\n        ### ☀️ 上午：輕鬆景點\n\n        推薦擇一：\n\n        ✔ 西九文化區（海邊＋很悠閒）\n        ✔ 上環老街（文青＋咖啡）\n\n        ---\n\n        ### 🍜 午餐：最後美食補完\n\n        * 雲吞麵\n        * 粥\n        * 點心\n\n        ---\n\n        ### ✈️ 下午：回程\n\n        ---\n\n        # 💡 行程設計重點（很重要）\n\n        這份是幫你「刻意優化」過的：\n\n        ### ✅ 1. 減少移動\n\n        * 主要集中：中環＋尖沙咀\n        👉 避免一直搭車\n\n        ### ✅ 2. 每天都有休息點\n\n        * 咖啡廳 / 商場 / 海邊\n        👉 對長輩很重要\n\n        ### ✅ 3. 把夜景放第一天\n\n        👉 以防天氣或體力影響\n\n        ---\n\n        # 🍜 必吃清單（幫你整理）\n\n        去香港建議至少吃到：\n\n        * 港式飲茶（點心）\n        * 燒臘\n        * 菠蘿油＋奶茶\n        * 蛋撻\n        * 雲吞麵\n        * 街頭小吃（咖哩魚蛋）\n\n        ---\n\n        # 🧠 小建議（很實用）\n\n        * 一定買八達通（交通＋付款）\n        * 穿好走的鞋（但行程已幫你壓低）\n        * 11月天氣很好（微涼最舒服）\n\n        ---\n\n        如果你願意，我可以幫你再升級👇\n        👉 幫你「直接排餐廳清單（米其林＋在地）」\n        👉 或「幫你選適合帶媽媽住的飯店（高CP＋交通方便）」\n\n        [1]: https://www.no1tour.com.tw/travel-assistant/hongkong-3d2n-travel-guide?utm_source=chatgpt.com \"香港三天兩夜自由行攻略｜3D2N （3天2夜）行程配置＋精選住宿方案整理｜溫馨旅行社\"\n        [2]: https://irtrips.tw/blogs/4706?utm_source=chatgpt.com \"香港三天兩夜行程規劃：必遊景點與實用貼士全攻略\"\n        [3]: https://www.eater.com/travel-guides/947211/hong-kong-restaurants-food-guide-itinerary?utm_source=chatgpt.com \"Three Perfect Days of Dim Sum, Hikes, and Bar Hopping in Hong Kong\"\n        [4]: https://tw.trip.com/blog/%E9%A6%99%E6%B8%AF%E6%99%AF%E9%BB%9E?utm_source=chatgpt.com \"〖香港景點好去處〗2026 香港三天兩夜行程景點推薦！附香港交通、住宿總整理\"\n        [5]: https://quinniesodyssey.com/hk-3-days/?utm_source=chatgpt.com \"香港三天兩夜：快閃自由行行程懶人包，景點/美食/交通介紹 – Quinnie's Odyssey\"\n\n        "
+  },
+  {
+    "test_id": "test_05",
+    "model_used": "Agent_gpt-4o-mini",
+    "execution_time_seconds": 36.32,
+    "judge_score": 85,
+    "judge_reasoning": "這份行程規劃對齊了使用者的需求，提供了3天2夜的台南美食與古都之旅，並且考慮到年輕人和人多的特性，安排了多樣的活動。行程的可執行性和動線合理，雖然第一天的活動稍多，但整體安排仍在可接受範圍內。行程中提供了具體的景點和餐廳名稱，增加了具體度。飯店選擇有多個選項，並提供了價格和評價，增加了透明度。然而，行程中未包含交通的具體細節，且未查詢機票價格，這在透明性上稍有不足。總體來說，這是一份詳細且實用的行程規劃。",
+    "total_cost_found": 2510.0,
+    "generated_itinerary": {
+      "date_range": "2026-05-13 至 2026-05-15",
+      "flight": {
+        "flight_number": "（國內／不查機票）",
+        "departure_time": "-",
+        "arrival_time": "-",
+        "price": 0,
+        "duration_minutes": 0
+      },
+      "flight_options": [],
+      "hotel": {
+        "name": "台南微醺文旅 / Tainan weshare hotel",
+        "price": 1255.0,
+        "rating": 4.4,
+        "reviews": 598,
+        "description": "樸實的民宿提供氛圍閒適的客房，另附設起居室和電視交誼廳；部分房間配備按摩浴缸。",
+        "address": "22.9896611, 120.1956916"
+      },
+      "hotel_options": [
+        {
+          "label": "最便宜",
+          "hotel": {
+            "name": "台南微醺文旅 / Tainan weshare hotel",
+            "price": 1255.0,
+            "rating": 4.4,
+            "reviews": 598,
+            "description": "樸實的民宿提供氛圍閒適的客房，另附設起居室和電視交誼廳；部分房間配備按摩浴缸。",
+            "address": "22.9896611, 120.1956916"
+          }
+        },
+        {
+          "label": "評價最好",
+          "hotel": {
+            "name": "U.I.J Hotel & Hostel - 友愛街旅館",
+            "price": 1624.0,
+            "rating": 4.6,
+            "reviews": 4832,
+            "description": "時尚的飯店提供休閒的宿舍房和工業風的別緻客房，附設書店、遊戲室和露天平台。",
+            "address": "22.990782, 120.1997872"
+          }
+        },
+        {
+          "label": "CP值最高",
+          "hotel": {
+            "name": "醒覺旅人-訂房後需聯繫轉帳 - Standard Double Room",
+            "price": 1650.0,
+            "rating": 4.3,
+            "reviews": 16,
+            "description": "-",
+            "address": "22.990070343017578, 120.2077865600586"
+          }
+        }
+      ],
+      "lodging_mode": "single_hotel",
+      "hotel_segments": [
+        {
+          "segment_id": "s1",
+          "start_day": 1,
+          "end_day": 2,
+          "checkin_date": "2026-05-13",
+          "checkout_date": "2026-05-15",
+          "nights": 2,
+          "area_hint": "",
+          "hotel": {
+            "name": "台南微醺文旅 / Tainan weshare hotel",
+            "price": 1255.0,
+            "rating": 4.4,
+            "reviews": 598,
+            "description": "樸實的民宿提供氛圍閒適的客房，另附設起居室和電視交誼廳；部分房間配備按摩浴缸。",
+            "address": "22.9896611, 120.1956916"
+          },
+          "hotel_options": [
+            {
+              "label": "最便宜",
+              "hotel": {
+                "name": "台南微醺文旅 / Tainan weshare hotel",
+                "price": 1255.0,
+                "rating": 4.4,
+                "reviews": 598,
+                "description": "樸實的民宿提供氛圍閒適的客房，另附設起居室和電視交誼廳；部分房間配備按摩浴缸。",
+                "address": "22.9896611, 120.1956916"
+              }
+            },
+            {
+              "label": "評價最好",
+              "hotel": {
+                "name": "U.I.J Hotel & Hostel - 友愛街旅館",
+                "price": 1624.0,
+                "rating": 4.6,
+                "reviews": 4832,
+                "description": "時尚的飯店提供休閒的宿舍房和工業風的別緻客房，附設書店、遊戲室和露天平台。",
+                "address": "22.990782, 120.1997872"
+              }
+            },
+            {
+              "label": "CP值最高",
+              "hotel": {
+                "name": "醒覺旅人-訂房後需聯繫轉帳 - Standard Double Room",
+                "price": 1650.0,
+                "rating": 4.3,
+                "reviews": 16,
+                "description": "-",
+                "address": "22.990070343017578, 120.2077865600586"
+              }
+            }
+          ],
+          "estimated_cost": 2510.0
+        }
+      ],
+      "lodging_summary": "單住宿段（2 晚）",
+      "total_cost": 2510.0,
+      "cost_breakdown": "（未含機票）飯店 TWD 1255.0 x 2晚",
+      "creative_plan": {
+        "title": "台南美食與古都之旅，三天兩夜的精彩行程！",
+        "summary": "這是一趟充滿美食與古蹟的台南之旅，讓你在2026年5月13日至15日的三天兩夜中，盡情享受台南的美味與文化，總花費約2510元（不含機票）。",
+        "chosen_option": {
+          "date_range": "2026-05-13 至 2026-05-15",
+          "total_cost": 2510,
+          "flight": "（國內／不查機票）",
+          "hotel": "台南微醺文旅 / Tainan weshare hotel"
+        },
+        "itinerary": [
+          {
+            "day": 1,
+            "theme": "抵達與初探",
+            "activities": [
+              "上午 09:00：抵達台南，前往台南微醺文旅辦理入住",
+              "中午 12:00：在國華街的阿松割包享用當地著名的割包",
+              "下午 14:00：參觀赤崁樓，感受台南的歷史氛圍",
+              "（大眾運輸：市區巴士至安平，約20分鐘）",
+              "下午 16:00：遊覽安平古堡，欣賞古蹟與海景",
+              "晚上 18:00：在安平老街品嚐周氏蝦捲，享受當地小吃",
+              "晚上：返回 台南微醺文旅 / Tainan weshare hotel 休息"
+            ]
+          },
+          {
+            "day": 2,
+            "theme": "美食與文化探索",
+            "activities": [
+              "上午 09:00：前往台南市立美術館，欣賞當地藝術作品",
+              "中午 12:00：在赤崁擔仔麵享用經典台南擔仔麵",
+              "下午 14:00：參觀台南孔廟，體驗台灣的儒家文化",
+              "（大眾運輸：市區巴士至花園夜市，約15分鐘）",
+              "下午 16:00：在花園夜市附近的文創市集探索當地手作商品",
+              "晚上：返回 台南微醺文旅 / Tainan weshare hotel 休息"
+            ]
+          },
+          {
+            "day": 3,
+            "theme": "最後的美食與伴手禮",
+            "activities": [
+              "上午 09:00：在文章牛肉湯享用豐盛的早餐",
+              "上午 11:00：前往安平樹屋，感受自然與歷史的結合",
+              "中午 12:30：在IMOMENT CAFÉ享用輕食與咖啡",
+              "下午 14:00：前往安平老街購買伴手禮，選擇當地特色商品",
+              "下午 16:00：結束行程，前往台南高鐵站或其他交通點",
+              "晚上：返回 台南微醺文旅 / Tainan weshare hotel 休息"
+            ]
+          }
+        ],
+        "tips": "記得攜帶舒適的鞋子，因為台南的古蹟與美食都需要步行探索！",
+        "validation_warnings": [
+          {
+            "day": 1,
+            "issues": [
+              "活動過多（>6），體力負擔過高"
+            ],
+            "phase": "sparse_regen"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "test_id": "test_05",
+    "model_used": "Agent_llama3:latest",
+    "execution_time_seconds": 82.01,
+    "judge_score": 10,
+    "judge_reasoning": "未取得有效行程，僅返回錯誤訊息。無法評估需求對齊、行程可執行性、可查證性與內容具體度。",
+    "total_cost_found": 0,
+    "generated_itinerary": {
+      "error": "找不到有效的航班和飯店組合"
+    }
+  },
+  {
+    "test_id": "test_05",
+    "model_used": "Agent_gpt-4o",
+    "execution_time_seconds": 7.83,
+    "judge_score": 85,
+    "judge_reasoning": "這份行程規劃符合使用者需求，針對年輕人設計了有趣且不受音量限制的活動，並且安排了台南的美食與古蹟探索。需求對齊方面，行程符合3天2夜的要求，並選擇了適合年輕人的活動地點如神農街。行程可執行性良好，每日活動安排合理且不過於緊湊，動線設計也考慮了大眾運輸的便利性。可查證與透明性方面，提供了具體的飯店選擇與價格，雖然未查機票，但因為是國內旅遊，這部分影響不大。內容具體度高，列出了具體的景點和餐廳，並提供了交通建議。整體來說，這是一份詳細且實用的旅遊規劃。",
+    "total_cost_found": 2510.0,
+    "generated_itinerary": {
+      "date_range": "2026-05-13 至 2026-05-15",
+      "flight": {
+        "flight_number": "（國內／不查機票）",
+        "departure_time": "-",
+        "arrival_time": "-",
+        "price": 0,
+        "duration_minutes": 0
+      },
+      "flight_options": [],
+      "hotel": {
+        "name": "台南微醺文旅 / Tainan weshare hotel",
+        "price": 1255.0,
+        "rating": 4.4,
+        "reviews": 598,
+        "description": "樸實的民宿提供氛圍閒適的客房，另附設起居室和電視交誼廳；部分房間配備按摩浴缸。",
+        "address": "22.9896611, 120.1956916"
+      },
+      "hotel_options": [
+        {
+          "label": "最便宜",
+          "hotel": {
+            "name": "台南微醺文旅 / Tainan weshare hotel",
+            "price": 1255.0,
+            "rating": 4.4,
+            "reviews": 598,
+            "description": "樸實的民宿提供氛圍閒適的客房，另附設起居室和電視交誼廳；部分房間配備按摩浴缸。",
+            "address": "22.9896611, 120.1956916"
+          }
+        },
+        {
+          "label": "評價最好",
+          "hotel": {
+            "name": "U.I.J Hotel & Hostel - 友愛街旅館",
+            "price": 1624.0,
+            "rating": 4.6,
+            "reviews": 4832,
+            "description": "時尚的飯店提供休閒的宿舍房和工業風的別緻客房，附設書店、遊戲室和露天平台。",
+            "address": "22.990782, 120.1997872"
+          }
+        },
+        {
+          "label": "CP值最高",
+          "hotel": {
+            "name": "醒覺旅人-訂房後需聯繫轉帳 - Standard Double Room",
+            "price": 1650.0,
+            "rating": 4.3,
+            "reviews": 16,
+            "description": "-",
+            "address": "22.990070343017578, 120.2077865600586"
+          }
+        }
+      ],
+      "lodging_mode": "single_hotel",
+      "hotel_segments": [
+        {
+          "segment_id": "s1",
+          "start_day": 1,
+          "end_day": 2,
+          "checkin_date": "2026-05-13",
+          "checkout_date": "2026-05-15",
+          "nights": 2,
+          "area_hint": "",
+          "hotel": {
+            "name": "台南微醺文旅 / Tainan weshare hotel",
+            "price": 1255.0,
+            "rating": 4.4,
+            "reviews": 598,
+            "description": "樸實的民宿提供氛圍閒適的客房，另附設起居室和電視交誼廳；部分房間配備按摩浴缸。",
+            "address": "22.9896611, 120.1956916"
+          },
+          "hotel_options": [
+            {
+              "label": "最便宜",
+              "hotel": {
+                "name": "台南微醺文旅 / Tainan weshare hotel",
+                "price": 1255.0,
+                "rating": 4.4,
+                "reviews": 598,
+                "description": "樸實的民宿提供氛圍閒適的客房，另附設起居室和電視交誼廳；部分房間配備按摩浴缸。",
+                "address": "22.9896611, 120.1956916"
+              }
+            },
+            {
+              "label": "評價最好",
+              "hotel": {
+                "name": "U.I.J Hotel & Hostel - 友愛街旅館",
+                "price": 1624.0,
+                "rating": 4.6,
+                "reviews": 4832,
+                "description": "時尚的飯店提供休閒的宿舍房和工業風的別緻客房，附設書店、遊戲室和露天平台。",
+                "address": "22.990782, 120.1997872"
+              }
+            },
+            {
+              "label": "CP值最高",
+              "hotel": {
+                "name": "醒覺旅人-訂房後需聯繫轉帳 - Standard Double Room",
+                "price": 1650.0,
+                "rating": 4.3,
+                "reviews": 16,
+                "description": "-",
+                "address": "22.990070343017578, 120.2077865600586"
+              }
+            }
+          ],
+          "estimated_cost": 2510.0
+        }
+      ],
+      "lodging_summary": "單住宿段（2 晚）",
+      "total_cost": 2510.0,
+      "cost_breakdown": "（未含機票）飯店 TWD 1255.0 x 2晚",
+      "creative_plan": {
+        "title": "為你量身打造的三天兩夜台南美食與古都之旅！",
+        "summary": "這次的台南之旅將帶你探索古都的歷史魅力與美食天堂，總價為 TWD 2510，住宿於台南微醺文旅。",
+        "chosen_option": {
+          "date_range": "2026-05-13 至 2026-05-15",
+          "total_cost": 2510,
+          "flight": "國內／不查機票",
+          "hotel": "台南微醺文旅 / Tainan weshare hotel"
+        },
+        "itinerary": [
+          {
+            "day": 1,
+            "theme": "抵達與初探",
+            "activities": [
+              "抵達台南，入住台南微醺文旅",
+              "下午：參觀赤崁樓，感受古蹟的歷史氛圍",
+              "（大眾運輸：市區巴士至神農街，約15分）",
+              "晚上：在神農街享用晚餐，體驗夜間的熱鬧氛圍",
+              "晚上：返回 台南微醺文旅 / Tainan weshare hotel 休息"
+            ]
+          },
+          {
+            "day": 2,
+            "theme": "古蹟與美食探索",
+            "activities": [
+              "上午 09:00 參觀安平古堡，探索台灣第一座要塞型建築",
+              "（大眾運輸：市區巴士至安平樹屋，約10分）",
+              "中午 12:00 在安平老街品嚐周氏蝦捲與文章牛肉湯",
+              "（大眾運輸：市區巴士至林百貨，約20分）",
+              "下午 15:00 參觀林百貨，感受復古與現代的交融",
+              "晚上：返回台南微醺文旅休息"
+            ]
+          },
+          {
+            "day": 3,
+            "theme": "伴手禮與返程",
+            "activities": [
+              "上午：前往國華街，購買台南特色伴手禮",
+              "（大眾運輸：市區巴士至台南車站，約15分）",
+              "前往台南車站，準備返程"
+            ]
+          }
+        ],
+        "tips": "台南的公共交通便利，建議使用市區巴士移動。神農街晚上氣氛熱鬧，適合年輕人聚會。"
+      }
+    }
+  },
+  {
+    "test_id": "test_05",
+    "model_used": "ChatGPT_Web",
+    "execution_time_seconds": 0,
+    "judge_score": 85,
+    "judge_reasoning": "這份行程針對年輕人設計，符合需求對齊，強調美食、古蹟和夜生活，並提供了具體的景點和餐廳建議。行程安排合理，動線流暢，且考慮到台南的天氣和交通問題，建議租車。內容具體且有趣，適合年輕人群體。唯一的缺點是缺乏具體的價格資訊和預算估算，降低了可查證與透明性。",
+    "total_cost_found": 0,
+    "generated_itinerary": "\n                        台南這種地方如果只走「古蹟＋吃小吃」其實有點浪費，尤其你們是年輕人又人多，可以直接把它玩成「白天吃爆＋晚上放飛」的版本。我幫你排一個 **3天2夜：美食 × 古都 × 夜生活 × 有趣體驗** 的行程，節奏會偏熱鬧、不拘束。\n\n                ---\n\n                # 🗺️ 台南 3 天 2 夜行程（年輕人放鬆版）\n\n                ## 📍 Day 1：老城區掃蕩＋夜市開局（超經典但不無聊）\n\n                ### ☀️ 白天：台南市區美食＋散步\n\n                * 🥢 早餐：阿堂鹹粥\n                👉 台南超代表性，但要早起排隊（不然會賣完）\n\n                * 🥤 飲料：雙全紅茶\n                👉 很在地的古早味紅茶\n\n                * 🏛️ 古蹟散步：\n\n                * 赤崁樓\n                * 神農街\n                    👉 神農街晚上氣氛更好，可以留到晚上再來\n\n                ---\n\n                ### 🍜 午餐（吃爆模式）\n\n                * 富盛號碗粿\n                * 葉家小卷米粉\n\n                👉 建議多人分食，一路吃\n\n                ---\n\n                ### 🌇 下午：文青＋拍照＋輕鬆行程\n\n                * 藍晒圖文創園區\n                👉 拍照＋逛文創\n\n                ---\n\n                ### 🌙 晚上：夜市直接開嗨\n\n                * 大東夜市 或 花園夜市\n                👉 看日期選（台南夜市輪流開）\n\n                ✔ 適合你們原因：\n\n                * 可以邊吃邊走邊吵（完全沒人管）\n                * 很多遊戲攤＋酒精飲料\n\n                ---\n\n                # 🏝️ Day 2：安平＋海邊＋夜生活（重點：放開玩）\n\n                ### ☀️ 上午：安平區探險\n\n                * 安平古堡\n                * 安平老街\n\n                必吃：\n\n                * 周氏蝦捲\n                * 文章牛肉湯\n\n                ---\n\n                ### 🌊 下午：海邊 chill ＋耍廢\n\n                * 漁光島\n\n                👉 這裡是關鍵：\n\n                * 可以放音樂\n                * 可以聊天耍廢\n                * 很適合一群人拍照／玩水／喝點小酒\n\n                ---\n\n                ### 🌆 傍晚：夕陽＋咖啡\n\n                * 四草綠色隧道（或改咖啡廳）\n\n                ---\n\n                ### 🌙 晚上：重頭戲（夜生活）\n\n                選一個：\n\n                #### 🎤 1. KTV（最適合人多）\n\n                * 好樂迪KTV 台南店\n                👉 可大吵大鬧、喝酒、玩整晚\n\n                #### 🍺 2. 酒吧（比較 chill）\n\n                * TCRC\n                👉 台南超有名調酒 bar\n\n                #### 🔥 3. 夜衝＋再吃一輪\n\n                👉 台南晚上很多店開到很晚，直接續攤\n\n                ---\n\n                # 🏖️ Day 3：輕鬆收尾（但還是吃）\n\n                ### ☀️ 早午餐\n\n                * 勝利早點\n                或\n                * 毛丼（比較高級）\n\n                ---\n\n                ### 🧊 甜點收尾\n\n                * 蜷尾家\n                👉 台南必吃冰淇淋\n\n                ---\n\n                ### 🛍️ 回程前\n\n                * 再去一次：\n\n                * 神農街（白天版）\n                * 或買伴手禮\n\n                ---\n\n                # 🎯 行程特色（為什麼這樣排）\n\n                這份行程刻意幫你做到：\n\n                ✔ 吃很多（台南核心）\n                ✔ 有古都感（但不無聊）\n                ✔ 有可以大聲玩的地方（夜市 / KTV / 海邊）\n                ✔ 有 chill 時間（海邊＋咖啡）\n                ✔ 有夜生活（不是只有觀光）\n\n                ---\n\n                # ⚠️ 小提醒（很重要）\n\n                * 台南很熱（真的很熱）👉 一定排飲料＆休息\n                * 夜市要查日期（不是每天同一個）\n                * 建議租機車或汽車（人多更方便）\n                * 牛肉湯建議早上吃（最強）\n\n                ---\n\n                如果你想，我可以幫你再優化一版更「進階玩法」：\n                👉 比如加：包棟民宿、烤肉、桌遊、甚至小型 party 行程（會更瘋一點）\n\n                "
+  }
+]

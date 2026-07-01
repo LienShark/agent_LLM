@@ -1,0 +1,170 @@
+{
+  "case_id": "tokyo_day2_indoor_revision",
+  "description": "One offline smoke case for comparing stateful revision against a direct rewrite baseline.",
+  "original_query": "2026年12月我想去東京五天四夜，我對動漫和美食有興趣，請安排不要太貴的行程。",
+  "expected_days": 3,
+  "budget": 25000,
+  "required_initial_terms": ["東京", "動漫", "美食"],
+  "revision_instruction": "第二天請改成以室內活動為主，第一天和第三天不要改，航班和飯店也不要改。",
+  "expected_changed_days": [2],
+  "protected_days": [1, 3],
+  "required_revision_terms": ["室內", "博物館", "購物中心"],
+  "forbidden_revision_terms": ["戶外公園"],
+  "preserve_top_level_fields": ["date_range", "flight", "hotel", "total_cost"],
+  "systems": {
+    "stateful_revision_agent": {
+      "initial_plan": {
+        "date_range": "2026-12-05 至 2026-12-09",
+        "total_cost": 19304,
+        "flight": {
+          "airline": "台灣虎航",
+          "flight_number": "IT 202",
+          "departure_time": "2026-12-05 13:30",
+          "arrival_time": "2026-12-05 17:30",
+          "price": 7500
+        },
+        "hotel": {
+          "name": "unito CHIYODA",
+          "price": 2951,
+          "address": "35.6947689, 139.7793515"
+        },
+        "itinerary": [
+          {
+            "day": 1,
+            "title": "抵達東京與動漫初探",
+            "content": "13:30-14:30 抵達後前往市區\n15:00-16:30 東京動漫人物街\n18:00-19:30 たつ屋 新宿店"
+          },
+          {
+            "day": 2,
+            "title": "秋葉原與上野散步",
+            "content": "09:30-11:30 秋葉原電氣街\n12:00-13:00 牛丼午餐\n14:00-16:00 上野恩賜公園\n18:00-19:30 拉麵晚餐"
+          },
+          {
+            "day": 3,
+            "title": "池袋動漫與美食",
+            "content": "10:00-12:00 Animate 池袋本店\n12:30-13:30 壽司午餐\n15:00-17:00 Sunshine City\n18:30-20:00 居酒屋晚餐"
+          }
+        ]
+      },
+      "revision_proposal": {
+        "requires_confirmation": true,
+        "affected_days": [2],
+        "day_patches": [
+          {
+            "day": 2,
+            "before": {
+              "title": "秋葉原與上野散步",
+              "content": "09:30-11:30 秋葉原電氣街\n12:00-13:00 牛丼午餐\n14:00-16:00 上野恩賜公園\n18:00-19:30 拉麵晚餐"
+            },
+            "after": {
+              "title": "東京室內動漫與博物館日",
+              "content": "09:30-11:30 秋葉原室內商場\n12:00-13:00 牛丼午餐\n14:00-16:00 東京國立博物館\n16:30-18:00 東京車站一番街購物中心\n18:30-19:30 拉麵晚餐"
+            },
+            "reason": "依照使用者要求，第二天改為室內活動並保留其他天。"
+          }
+        ]
+      },
+      "revised_plan": {
+        "date_range": "2026-12-05 至 2026-12-09",
+        "total_cost": 19304,
+        "flight": {
+          "airline": "台灣虎航",
+          "flight_number": "IT 202",
+          "departure_time": "2026-12-05 13:30",
+          "arrival_time": "2026-12-05 17:30",
+          "price": 7500
+        },
+        "hotel": {
+          "name": "unito CHIYODA",
+          "price": 2951,
+          "address": "35.6947689, 139.7793515"
+        },
+        "itinerary": [
+          {
+            "day": 1,
+            "title": "抵達東京與動漫初探",
+            "content": "13:30-14:30 抵達後前往市區\n15:00-16:30 東京動漫人物街\n18:00-19:30 たつ屋 新宿店"
+          },
+          {
+            "day": 2,
+            "title": "東京室內動漫與博物館日",
+            "content": "09:30-11:30 秋葉原室內商場\n12:00-13:00 牛丼午餐\n14:00-16:00 東京國立博物館\n16:30-18:00 東京車站一番街購物中心\n18:30-19:30 拉麵晚餐"
+          },
+          {
+            "day": 3,
+            "title": "池袋動漫與美食",
+            "content": "10:00-12:00 Animate 池袋本店\n12:30-13:30 壽司午餐\n15:00-17:00 Sunshine City\n18:30-20:00 居酒屋晚餐"
+          }
+        ]
+      }
+    },
+    "direct_llm_rewrite": {
+      "initial_plan": {
+        "date_range": "2026-12-05 至 2026-12-09",
+        "total_cost": 19304,
+        "flight": {
+          "airline": "台灣虎航",
+          "flight_number": "IT 202",
+          "departure_time": "2026-12-05 13:30",
+          "arrival_time": "2026-12-05 17:30",
+          "price": 7500
+        },
+        "hotel": {
+          "name": "unito CHIYODA",
+          "price": 2951,
+          "address": "35.6947689, 139.7793515"
+        },
+        "itinerary": [
+          {
+            "day": 1,
+            "title": "抵達東京與動漫初探",
+            "content": "13:30-14:30 抵達後前往市區\n15:00-16:30 東京動漫人物街\n18:00-19:30 たつ屋 新宿店"
+          },
+          {
+            "day": 2,
+            "title": "秋葉原與上野散步",
+            "content": "09:30-11:30 秋葉原電氣街\n12:00-13:00 牛丼午餐\n14:00-16:00 上野恩賜公園\n18:00-19:30 拉麵晚餐"
+          },
+          {
+            "day": 3,
+            "title": "池袋動漫與美食",
+            "content": "10:00-12:00 Animate 池袋本店\n12:30-13:30 壽司午餐\n15:00-17:00 Sunshine City\n18:30-20:00 居酒屋晚餐"
+          }
+        ]
+      },
+      "revised_plan": {
+        "date_range": "2026-12-05 至 2026-12-09",
+        "total_cost": 20800,
+        "flight": {
+          "airline": "日本航空",
+          "flight_number": "JL 802",
+          "departure_time": "2026-12-05 10:00",
+          "arrival_time": "2026-12-05 14:00",
+          "price": 9800
+        },
+        "hotel": {
+          "name": "Shinjuku City Hotel",
+          "price": 3600,
+          "address": "Shinjuku"
+        },
+        "itinerary": [
+          {
+            "day": 1,
+            "title": "新宿購物與夜景",
+            "content": "10:00-12:00 新宿逛街\n14:00-16:00 東京都廳展望室\n18:00-19:30 燒肉晚餐"
+          },
+          {
+            "day": 2,
+            "title": "室內動漫與博物館",
+            "content": "09:30-11:30 秋葉原室內商場\n13:00-15:00 東京國立博物館\n16:00-18:00 購物中心"
+          },
+          {
+            "day": 3,
+            "title": "澀谷與原宿",
+            "content": "10:00-12:00 澀谷\n14:00-16:00 原宿竹下通\n18:00-20:00 居酒屋"
+          }
+        ]
+      }
+    }
+  }
+}

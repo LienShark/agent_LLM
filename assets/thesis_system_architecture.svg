@@ -1,0 +1,244 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+  <title id="title">An Interactive Travel Planning Agent with Incremental Itinerary Revision - System Architecture</title>
+  <desc id="desc">A thesis presentation architecture diagram showing user interaction, API and state management, planning and revision core, grounding tools, planned stability modules, and structured outputs.</desc>
+  <defs>
+    <style>
+      .bg { fill: #f7f8fb; }
+      .title { font: 700 36px "Inter", "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", Arial, sans-serif; fill: #102033; }
+      .subtitle { font: 500 17px "Inter", "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", Arial, sans-serif; fill: #516173; }
+      .section-label { font: 700 20px "Inter", "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", Arial, sans-serif; fill: #172033; }
+      .box-title { font: 700 18px "Inter", "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", Arial, sans-serif; fill: #102033; }
+      .box-subtitle { font: 600 13px "Inter", "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", Arial, sans-serif; fill: #566579; }
+      .body { font: 500 14px "Inter", "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", Arial, sans-serif; fill: #263548; }
+      .small { font: 500 12px "Inter", "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", Arial, sans-serif; fill: #526274; }
+      .tag { font: 700 11px "Inter", "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", Arial, sans-serif; letter-spacing: .6px; }
+      .implemented { fill: #ffffff; stroke: #0f766e; stroke-width: 2.2; }
+      .state { fill: #eef7ff; stroke: #2563eb; stroke-width: 2.2; }
+      .core { fill: #ffffff; stroke: #334155; stroke-width: 2.2; }
+      .tool { fill: #f3fbf5; stroke: #57986f; stroke-width: 2.2; }
+      .future { fill: #fff8ea; stroke: #d97706; stroke-width: 2.4; stroke-dasharray: 10 7; }
+      .output { fill: #f5f3ff; stroke: #7c3aed; stroke-width: 2.2; }
+      .band { fill: #ffffff; stroke: #d7dee8; stroke-width: 1.5; }
+      .divider { stroke: #d7dee8; stroke-width: 1.4; }
+      .arrow { fill: none; stroke: #34495e; stroke-width: 2.4; marker-end: url(#arrow); }
+      .arrow-teal { fill: none; stroke: #0f766e; stroke-width: 2.8; marker-end: url(#arrow-teal); }
+      .arrow-blue { fill: none; stroke: #2563eb; stroke-width: 2.8; marker-end: url(#arrow-blue); }
+      .arrow-orange { fill: none; stroke: #d97706; stroke-width: 2.6; stroke-dasharray: 9 7; marker-end: url(#arrow-orange); }
+      .arrow-purple { fill: none; stroke: #7c3aed; stroke-width: 2.8; marker-end: url(#arrow-purple); }
+    </style>
+    <filter id="shadow" x="-8%" y="-8%" width="116%" height="116%">
+      <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#122033" flood-opacity="0.10"/>
+    </filter>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#34495e"/>
+    </marker>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#0f766e"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrow-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#d97706"/>
+    </marker>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#7c3aed"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" width="1600" height="900"/>
+
+  <text class="title" x="70" y="58">An Interactive Travel Planning Agent with Incremental Itinerary Revision</text>
+  <text class="subtitle" x="72" y="90">System architecture for grounded initial planning, stateful revision, and future stability modules</text>
+
+  <g transform="translate(1168 36)">
+    <rect x="0" y="0" width="360" height="66" rx="8" class="band"/>
+    <line x1="22" y1="22" x2="72" y2="22" stroke="#0f766e" stroke-width="3"/>
+    <text class="small" x="84" y="26">Implemented / current system</text>
+    <line x1="22" y1="46" x2="72" y2="46" stroke="#d97706" stroke-width="3" stroke-dasharray="8 6"/>
+    <text class="small" x="84" y="50">Planned additions for thesis completion</text>
+  </g>
+
+  <g transform="translate(50 125)">
+    <rect class="band" width="280" height="585" rx="8" filter="url(#shadow)"/>
+    <text class="section-label" x="24" y="38">User Interaction</text>
+    <text class="box-subtitle" x="24" y="62">Vue travel workspace</text>
+
+    <g transform="translate(22 92)">
+      <rect class="implemented" width="236" height="102" rx="8"/>
+      <text class="box-title" x="18" y="29">Initial Request</text>
+      <text class="body" x="18" y="56">Destination, dates, budget</text>
+      <text class="body" x="18" y="80">preferences, hard constraints</text>
+    </g>
+
+    <g transform="translate(22 214)">
+      <rect class="implemented" width="236" height="116" rx="8"/>
+      <text class="box-title" x="18" y="29">Interactive Choices</text>
+      <text class="body" x="18" y="56">Flight / lodging options</text>
+      <text class="body" x="18" y="80">Google reviews and POI details</text>
+      <text class="body" x="18" y="104">manual place insertion</text>
+    </g>
+
+    <g transform="translate(22 350)">
+      <rect class="implemented" width="236" height="130" rx="8"/>
+      <text class="box-title" x="18" y="29">Revision Commands</text>
+      <text class="body" x="18" y="56">Natural-language edits</text>
+      <text class="body" x="18" y="80">before / after comparison</text>
+      <text class="body" x="18" y="104">apply all or selected days</text>
+    </g>
+
+    <g transform="translate(22 500)">
+      <rect class="implemented" width="236" height="60" rx="8"/>
+      <text class="box-title" x="18" y="26">Manual Editing</text>
+      <text class="body" x="18" y="48">drag, replace, parking lot</text>
+    </g>
+  </g>
+
+  <g transform="translate(365 125)">
+    <rect class="band" width="330" height="585" rx="8" filter="url(#shadow)"/>
+    <text class="section-label" x="24" y="38">API and State</text>
+    <text class="box-subtitle" x="24" y="62">FastAPI service + structured plan model</text>
+
+    <g transform="translate(24 92)">
+      <rect class="implemented" width="282" height="148" rx="8"/>
+      <text class="box-title" x="18" y="30">API Layer</text>
+      <text class="body" x="18" y="58">POST /api/plan</text>
+      <text class="body" x="18" y="82">POST /api/trip_adjust</text>
+      <text class="body" x="18" y="106">POST /api/manual_attraction</text>
+      <text class="body" x="18" y="130">POST /api/plan_lodging</text>
+    </g>
+
+    <g transform="translate(24 268)">
+      <rect class="state" width="282" height="184" rx="8"/>
+      <text class="box-title" x="18" y="30">State Management Layer</text>
+      <text class="body" x="18" y="58">PlanningState / PlanResponse</text>
+      <text class="body" x="18" y="82">current planResult itinerary</text>
+      <text class="body" x="18" y="106">proposedRevision day_patches</text>
+      <text class="body" x="18" y="130">conversation history</text>
+      <text class="body" x="18" y="154">dirtyDays / parkingLot</text>
+    </g>
+
+    <g transform="translate(24 480)">
+      <rect class="state" width="282" height="80" rx="8"/>
+      <text class="box-title" x="18" y="30">State Protection</text>
+      <text class="body" x="18" y="58">Only confirmed changes update the official plan</text>
+    </g>
+  </g>
+
+  <g transform="translate(730 125)">
+    <rect class="band" width="430" height="585" rx="8" filter="url(#shadow)"/>
+    <text class="section-label" x="24" y="38">Planning and Revision Core</text>
+    <text class="box-subtitle" x="24" y="62">LLM proposes; deterministic modules ground, schedule, and check</text>
+
+    <g transform="translate(24 92)">
+      <rect class="core" width="382" height="192" rx="8"/>
+      <text class="box-title" x="18" y="30">Initial Itinerary Construction</text>
+      <text class="body" x="18" y="59">1. PlannerAgent creates search plan</text>
+      <text class="body" x="18" y="84">2. execute_plan gathers flights, hotels, POIs</text>
+      <text class="body" x="18" y="109">3. selection_v2 chooses feasible options</text>
+      <text class="body" x="18" y="134">4. timetable_skeleton_v2 builds day blocks</text>
+      <text class="body" x="18" y="159">5. slot_filling_v2 produces route-aware itinerary</text>
+    </g>
+
+    <g transform="translate(24 312)">
+      <rect class="core" width="382" height="156" rx="8"/>
+      <text class="box-title" x="18" y="30">Incremental Revision Workflow</text>
+      <text class="body" x="18" y="59">Revision Agent reads current_plan + user request</text>
+      <text class="body" x="18" y="84">returns TripAdjustResponse as before / after patches</text>
+      <text class="body" x="18" y="109">user confirms whole proposal or selected days</text>
+      <text class="body" x="18" y="134">unchanged days are preserved by design</text>
+    </g>
+
+    <g transform="translate(24 496)">
+      <rect class="future" width="382" height="64" rx="8"/>
+      <text class="box-title" x="18" y="28">Revision Grounding Gate</text>
+      <text class="body" x="18" y="50">Resolve AI-added POIs before applying patches</text>
+    </g>
+  </g>
+
+  <g transform="translate(1195 125)">
+    <rect class="band" width="355" height="585" rx="8" filter="url(#shadow)"/>
+    <text class="section-label" x="24" y="38">Grounding and Stability</text>
+    <text class="box-subtitle" x="24" y="62">External tools + planned validation modules</text>
+
+    <g transform="translate(24 92)">
+      <rect class="tool" width="307" height="146" rx="8"/>
+      <text class="box-title" x="18" y="30">Search and Grounding Tools</text>
+      <text class="body" x="18" y="58">Flight and lodging search</text>
+      <text class="body" x="18" y="82">Google Maps / SerpAPI candidate pool</text>
+      <text class="body" x="18" y="106">place_id, address, rating, lat/lng, hours</text>
+      <text class="body" x="18" y="130">manual_attraction Google lookup</text>
+    </g>
+
+    <g transform="translate(24 262)">
+      <rect class="tool" width="307" height="118" rx="8"/>
+      <text class="box-title" x="18" y="30">Scheduling Helpers</text>
+      <text class="body" x="18" y="58">duration_profile and full-day anchors</text>
+      <text class="body" x="18" y="82">slot constraints and warnings</text>
+      <text class="body" x="18" y="106">route_legs distance / time summary</text>
+    </g>
+
+    <g transform="translate(24 404)">
+      <rect class="future" width="307" height="72" rx="8"/>
+      <text class="box-title" x="18" y="28">Restaurant Intent Filter</text>
+      <text class="body" x="18" y="52">Separate real meal places from food-related POIs</text>
+    </g>
+
+    <g transform="translate(24 492)">
+      <rect class="future" width="307" height="68" rx="8"/>
+      <text class="box-title" x="18" y="27">K-means Spatial Clustering</text>
+      <text class="body" x="18" y="50">Assign new POIs to the best day without LLM calls</text>
+    </g>
+  </g>
+
+  <g transform="translate(50 746)">
+    <rect class="band" width="1500" height="108" rx="8" filter="url(#shadow)"/>
+    <text class="section-label" x="24" y="36">Structured Outputs and Evaluation Signals</text>
+
+    <g transform="translate(350 22)">
+      <rect class="output" width="260" height="64" rx="8"/>
+      <text class="box-title" x="18" y="26">Grounded Itinerary</text>
+      <text class="body" x="18" y="49">time slots, POIs, route legs</text>
+    </g>
+
+    <g transform="translate(642 22)">
+      <rect class="output" width="250" height="64" rx="8"/>
+      <text class="box-title" x="18" y="26">Revision Proposal</text>
+      <text class="body" x="18" y="49">before / after + affected days</text>
+    </g>
+
+    <g transform="translate(924 22)">
+      <rect class="output" width="250" height="64" rx="8"/>
+      <text class="box-title" x="18" y="26">Trace and Warnings</text>
+      <text class="body" x="18" y="49">selection_trace, route warnings</text>
+    </g>
+
+    <g transform="translate(1206 22)">
+      <rect class="future" width="250" height="64" rx="8"/>
+      <text class="box-title" x="18" y="26">Fatigue Score Module</text>
+      <text class="body" x="18" y="49">daily intensity score fed to LLM prompt</text>
+    </g>
+
+    <g transform="translate(24 50)">
+      <text class="body" x="0" y="0">Research metrics:</text>
+      <text class="body" x="0" y="25">POI grounding rate, unintended change rate, route reasonableness, state consistency, user control</text>
+    </g>
+  </g>
+
+  <path class="arrow-teal" d="M 330 418 C 350 418, 345 418, 365 418"/>
+  <path class="arrow-teal" d="M 695 220 C 715 220, 710 220, 730 220"/>
+  <path class="arrow-blue" d="M 695 426 C 715 426, 710 426, 730 426"/>
+  <path class="arrow" d="M 1160 228 C 1180 228, 1175 228, 1195 228"/>
+  <path class="arrow" d="M 1195 340 C 1175 340, 1180 340, 1160 340"/>
+  <path class="arrow-orange" d="M 1350 404 C 1350 386, 1160 520, 1112 520"/>
+  <path class="arrow-orange" d="M 1348 492 C 1348 594, 1050 600, 1050 560"/>
+  <path class="arrow-purple" d="M 944 710 C 944 730, 944 726, 944 746"/>
+  <path class="arrow-purple" d="M 506 710 C 506 730, 506 726, 506 746"/>
+  <path class="arrow-purple" d="M 1452 746 C 1468 710, 1468 702, 1430 686"/>
+  <path class="arrow-blue" d="M 560 746 C 520 690, 330 678, 282 650"/>
+
+  <g transform="translate(754 680)">
+    <rect x="0" y="0" width="382" height="26" rx="8" fill="#ffffff" stroke="#d7dee8"/>
+    <text class="small" x="18" y="18">Key idea: LLM handles intent and proposals; system state and tools protect grounded, incremental updates.</text>
+  </g>
+</svg>

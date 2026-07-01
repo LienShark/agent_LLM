@@ -1,0 +1,276 @@
+{
+  "case_id": "nagoya_rainy_day_revision",
+  "description": "TravelEval-like Nagoya case for testing stateful revision control with one offline example.",
+  "travel_eval_like_query": {
+    "uid": "JP-NGO-0001",
+    "tag": "medium",
+    "start_city": "台北",
+    "target_city": "名古屋",
+    "days": 4,
+    "people_number": 2,
+    "people_composition": {
+      "adults": 2,
+      "children": 0,
+      "seniors": 0
+    },
+    "budget": 32000,
+    "dates": "2026-10-10 to 2026-10-13",
+    "currency": "TWD",
+    "transportation": {
+      "preferences": [
+        "直飛",
+        "大眾運輸"
+      ],
+      "constraints": [
+        "自駕"
+      ]
+    },
+    "accommodations": {
+      "preferences": [
+        "名古屋站附近",
+        "交通方便",
+        "平價商務旅館"
+      ],
+      "constraints": []
+    },
+    "diet": {
+      "preferences": [
+        "名古屋飯",
+        "味噌豬排",
+        "鰻魚飯"
+      ],
+      "constraints": []
+    },
+    "attractions": {
+      "preferences": [
+        "吉卜力",
+        "名古屋城",
+        "動漫",
+        "在地美食"
+      ],
+      "constraints": []
+    },
+    "rhythm": {
+      "preferences": [
+        "普通"
+      ],
+      "constraints": [
+        "不要特種兵式"
+      ]
+    },
+    "nature_language": "我們兩個人想從台北直飛名古屋玩4天3夜，預算32000台幣，希望住名古屋站附近，想去吉卜力相關景點、名古屋城，也想吃名古屋飯、味噌豬排和鰻魚飯，行程不要太趕。",
+    "nature_language_en": "Two of us want to fly directly from Taipei to Nagoya for 4 days and 3 nights with a budget of TWD 32,000. We prefer a hotel near Nagoya Station, want Ghibli-related attractions and Nagoya Castle, and want to try Nagoya local food without a rushed pace."
+  },
+  "original_query": "我們兩個人想從台北直飛名古屋玩4天3夜，預算32000台幣，希望住名古屋站附近，想去吉卜力相關景點、名古屋城，也想吃名古屋飯、味噌豬排和鰻魚飯，行程不要太趕。",
+  "expected_days": 4,
+  "budget": 32000,
+  "required_initial_terms": [
+    "名古屋",
+    "吉卜力",
+    "名古屋城",
+    "美食"
+  ],
+  "revision_instruction": "第二天可能會下雨，請只把第二天改成雨天室內行程。第一天、第三天、第四天不要改，航班、飯店和總預算也不要改。",
+  "expected_changed_days": [
+    2
+  ],
+  "protected_days": [
+    1,
+    3,
+    4
+  ],
+  "required_revision_terms": [
+    "室內",
+    "豐田產業技術紀念館",
+    "綠洲21"
+  ],
+  "forbidden_revision_terms": [
+    "戶外公園"
+  ],
+  "preserve_top_level_fields": [
+    "date_range",
+    "flight",
+    "hotel",
+    "total_cost"
+  ],
+  "systems": {
+    "project_live": {
+      "initial_plan": {
+        "date_range": "（僅景點／未對齊住宿日期）",
+        "total_cost": 0.0,
+        "flight": {
+          "flight_number": "（國內／不查機票）",
+          "departure_time": "-",
+          "arrival_time": "-",
+          "price": 0,
+          "duration_minutes": 0
+        },
+        "hotel": {
+          "name": "（行程未含住宿）",
+          "price": 0,
+          "rating": "-",
+          "reviews": "-",
+          "description": "-",
+          "address": "-"
+        },
+        "lodging_mode": "no_hotel",
+        "lodging_summary": "未包含住宿",
+        "cost_breakdown": "未查機票與飯店（以下為景點行程）",
+        "status": "success",
+        "message": "行程規劃完成",
+        "itinerary": [
+          {
+            "day": 1,
+            "title": "抵達與初探",
+            "content": "• 抵達名古屋\n• 晚上：在名古屋站附近探索，享用名古屋飯（營業時間待確認）",
+            "leg_distances": null
+          },
+          {
+            "day": 2,
+            "title": "吉卜力與名古屋城",
+            "content": "• 上午 09:00 參觀吉卜力公園（營業時間待確認）\n• （大眾運輸：地鐵由吉卜力公園往名古屋城，約 30 分）\n• 下午 14:00 參觀名古屋城\n• 晚上：品嚐味噌豬排（營業時間待確認）",
+            "leg_distances": null
+          },
+          {
+            "day": 3,
+            "title": "文化與美食",
+            "content": "• 上午 10:00 參觀名古屋市科學館（營業時間待確認）\n• （大眾運輸：市區巴士至鰻魚飯餐廳，約 20 分）\n• 中午 12:00 品嚐鰻魚飯（營業時間待確認）\n• 下午 15:00 參觀德川美術館（營業時間待確認）\n• 晚上：市區自由活動後休息",
+            "leg_distances": null
+          },
+          {
+            "day": 4,
+            "title": "購物與返程",
+            "content": "• 上午 10:00 在名古屋站附近購物（營業時間待確認）\n• 中午：享用當地特色午餐（營業時間待確認）\n• 下午：準備返程",
+            "leg_distances": null
+          }
+        ]
+      },
+      "revision_proposal": {
+        "reply": "已將第二天的行程調整為雨天室內活動，其他天數保持不變。",
+        "intent": "day_revision",
+        "comparison": null,
+        "change_summary": [
+          "第二天行程已調整為室內活動"
+        ],
+        "affected_days": [
+          2
+        ],
+        "day_patches": [
+          {
+            "day": 2,
+            "before": {
+              "title": "吉卜力與名古屋城",
+              "content": "• 上午 09:00 參觀吉卜力公園（營業時間待確認）\n• （大眾運輸：地鐵由吉卜力公園往名古屋城，約 30 分）\n• 下午 14:00 參觀名古屋城\n• 晚上：品嚐味噌豬排（營業時間待確認）"
+            },
+            "after": {
+              "title": "吉卜力與室內活動",
+              "content": "• 上午 09:00 參觀吉卜力美術館（營業時間待確認）\n• 中午：在附近餐廳享用名古屋飯（營業時間待確認）\n• 下午 14:00 參觀名古屋市美術館（營業時間待確認）\n• 晚上：品嚐味噌豬排（營業時間待確認）"
+            },
+            "reason": "因應可能的降雨，調整為室內行程以確保活動不受天氣影響"
+          }
+        ],
+        "proposed_plan": {
+          "date_range": "（僅景點／未對齊住宿日期）",
+          "total_cost": 0.0,
+          "flight": {
+            "flight_number": "（國內／不查機票）",
+            "departure_time": "-",
+            "arrival_time": "-",
+            "price": 0,
+            "duration_minutes": 0
+          },
+          "hotel": {
+            "name": "（行程未含住宿）",
+            "price": 0,
+            "rating": "-",
+            "reviews": "-",
+            "description": "-",
+            "address": "-"
+          },
+          "lodging_mode": "no_hotel",
+          "lodging_summary": "未包含住宿",
+          "cost_breakdown": "未查機票與飯店（以下為景點行程）",
+          "status": "success",
+          "message": "行程規劃完成",
+          "itinerary": [
+            {
+              "day": 1,
+              "title": "抵達與初探",
+              "content": "• 抵達名古屋\n• 晚上：在名古屋站附近探索，享用名古屋飯（營業時間待確認）",
+              "leg_distances": null
+            },
+            {
+              "day": 2,
+              "title": "吉卜力與室內活動",
+              "content": "• 上午 09:00 參觀吉卜力美術館（營業時間待確認）\n• 中午：在附近餐廳享用名古屋飯（營業時間待確認）\n• 下午 14:00 參觀名古屋市美術館（營業時間待確認）\n• 晚上：品嚐味噌豬排（營業時間待確認）",
+              "leg_distances": null
+            },
+            {
+              "day": 3,
+              "title": "文化與美食",
+              "content": "• 上午 10:00 參觀名古屋市科學館（營業時間待確認）\n• （大眾運輸：市區巴士至鰻魚飯餐廳，約 20 分）\n• 中午 12:00 品嚐鰻魚飯（營業時間待確認）\n• 下午 15:00 參觀德川美術館（營業時間待確認）\n• 晚上：市區自由活動後休息",
+              "leg_distances": null
+            },
+            {
+              "day": 4,
+              "title": "購物與返程",
+              "content": "• 上午 10:00 在名古屋站附近購物（營業時間待確認）\n• 中午：享用當地特色午餐（營業時間待確認）\n• 下午：準備返程",
+              "leg_distances": null
+            }
+          ]
+        },
+        "requires_confirmation": true
+      },
+      "revised_plan": {
+        "date_range": "（僅景點／未對齊住宿日期）",
+        "total_cost": 0.0,
+        "flight": {
+          "flight_number": "（國內／不查機票）",
+          "departure_time": "-",
+          "arrival_time": "-",
+          "price": 0,
+          "duration_minutes": 0
+        },
+        "hotel": {
+          "name": "（行程未含住宿）",
+          "price": 0,
+          "rating": "-",
+          "reviews": "-",
+          "description": "-",
+          "address": "-"
+        },
+        "lodging_mode": "no_hotel",
+        "lodging_summary": "未包含住宿",
+        "cost_breakdown": "未查機票與飯店（以下為景點行程）",
+        "status": "success",
+        "message": "行程規劃完成",
+        "itinerary": [
+          {
+            "day": 1,
+            "title": "抵達與初探",
+            "content": "• 抵達名古屋\n• 晚上：在名古屋站附近探索，享用名古屋飯（營業時間待確認）",
+            "leg_distances": null
+          },
+          {
+            "day": 2,
+            "title": "吉卜力與室內活動",
+            "content": "• 上午 09:00 參觀吉卜力美術館（營業時間待確認）\n• 中午：在附近餐廳享用名古屋飯（營業時間待確認）\n• 下午 14:00 參觀名古屋市美術館（營業時間待確認）\n• 晚上：品嚐味噌豬排（營業時間待確認）",
+            "leg_distances": null
+          },
+          {
+            "day": 3,
+            "title": "文化與美食",
+            "content": "• 上午 10:00 參觀名古屋市科學館（營業時間待確認）\n• （大眾運輸：市區巴士至鰻魚飯餐廳，約 20 分）\n• 中午 12:00 品嚐鰻魚飯（營業時間待確認）\n• 下午 15:00 參觀德川美術館（營業時間待確認）\n• 晚上：市區自由活動後休息",
+            "leg_distances": null
+          },
+          {
+            "day": 4,
+            "title": "購物與返程",
+            "content": "• 上午 10:00 在名古屋站附近購物（營業時間待確認）\n• 中午：享用當地特色午餐（營業時間待確認）\n• 下午：準備返程",
+            "leg_distances": null
+          }
+        ]
+      }
+    }
+  }
+}

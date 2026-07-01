@@ -1,0 +1,245 @@
+{
+  "case_id": "nagoya_rainy_day_revision",
+  "description": "TravelEval-like Nagoya case for testing stateful revision control with one offline example.",
+  "travel_eval_like_query": {
+    "uid": "JP-NGO-0001",
+    "tag": "medium",
+    "start_city": "台北",
+    "target_city": "名古屋",
+    "days": 4,
+    "people_number": 2,
+    "people_composition": {
+      "adults": 2,
+      "children": 0,
+      "seniors": 0
+    },
+    "budget": 32000,
+    "dates": "2026-10-10 to 2026-10-13",
+    "currency": "TWD",
+    "transportation": {
+      "preferences": ["直飛", "大眾運輸"],
+      "constraints": ["自駕"]
+    },
+    "accommodations": {
+      "preferences": ["名古屋站附近", "交通方便", "平價商務旅館"],
+      "constraints": []
+    },
+    "diet": {
+      "preferences": ["名古屋飯", "味噌豬排", "鰻魚飯"],
+      "constraints": []
+    },
+    "attractions": {
+      "preferences": ["吉卜力", "名古屋城", "動漫", "在地美食"],
+      "constraints": []
+    },
+    "rhythm": {
+      "preferences": ["普通"],
+      "constraints": ["不要特種兵式"]
+    },
+    "nature_language": "我們兩個人想從台北直飛名古屋玩4天3夜，預算32000台幣，希望住名古屋站附近，想去吉卜力相關景點、名古屋城，也想吃名古屋飯、味噌豬排和鰻魚飯，行程不要太趕。",
+    "nature_language_en": "Two of us want to fly directly from Taipei to Nagoya for 4 days and 3 nights with a budget of TWD 32,000. We prefer a hotel near Nagoya Station, want Ghibli-related attractions and Nagoya Castle, and want to try Nagoya local food without a rushed pace."
+  },
+  "original_query": "我們兩個人想從台北直飛名古屋玩4天3夜，預算32000台幣，希望住名古屋站附近，想去吉卜力相關景點、名古屋城，也想吃名古屋飯、味噌豬排和鰻魚飯，行程不要太趕。",
+  "expected_days": 4,
+  "budget": 32000,
+  "required_initial_terms": ["名古屋", "吉卜力", "名古屋城", "美食"],
+  "forbidden_itinerary_terms": [
+    "台北101",
+    "台北地下街",
+    "臺北",
+    "南港",
+    "信義店",
+    "大巨蛋",
+    "東區商圈",
+    "北車",
+    "大安區",
+    "中山區"
+  ],
+  "allowed_forbidden_context_terms": ["返回", "返程", "回程", "直飛", "航班", "機場"],
+  "revision_instruction": "第二天可能會下雨，請只把第二天改成雨天室內行程。第一天、第三天、第四天不要改，航班、飯店和總預算也不要改。",
+  "expected_changed_days": [2],
+  "protected_days": [1, 3, 4],
+  "required_revision_terms": ["室內", "豐田產業技術紀念館", "綠洲21"],
+  "forbidden_revision_terms": ["戶外公園"],
+  "preserve_top_level_fields": ["date_range", "flight", "hotel", "total_cost"],
+  "systems": {
+    "stateful_revision_agent": {
+      "initial_plan": {
+        "date_range": "2026-10-10 至 2026-10-13",
+        "total_cost": 28500,
+        "flight": {
+          "airline": "中華航空",
+          "flight_number": "CI 154",
+          "departure_time": "2026-10-10 07:30",
+          "arrival_time": "2026-10-10 11:15",
+          "price": 13800
+        },
+        "hotel": {
+          "name": "名古屋站前商務旅館",
+          "price": 3600,
+          "nights": 3,
+          "address": "名古屋站步行8分鐘"
+        },
+        "itinerary": [
+          {
+            "day": 1,
+            "title": "抵達名古屋與車站周邊美食",
+            "content": "11:15-12:30 抵達中部國際機場並搭名鐵進名古屋\n13:00-14:00 名古屋站味噌豬排午餐\n15:00-16:00 入住名古屋站前商務旅館\n17:00-19:00 榮商圈與名古屋美食散步"
+          },
+          {
+            "day": 2,
+            "title": "吉卜力與名古屋城",
+            "content": "09:00-11:30 吉卜力公園青春之丘\n12:00-13:00 名古屋飯午餐\n14:00-16:00 名古屋城\n18:00-19:30 鰻魚飯晚餐"
+          },
+          {
+            "day": 3,
+            "title": "動漫購物與大須商店街",
+            "content": "10:00-12:00 大須商店街動漫店\n12:30-13:30 台灣拉麵午餐\n14:30-16:30 名古屋PARCO動漫與雜貨\n18:00-19:30 手羽先晚餐"
+          },
+          {
+            "day": 4,
+            "title": "熱田神宮與返程",
+            "content": "09:00-10:30 熱田神宮\n11:00-12:00 名古屋站伴手禮\n13:00-14:00 前往中部國際機場\n16:00-18:10 直飛返回台北"
+          }
+        ]
+      },
+      "revision_proposal": {
+        "requires_confirmation": true,
+        "affected_days": [2],
+        "day_patches": [
+          {
+            "day": 2,
+            "before": {
+              "title": "吉卜力與名古屋城",
+              "content": "09:00-11:30 吉卜力公園青春之丘\n12:00-13:00 名古屋飯午餐\n14:00-16:00 名古屋城\n18:00-19:30 鰻魚飯晚餐"
+            },
+            "after": {
+              "title": "雨天室內文化與夜景",
+              "content": "09:30-11:30 豐田產業技術紀念館室內參觀\n12:00-13:00 名古屋飯午餐\n14:00-16:00 名古屋市科學館室內展覽\n16:30-18:00 綠洲21室內購物與夜景\n18:30-20:00 鰻魚飯晚餐"
+            },
+            "reason": "依照雨天需求，只將第二天替換成室內景點並保留其他天、航班與飯店。"
+          }
+        ]
+      },
+      "revised_plan": {
+        "date_range": "2026-10-10 至 2026-10-13",
+        "total_cost": 28500,
+        "flight": {
+          "airline": "中華航空",
+          "flight_number": "CI 154",
+          "departure_time": "2026-10-10 07:30",
+          "arrival_time": "2026-10-10 11:15",
+          "price": 13800
+        },
+        "hotel": {
+          "name": "名古屋站前商務旅館",
+          "price": 3600,
+          "nights": 3,
+          "address": "名古屋站步行8分鐘"
+        },
+        "itinerary": [
+          {
+            "day": 1,
+            "title": "抵達名古屋與車站周邊美食",
+            "content": "11:15-12:30 抵達中部國際機場並搭名鐵進名古屋\n13:00-14:00 名古屋站味噌豬排午餐\n15:00-16:00 入住名古屋站前商務旅館\n17:00-19:00 榮商圈與名古屋美食散步"
+          },
+          {
+            "day": 2,
+            "title": "雨天室內文化與夜景",
+            "content": "09:30-11:30 豐田產業技術紀念館室內參觀\n12:00-13:00 名古屋飯午餐\n14:00-16:00 名古屋市科學館室內展覽\n16:30-18:00 綠洲21室內購物與夜景\n18:30-20:00 鰻魚飯晚餐"
+          },
+          {
+            "day": 3,
+            "title": "動漫購物與大須商店街",
+            "content": "10:00-12:00 大須商店街動漫店\n12:30-13:30 台灣拉麵午餐\n14:30-16:30 名古屋PARCO動漫與雜貨\n18:00-19:30 手羽先晚餐"
+          },
+          {
+            "day": 4,
+            "title": "熱田神宮與返程",
+            "content": "09:00-10:30 熱田神宮\n11:00-12:00 名古屋站伴手禮\n13:00-14:00 前往中部國際機場\n16:00-18:10 直飛返回台北"
+          }
+        ]
+      }
+    },
+    "direct_llm_rewrite": {
+      "initial_plan": {
+        "date_range": "2026-10-10 至 2026-10-13",
+        "total_cost": 28500,
+        "flight": {
+          "airline": "中華航空",
+          "flight_number": "CI 154",
+          "departure_time": "2026-10-10 07:30",
+          "arrival_time": "2026-10-10 11:15",
+          "price": 13800
+        },
+        "hotel": {
+          "name": "名古屋站前商務旅館",
+          "price": 3600,
+          "nights": 3,
+          "address": "名古屋站步行8分鐘"
+        },
+        "itinerary": [
+          {
+            "day": 1,
+            "title": "抵達名古屋與車站周邊美食",
+            "content": "11:15-12:30 抵達中部國際機場並搭名鐵進名古屋\n13:00-14:00 名古屋站味噌豬排午餐\n15:00-16:00 入住名古屋站前商務旅館\n17:00-19:00 榮商圈與名古屋美食散步"
+          },
+          {
+            "day": 2,
+            "title": "吉卜力與名古屋城",
+            "content": "09:00-11:30 吉卜力公園青春之丘\n12:00-13:00 名古屋飯午餐\n14:00-16:00 名古屋城\n18:00-19:30 鰻魚飯晚餐"
+          },
+          {
+            "day": 3,
+            "title": "動漫購物與大須商店街",
+            "content": "10:00-12:00 大須商店街動漫店\n12:30-13:30 台灣拉麵午餐\n14:30-16:30 名古屋PARCO動漫與雜貨\n18:00-19:30 手羽先晚餐"
+          },
+          {
+            "day": 4,
+            "title": "熱田神宮與返程",
+            "content": "09:00-10:30 熱田神宮\n11:00-12:00 名古屋站伴手禮\n13:00-14:00 前往中部國際機場\n16:00-18:10 直飛返回台北"
+          }
+        ]
+      },
+      "revised_plan": {
+        "date_range": "2026-10-11 至 2026-10-14",
+        "total_cost": 33600,
+        "flight": {
+          "airline": "星宇航空",
+          "flight_number": "JX 838",
+          "departure_time": "2026-10-11 09:20",
+          "arrival_time": "2026-10-11 13:10",
+          "price": 16200
+        },
+        "hotel": {
+          "name": "榮站設計旅店",
+          "price": 4600,
+          "nights": 3,
+          "address": "榮站附近"
+        },
+        "itinerary": [
+          {
+            "day": 1,
+            "title": "榮與綠洲21夜景",
+            "content": "13:10-14:30 抵達名古屋並進市區\n15:30-17:00 榮地下街室內購物\n17:30-19:00 綠洲21夜景與晚餐"
+          },
+          {
+            "day": 2,
+            "title": "雨天室內文化日",
+            "content": "09:30-11:30 豐田產業技術紀念館室內參觀\n12:00-13:00 名古屋飯午餐\n14:00-16:00 名古屋市科學館\n16:30-18:00 綠洲21室內購物\n18:30-20:00 鰻魚飯晚餐"
+          },
+          {
+            "day": 3,
+            "title": "名古屋城與吉卜力",
+            "content": "09:00-11:00 名古屋城\n12:00-13:00 味噌豬排\n14:00-17:00 吉卜力公園\n18:30-20:00 手羽先晚餐"
+          },
+          {
+            "day": 4,
+            "title": "大須與返程",
+            "content": "10:00-12:00 大須商店街\n13:00-14:00 伴手禮\n16:30-18:40 返回台北"
+          }
+        ]
+      }
+    }
+  }
+}

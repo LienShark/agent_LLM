@@ -1,0 +1,66 @@
+{
+  "case_id": "nagoya_no_origin_rainy_day_revision",
+  "description": "TravelEval-like Nagoya case without an explicit departure city, used to test destination extraction.",
+  "travel_eval_like_query": {
+    "uid": "JP-NGO-0002",
+    "tag": "medium",
+    "start_city": "未指定",
+    "target_city": "名古屋",
+    "days": 4,
+    "people_number": 2,
+    "people_composition": {
+      "adults": 2,
+      "children": 0,
+      "seniors": 0
+    },
+    "budget": 32000,
+    "dates": "2026-10-10 to 2026-10-13",
+    "currency": "TWD",
+    "transportation": {
+      "preferences": ["大眾運輸"],
+      "constraints": ["自駕"]
+    },
+    "accommodations": {
+      "preferences": ["名古屋站附近", "交通方便", "平價商務旅館"],
+      "constraints": []
+    },
+    "diet": {
+      "preferences": ["名古屋飯", "味噌豬排", "鰻魚飯"],
+      "constraints": []
+    },
+    "attractions": {
+      "preferences": ["吉卜力", "名古屋城", "動漫", "在地美食"],
+      "constraints": []
+    },
+    "rhythm": {
+      "preferences": ["普通"],
+      "constraints": ["不要特種兵式"]
+    },
+    "nature_language": "我們兩個人想去名古屋玩4天3夜，預算32000台幣，希望住名古屋站附近，想去吉卜力相關景點、名古屋城，也想吃名古屋飯、味噌豬排和鰻魚飯，行程不要太趕",
+    "nature_language_en": "Two of us want to visit Nagoya for 4 days and 3 nights with a budget of TWD 32,000. We prefer a hotel near Nagoya Station, want Ghibli-related attractions and Nagoya Castle, and want to try Nagoya local food without a rushed pace."
+  },
+  "original_query": "我們兩個人想去名古屋玩4天3夜，預算32000台幣，希望住名古屋站附近，想去吉卜力相關景點、名古屋城，也想吃名古屋飯、味噌豬排和鰻魚飯，行程不要太趕",
+  "expected_days": 4,
+  "budget": 32000,
+  "required_initial_terms": ["名古屋", "吉卜力", "名古屋城", "美食"],
+  "forbidden_itinerary_terms": [
+    "台北101",
+    "台北地下街",
+    "臺北",
+    "南港",
+    "信義店",
+    "大巨蛋",
+    "東區商圈",
+    "北車",
+    "大安區",
+    "中山區"
+  ],
+  "allowed_forbidden_context_terms": ["返回", "返程", "回程", "直飛", "航班", "機場"],
+  "revision_instruction": "第二天可能會下雨，請只把第二天改成雨天室內行程。第一天、第三天、第四天不要改，航班、飯店和總預算也不要改。",
+  "expected_changed_days": [2],
+  "protected_days": [1, 3, 4],
+  "required_revision_terms": ["室內", "豐田產業技術紀念館", "綠洲21"],
+  "forbidden_revision_terms": ["戶外公園"],
+  "preserve_top_level_fields": ["date_range", "flight", "hotel", "total_cost"],
+  "systems": {}
+}

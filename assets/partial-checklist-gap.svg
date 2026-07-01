@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-label="Checklist icon with first, third, and fourth items checked, second item crossed">
+  <rect width="512" height="512" fill="#ffffff"/>
+  <g fill="none" stroke="#000000" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="112" y="88" width="288" height="360" rx="18" stroke-width="28"/>
+    <path d="M200 88h112v64H200z" fill="#ffffff" stroke-width="24"/>
+    <circle cx="256" cy="88" r="28" fill="#000000" stroke="none"/>
+    <circle cx="256" cy="88" r="9" fill="#ffffff" stroke="none"/>
+
+    <path d="M154 176l25 25 46-54" stroke-width="17"/>
+    <path d="M154 244l50 50M204 244l-50 50" stroke-width="17"/>
+    <path d="M154 324l25 25 46-54" stroke-width="17"/>
+    <path d="M154 398l25 25 46-54" stroke-width="17"/>
+
+    <path d="M270 184h92" stroke-width="18"/>
+    <path d="M270 270h92" stroke-width="18"/>
+    <path d="M270 336h92" stroke-width="18"/>
+    <path d="M270 410h92" stroke-width="18"/>
+  </g>
+</svg>

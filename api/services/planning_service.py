@@ -99,6 +99,7 @@ def print_state_checkpoint(label: str, state: PlanningState) -> None:
     print("search_results_keys:", list(state.search_results.keys()))
     print("final_itinerary_keys:", list(state.final_itinerary.keys()))
     print("constraints:", json.dumps(state.constraints, ensure_ascii=False, indent=2, default=str))
+    # print("當前計劃:" , state.daily_plans)
     print("================================\n", flush=True)
 
 def attach_stateful_seed(state: PlanningState) -> PlanningState:
@@ -107,17 +108,53 @@ def attach_stateful_seed(state: PlanningState) -> PlanningState:
     try:
         demo_state = run_stateful_demo_pipeline(
             state.user_query,
-            auto_repair=False,
+            auto_repair=True,
         )
     except Exception as exc:
         state.constraints.setdefault("stateful_seed_warnings", []).append(str(exc))
         return state
 
-    state.constraints["stateful_seed_itinerary"] = demo_state.draft_itinerary
+    # state.constraints["stateful_seed_itinerary"] = demo_state.draft_itinerary
     state.constraints["stateful_trip_brief"] = demo_state.trip_brief
     state.constraints["stateful_research_context"] = demo_state.research_context
     state.constraints["stateful_review"] = demo_state.review
+    state.constraints["stateful_seed_itinerary"] = (
+        demo_state.final_itinerary or demo_state.draft_itinerary
+    )
+    
     return state
+
+
+def run_timetable_slot_filling(planner: PlannerAgent, state: PlanningState) -> PlanningState:
+    version = str(os.getenv("TIMETABLE_SLOT_FILLING_VERSION", "v2")).strip().lower()
+    if version == "v1":
+        state = planner.build_timetable_skeleton(state)
+        print_state_checkpoint("after build_timetable_skeleton", state)
+        state = planner.fill_timetable_slots(state)
+        print_state_checkpoint("after fill_timetable_slots", state)
+        return state
+
+    state = planner.build_timetable_skeleton_v2(state)
+    print_state_checkpoint("after build_timetable_skeleton_v2", state)
+
+    state = planner.fill_timetable_slots_v2(state)
+    print_state_checkpoint("after fill_timetable_slots_v2", state)
+
+    if "creative_plan" in (state.final_itinerary or {}):
+        return state
+
+    state.constraints.setdefault("slot_filling_warnings", []).append(
+        {
+            "reason": "slot_filling_v2_fallback_to_v1",
+            "message": "V2 未產生可用 creative_plan，改用原本 V1 slot filling。",
+        }
+    )
+    state = planner.build_timetable_skeleton(state)
+    print_state_checkpoint("after build_timetable_skeleton_v1_fallback", state)
+    state = planner.fill_timetable_slots(state)
+    print_state_checkpoint("after fill_timetable_slots_v1_fallback", state)
+    return state
+
 
 # 依序執行 PlannerAgent 的初版規劃、工具搜尋、選擇、排時段與推薦理由流程。
 def run_planner_sync(planner: PlannerAgent, state: PlanningState) -> PlanningState:
@@ -133,11 +170,7 @@ def run_planner_sync(planner: PlannerAgent, state: PlanningState) -> PlanningSta
     state = planner.find_best_option(state)
     print_state_checkpoint("after find_best_option", state)
 
-    state = planner.build_timetable_skeleton(state)
-    print_state_checkpoint("after build_timetable_skeleton", state)
-
-    state = planner.fill_timetable_slots(state)
-    print_state_checkpoint("after fill_timetable_slots", state)
+    state = run_timetable_slot_filling(planner, state)
 
     if "creative_plan" not in state.final_itinerary:
         state = planner.optimize_itinerary(state)
@@ -234,8 +267,15 @@ async def plan_trip_response(request: PlanRequest) -> PlanResponse:
 
         itinerary_list: List[DayItinerary] = []
         timetables: List[Dict[str, Any]] = []
+        raw_slot_warnings = state.constraints.get("slot_filling_warnings")
+        slot_filling_warnings: List[Any] = raw_slot_warnings if isinstance(raw_slot_warnings, list) else []
+        stateful_seed_alignment = state.constraints.get("stateful_seed_alignment")
         if "creative_plan" in final:
             creative = final.get("creative_plan", {})
+            if isinstance(creative.get("slot_filling_warnings"), list):
+                slot_filling_warnings = creative["slot_filling_warnings"]
+            if isinstance(creative.get("stateful_seed_alignment"), dict):
+                stateful_seed_alignment = creative["stateful_seed_alignment"]
             for item in creative.get("itinerary", []):
                 activities = item.get("activities", [])
                 content = "\n".join(f"• {a}" for a in activities) if isinstance(activities, list) else str(activities)
@@ -299,6 +339,8 @@ async def plan_trip_response(request: PlanRequest) -> PlanResponse:
             progress=100,
             itinerary=itinerary_list,
             timetables=timetables or None,
+            slot_filling_warnings=slot_filling_warnings or None,
+            stateful_seed_alignment=stateful_seed_alignment if isinstance(stateful_seed_alignment, dict) else None,
             flight=final.get("flight"),
             outbound_flight=final.get("outbound_flight"),
             return_flight=final.get("return_flight"),

@@ -1,0 +1,490 @@
+{
+  "case_id": "nagoya_no_origin_rainy_day_revision",
+  "original_query": "我們兩個人想去名古屋玩4天3夜，預算32000台幣，希望住名古屋站附近，想去吉卜力相關景點、名古屋城，也想吃名古屋飯、味噌豬排和鰻魚飯，行程不要太趕",
+  "revision_instruction": "第二天可能會下雨，請只把第二天改成雨天室內行程。第一天、第三天、第四天不要改，航班、飯店和總預算也不要改。",
+  "systems": {
+    "direct_llm_live": {
+      "initial": {
+        "stage": "initial",
+        "overall": 0.8821,
+        "dimensions": {
+          "accuracy": {
+            "score": 0.9844,
+            "metrics": {
+              "schedule_validity": {
+                "score": 1.0,
+                "checked_blocks": 23,
+                "problems": []
+              },
+              "city_factuality_proxy": {
+                "score": 1.0,
+                "violations": []
+              },
+              "cost_accounting_consistency": {
+                "score": 0.9375,
+                "evidence_sources": [
+                  "flight_price",
+                  "hotel_price"
+                ],
+                "inferred_cost": 30000.0,
+                "total_cost": 32000,
+                "relative_gap": 0.0625
+              },
+              "route_distance_realism": {
+                "score": 1.0,
+                "observed_legs": 0,
+                "extreme_legs": [],
+                "note": "no_explicit_leg_distances"
+              }
+            }
+          },
+          "compliance": {
+            "score": 0.8,
+            "metrics": {
+              "budget_compliance": {
+                "score": 1.0,
+                "total_cost": 32000,
+                "budget": 32000,
+                "within_budget": true
+              },
+              "day_count_compliance": {
+                "score": 1.0,
+                "expected_days": 4,
+                "actual_days": 4
+              },
+              "schema_completeness": {
+                "score": 1.0,
+                "missing": []
+              },
+              "required_request_coverage": {
+                "score": 1.0,
+                "missing": []
+              },
+              "accommodation_preference": {
+                "score": 0.0,
+                "missing": [
+                  "名古屋站附近",
+                  "交通方便",
+                  "平價商務旅館"
+                ]
+              }
+            }
+          },
+          "temporality": {
+            "score": 0.7113,
+            "metrics": {
+              "schedule_validity": {
+                "score": 1.0,
+                "checked_blocks": 23,
+                "problems": []
+              },
+              "daily_time_utilization": {
+                "score": 0.5714,
+                "per_day": {
+                  "1": {
+                    "active_minutes": 540,
+                    "span_minutes": 540,
+                    "utilization": 1.0,
+                    "score": 0.5714
+                  },
+                  "2": {
+                    "active_minutes": 720,
+                    "span_minutes": 720,
+                    "utilization": 1.0,
+                    "score": 0.5714
+                  },
+                  "3": {
+                    "active_minutes": 720,
+                    "span_minutes": 720,
+                    "utilization": 1.0,
+                    "score": 0.5714
+                  },
+                  "4": {
+                    "active_minutes": 420,
+                    "span_minutes": 420,
+                    "utilization": 1.0,
+                    "score": 0.5714
+                  }
+                }
+              },
+              "pace_alignment": {
+                "score": 0.5625,
+                "per_day": {
+                  "1": {
+                    "activity_count": 5,
+                    "score": 0.75
+                  },
+                  "2": {
+                    "activity_count": 6,
+                    "score": 0.5
+                  },
+                  "3": {
+                    "activity_count": 7,
+                    "score": 0.25
+                  },
+                  "4": {
+                    "activity_count": 5,
+                    "score": 0.75
+                  }
+                }
+              }
+            }
+          },
+          "spatiality": {
+            "score": 1.0,
+            "metrics": {
+              "destination_consistency": {
+                "score": 1.0,
+                "violations": []
+              },
+              "route_distance_realism": {
+                "score": 1.0,
+                "observed_legs": 0,
+                "extreme_legs": [],
+                "note": "no_explicit_leg_distances"
+              },
+              "destination_anchor_presence": {
+                "score": 1.0,
+                "missing": []
+              },
+              "station_or_lodging_anchor": {
+                "score": 1.0,
+                "missing": []
+              }
+            }
+          },
+          "economy": {
+            "score": 0.9566,
+            "metrics": {
+              "budget_compliance": {
+                "score": 1.0,
+                "total_cost": 32000,
+                "budget": 32000,
+                "within_budget": true
+              },
+              "cost_evidence": {
+                "score": 0.9375,
+                "evidence_sources": [
+                  "flight_price",
+                  "hotel_price"
+                ],
+                "inferred_cost": 30000.0,
+                "total_cost": 32000,
+                "relative_gap": 0.0625
+              },
+              "budget_efficiency_proxy": {
+                "score": 0.8889,
+                "coverage_score": 0.8889,
+                "spend_ratio": 1.0
+              },
+              "lodging_cost_presence": {
+                "score": 1.0,
+                "missing": []
+              }
+            }
+          },
+          "utility": {
+            "score": 0.8403,
+            "metrics": {
+              "preference_coverage": {
+                "score": 0.8889,
+                "missing": [
+                  "在地美食"
+                ]
+              },
+              "diet_coverage": {
+                "score": 1.0,
+                "missing": []
+              },
+              "attraction_coverage": {
+                "score": 0.75,
+                "missing": [
+                  "在地美食"
+                ]
+              },
+              "experience_diversity": {
+                "score": 1.0,
+                "categories": [
+                  "anime",
+                  "culture",
+                  "food",
+                  "leisure",
+                  "shopping",
+                  "transport"
+                ],
+                "target_categories": 4
+              },
+              "density_alignment": {
+                "score": 0.5625,
+                "per_day": {
+                  "1": {
+                    "activity_count": 5,
+                    "score": 0.75
+                  },
+                  "2": {
+                    "activity_count": 6,
+                    "score": 0.5
+                  },
+                  "3": {
+                    "activity_count": 7,
+                    "score": 0.25
+                  },
+                  "4": {
+                    "activity_count": 5,
+                    "score": 0.75
+                  }
+                }
+              }
+            }
+          }
+        },
+        "note": "TravelEval-like local approximation; not official TravelEval score."
+      },
+      "revised": {
+        "stage": "revised",
+        "overall": 0.842,
+        "dimensions": {
+          "accuracy": {
+            "score": 0.9844,
+            "metrics": {
+              "schedule_validity": {
+                "score": 1.0,
+                "checked_blocks": 24,
+                "problems": []
+              },
+              "city_factuality_proxy": {
+                "score": 1.0,
+                "violations": []
+              },
+              "cost_accounting_consistency": {
+                "score": 0.9375,
+                "evidence_sources": [
+                  "flight_price",
+                  "hotel_price"
+                ],
+                "inferred_cost": 30000.0,
+                "total_cost": 32000,
+                "relative_gap": 0.0625
+              },
+              "route_distance_realism": {
+                "score": 1.0,
+                "observed_legs": 0,
+                "extreme_legs": [],
+                "note": "no_explicit_leg_distances"
+              }
+            }
+          },
+          "compliance": {
+            "score": 0.7429,
+            "metrics": {
+              "budget_compliance": {
+                "score": 1.0,
+                "total_cost": 32000,
+                "budget": 32000,
+                "within_budget": true
+              },
+              "day_count_compliance": {
+                "score": 1.0,
+                "expected_days": 4,
+                "actual_days": 4
+              },
+              "schema_completeness": {
+                "score": 1.0,
+                "missing": []
+              },
+              "required_request_coverage": {
+                "score": 0.7143,
+                "missing": [
+                  "豐田產業技術紀念館",
+                  "綠洲21"
+                ]
+              },
+              "accommodation_preference": {
+                "score": 0.0,
+                "missing": [
+                  "名古屋站附近",
+                  "交通方便",
+                  "平價商務旅館"
+                ]
+              }
+            }
+          },
+          "temporality": {
+            "score": 0.6905,
+            "metrics": {
+              "schedule_validity": {
+                "score": 1.0,
+                "checked_blocks": 24,
+                "problems": []
+              },
+              "daily_time_utilization": {
+                "score": 0.5714,
+                "per_day": {
+                  "1": {
+                    "active_minutes": 540,
+                    "span_minutes": 540,
+                    "utilization": 1.0,
+                    "score": 0.5714
+                  },
+                  "2": {
+                    "active_minutes": 720,
+                    "span_minutes": 720,
+                    "utilization": 1.0,
+                    "score": 0.5714
+                  },
+                  "3": {
+                    "active_minutes": 720,
+                    "span_minutes": 720,
+                    "utilization": 1.0,
+                    "score": 0.5714
+                  },
+                  "4": {
+                    "active_minutes": 420,
+                    "span_minutes": 420,
+                    "utilization": 1.0,
+                    "score": 0.5714
+                  }
+                }
+              },
+              "pace_alignment": {
+                "score": 0.5,
+                "per_day": {
+                  "1": {
+                    "activity_count": 5,
+                    "score": 0.75
+                  },
+                  "2": {
+                    "activity_count": 7,
+                    "score": 0.25
+                  },
+                  "3": {
+                    "activity_count": 7,
+                    "score": 0.25
+                  },
+                  "4": {
+                    "activity_count": 5,
+                    "score": 0.75
+                  }
+                }
+              }
+            }
+          },
+          "spatiality": {
+            "score": 1.0,
+            "metrics": {
+              "destination_consistency": {
+                "score": 1.0,
+                "violations": []
+              },
+              "route_distance_realism": {
+                "score": 1.0,
+                "observed_legs": 0,
+                "extreme_legs": [],
+                "note": "no_explicit_leg_distances"
+              },
+              "destination_anchor_presence": {
+                "score": 1.0,
+                "missing": []
+              },
+              "station_or_lodging_anchor": {
+                "score": 1.0,
+                "missing": []
+              }
+            }
+          },
+          "economy": {
+            "score": 0.9011,
+            "metrics": {
+              "budget_compliance": {
+                "score": 1.0,
+                "total_cost": 32000,
+                "budget": 32000,
+                "within_budget": true
+              },
+              "cost_evidence": {
+                "score": 0.9375,
+                "evidence_sources": [
+                  "flight_price",
+                  "hotel_price"
+                ],
+                "inferred_cost": 30000.0,
+                "total_cost": 32000,
+                "relative_gap": 0.0625
+              },
+              "budget_efficiency_proxy": {
+                "score": 0.6667,
+                "coverage_score": 0.6667,
+                "spend_ratio": 1.0
+              },
+              "lodging_cost_presence": {
+                "score": 1.0,
+                "missing": []
+              }
+            }
+          },
+          "utility": {
+            "score": 0.7333,
+            "metrics": {
+              "preference_coverage": {
+                "score": 0.6667,
+                "missing": [
+                  "豐田產業技術紀念館",
+                  "綠洲21",
+                  "動漫",
+                  "在地美食"
+                ]
+              },
+              "diet_coverage": {
+                "score": 1.0,
+                "missing": []
+              },
+              "attraction_coverage": {
+                "score": 0.5,
+                "missing": [
+                  "動漫",
+                  "在地美食"
+                ]
+              },
+              "experience_diversity": {
+                "score": 1.0,
+                "categories": [
+                  "anime",
+                  "culture",
+                  "food",
+                  "leisure",
+                  "shopping",
+                  "transport"
+                ],
+                "target_categories": 4
+              },
+              "density_alignment": {
+                "score": 0.5,
+                "per_day": {
+                  "1": {
+                    "activity_count": 5,
+                    "score": 0.75
+                  },
+                  "2": {
+                    "activity_count": 7,
+                    "score": 0.25
+                  },
+                  "3": {
+                    "activity_count": 7,
+                    "score": 0.25
+                  },
+                  "4": {
+                    "activity_count": 5,
+                    "score": 0.75
+                  }
+                }
+              }
+            }
+          }
+        },
+        "note": "TravelEval-like local approximation; not official TravelEval score."
+      },
+      "average_over_stages": 0.862
+    }
+  },
+  "method_note": "Six-dimension full-plan evaluator inspired by TravelEval. It uses local case rules, not the official sandbox."
+}
