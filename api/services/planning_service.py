@@ -94,10 +94,15 @@ def route_summary_by_day(timetables: List[Dict[str, Any]]) -> Dict[int, str]:
 def print_state_checkpoint(label: str, state: PlanningState) -> None:
     print(f"\n========== {label} ==========")
     print("user_query:", state.user_query)
+    print("========== constraints ==========")
     print("current_plan:", state.current_plan)
+    print("========== execution_history ==========")
     print("execution_history_count:", len(state.execution_history))
-    print("search_results_keys:", list(state.search_results.keys()))
+    # print("========== search_results ==========")
+    # print("search_results_keys:", list(state.search_results.keys()))
+    print("========== final_itinerary ==========")
     print("final_itinerary_keys:", list(state.final_itinerary.keys()))
+    print("========== constraints ==========")
     print("constraints:", json.dumps(state.constraints, ensure_ascii=False, indent=2, default=str))
     # print("當前計劃:" , state.daily_plans)
     print("================================\n", flush=True)
@@ -159,23 +164,31 @@ def run_timetable_slot_filling(planner: PlannerAgent, state: PlanningState) -> P
 # 依序執行 PlannerAgent 的初版規劃、工具搜尋、選擇、排時段與推薦理由流程。
 def run_planner_sync(planner: PlannerAgent, state: PlanningState) -> PlanningState:
     state = attach_stateful_seed(state)
-    print_state_checkpoint("after attach_stateful_seed", state)
+    # print_state_checkpoint("after attach_stateful_seed", state)
 
     state = planner.generate_initial_plan(state)
-    print_state_checkpoint("after generate_initial_plan", state)
+    # print_state_checkpoint("after generate_initial_plan", state)
 
     state = planner.execute_plan(state)
-    print_state_checkpoint("after execute_plan", state)
+    # print_state_checkpoint("after execute_plan", state)
 
     state = planner.find_best_option(state)
-    print_state_checkpoint("after find_best_option", state)
+    # print_state_checkpoint("after find_best_option", state)
 
     state = run_timetable_slot_filling(planner, state)
+    print_state_checkpoint("after run_timetable_slot_filling", state)
+    from pathlib import Path
 
+    
     if "creative_plan" not in state.final_itinerary:
         state = planner.optimize_itinerary(state)
     if "creative_plan" in state.final_itinerary:
         state = add_recommendation_rationales_for_state(planner, state)
+
+    Path("debug_final_itinerary.json").write_text(
+        json.dumps(state.final_itinerary, ensure_ascii=False, indent=2, default=str),
+        encoding="utf-8",
+    )
     return state
 
 
@@ -207,7 +220,7 @@ async def plan_trip_response(request: PlanRequest) -> PlanResponse:
             message="請輸入旅遊需求後再送出。",
         )
 
-    pref_for_db = pref_dict_from_plan_request(request)
+    # pref_for_db = pref_dict_from_plan_request(request) 融合資料庫先拿掉
     effective_query = base_query
 
     for attempt in range(1, max_att + 1):
@@ -313,7 +326,8 @@ async def plan_trip_response(request: PlanRequest) -> PlanResponse:
             )
         except Exception:
             pass
-
+        
+        #補上訂票網站
         enrich_plan_payload_booking_urls(
             final,
             request.query,

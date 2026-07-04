@@ -15,13 +15,14 @@ class PlanRequest(BaseModel):
     dietary_notes: str = ""
     travel_with_kids: bool = False
     travel_with_seniors: bool = False
+    #下面這幾行看起來目前還沒有從前端送東西去改他們的值
     wake_style: str = "normal"  # normal | late_start | sleep_in | early_bird
     usable_start: Optional[str] = None
     usable_end: Optional[str] = None
     # 跨次偏好：穩定使用者 ID（前端可存 localStorage）；用於寫入 DB 與相似檢索時排除自己
     client_user_id: Optional[str] = None
     # 是否從 SQLite 檢索相似過往查詢並寫入 peer_traveler_hints（需已累積成功規劃紀錄）
-    use_peer_memory: bool = True
+    use_peer_memory: bool = False
 
 
 class DayItinerary(BaseModel):
@@ -32,11 +33,11 @@ class DayItinerary(BaseModel):
 
 
 class PlanResponse(BaseModel):
-    status: str
-    progress: int
+    status: str # 呼叫是否成功
+    progress: int # 當前進度，主要給前端使用
     itinerary: List[DayItinerary]
     timetables: Optional[List[Dict[str, Any]]] = None
-    slot_filling_warnings: Optional[List[Any]] = None
+    slot_filling_warnings: Optional[List[Any]] = None # lot filling 時的警告，例如候選景點不足、時間衝突、fallback
     stateful_seed_alignment: Optional[Dict[str, Any]] = None
     flight: Optional[Dict[str, Any]] = None
     outbound_flight: Optional[Dict[str, Any]] = None
@@ -54,7 +55,7 @@ class PlanResponse(BaseModel):
     total_cost: Optional[float] = None
     date_range: Optional[str] = None
     cost_breakdown: Optional[str] = None
-    message: Optional[str] = None
+    message: Optional[str] = None # 給使用者看的訊息，例如「行程規劃完成」或錯誤原因。前端失敗時會顯示 data.message
     trip_scope: str = "international"
     skip_flight: bool = False
     skip_hotel: bool = False

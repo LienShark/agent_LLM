@@ -78,7 +78,7 @@ def _normalize_city_name(name: str) -> str:
         return "首爾"
     return s
 
-
+# 待檢查邏輯
 def _coerce_price_twd(raw_price: Any) -> Optional[float]:
     """
     SerpApi Google Flights 的 price 可能是 int、float、字串（含貨幣符號）、或巢狀 dict。
@@ -280,32 +280,7 @@ from dotenv import load_dotenv
 import json
 from pprint import pprint
 
-def test_flight_search():
-    load_dotenv()
-
-    print("=== 測試案例 1：單程航班（台北 -> 東京） ===")
-    result = search_flights.run({"departure_city": "台北", "destination_city": "東京", "departure_date": "2025-10-20"})
-    flights = json.loads(result) if isinstance(result, str) else result
-    if "error" in flights:
-        print(flights["error"])
-    else:
-        for i, flight in enumerate(flights, 1):
-            print(f"航班 {i}: 航空公司={flight['airline']}, 航班號={flight['flight_number']}, 價格={flight['price']}元, 時間={flight['duration']}分鐘, 中轉={flight['stops']}, 出發={flight['departure_time']}, 抵達={flight['arrival_time']}")
-
-    print("\n=== 測試案例 2：來回航班（台北 <-> 大阪） ===")
-    result = search_flights.run({
-        "departure_city": "台北",
-        "destination_city": "大阪",
-        "departure_date": "2025-10-20",
-        "return_date": "2025-10-27"
-    })
-    flights = json.loads(result) if isinstance(result, str) else result
-    if "error" in flights:
-        print(flights["error"])
-    else:
-        for i, flight in enumerate(flights, 1):
-            print(f"航班 {i}: 航空公司={flight['airline']}, 航班號={flight['flight_number']}, 價格={flight['price']}元, 時間={flight['duration']}分鐘, 中轉={flight['stops']}, 出發={flight['departure_time']}, 抵達={flight['arrival_time']}")
-
+# 測試用
 def flight_search(de_city="台北" , arr_city="東京" , de_date="2025-10-08" , re_date="2025-10-12"):
     load_dotenv()
     tool_input = {

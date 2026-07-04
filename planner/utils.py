@@ -1,7 +1,31 @@
 import re
+import os
 from datetime import datetime
 from typing import List
+from dotenv import load_dotenv
+from openai import OpenAI
+load_dotenv()  # Load environment variables from .env file
 
+
+def extract_destination_from_query(query: str) -> str:
+    """
+    Use OpenAI API to extract the destination from the user's query.
+    """
+    client = OpenAI(api_key=os.getenv("OPENAI_API_KEY"))
+    prompt = f"從接下來輸入的query中找出使用者真的想去的旅行目的地: '{query}'. 如果無法找到, 請return an empty string."
+    response = client.chat.completions.create(
+        model="gpt-4o-mini",
+        messages=[
+            {"role": "system", "content": "你是一個專為旅遊而生的文意理解器，請從使用者的query中找出他們想去的旅行目的地。"},
+            {"role": "user", "content": prompt}
+        ],
+        max_tokens=50
+    )
+    destination = response.choices[0].message.content.strip()
+    print(f"=====================================================================")
+    print(f"Extracted destination from query '{query}': '{destination}'")
+    print(f"=====================================================================")
+    return destination
 
 def normalize_planner_tool_name(raw: str) -> str:
     """
@@ -53,25 +77,25 @@ def extract_title_from_activity(activity: str) -> str:
     return text
 
 
-def extract_destination_from_query(query: str) -> str:
-    q = query or ""
-    if re.search(r"(?i)\bsingapore\b", q) or "星洲" in q or "星國" in q or "獅城" in q:
-        return "新加坡"
-    if "新加波" in q:
-        return "新加坡"
-    if "北海道" in q:
-        return "北海道"
-    cities = [
-        "台北", "新北", "桃園", "台中", "臺中", "台南", "臺南", "高雄", "基隆", "新竹", "嘉義",
-        "花蓮", "台東", "澎湖", "金門", "馬祖",
-        "東京", "大阪", "京都", "奈良", "神戶", "仙台", "沖繩", "福岡", "札幌", "名古屋", "首爾", "首尔", "香港", "新加坡", "曼谷", "釜山",
-    ]
-    for city in cities:
-        if city in q:
-            return city.replace("臺", "台")
-    if "台灣" in q:
-        return "台北"
-    return ""
+# def extract_destination_from_query(query: str) -> str:
+#     q = query or ""
+#     if re.search(r"(?i)\bsingapore\b", q) or "星洲" in q or "星國" in q or "獅城" in q:
+#         return "新加坡"
+#     if "新加波" in q:
+#         return "新加坡"
+#     if "北海道" in q:
+#         return "北海道"
+#     cities = [
+#         "台北", "新北", "桃園", "台中", "臺中", "台南", "臺南", "高雄", "基隆", "新竹", "嘉義",
+#         "花蓮", "台東", "澎湖", "金門", "馬祖",
+#         "東京", "大阪", "京都", "奈良", "神戶", "仙台", "沖繩", "福岡", "札幌", "名古屋", "首爾", "首尔", "香港", "新加坡", "曼谷", "釜山",
+#     ]
+#     for city in cities:
+#         if city in q:
+#             return city.replace("臺", "台")
+#     if "台灣" in q:
+#         return "台北"
+#     return ""
 
 
 def looks_like_domestic_taiwan_trip(query: str) -> bool:

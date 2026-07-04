@@ -767,6 +767,15 @@ const {
   mockHotels: MOCK_HOTELS,
 })
 
+/*
+前端按下開始規劃時的主任務
+第一階段：清理戰場與狀態重置 (第 780~798 行)
+第二階段：展示模式攔截 (第 800~846 行)
+第三階段：呼叫後端核心 API (第 848~869 行)
+第四階段：進階的「智慧機票比價」 (第 871~896 行)
+第五階段：決定使用者的「下一步」 (第 898~920 行)
+第六階段：全局錯誤處理與收尾 (第 921~926 行)
+*/
 const startPlanning = async () => {
   stopSpeechRecognitionFromPlanning()
   voiceStatus.value = ''
